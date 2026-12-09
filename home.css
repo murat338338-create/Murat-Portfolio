@@ -425,8 +425,8 @@ a.frame:hover img, .media-link:hover .frame img { transform: scale(1.025); }
 .outpace__shot { grid-column: 1 / span 7; aspect-ratio: 16 / 9; }
 .outpace__info { grid-column: 9 / span 4; align-self: end; }
 .outpace__info .body { margin-top: 12px; }
-/* Personal projects (Drape, Night Court, Anatude): a picture and a short summary, alternating sides. */
-#drape, #night, #anatude { margin-top: clamp(72px, 9vw, 128px); }
+/* Personal projects (Drape, Settle, Night Court, Anatude): a picture and a short summary, alternating sides. */
+#drape, #settle, #night, #anatude { margin-top: clamp(72px, 9vw, 128px); }
 .personal { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); row-gap: 40px; align-items: center; }
 .personal__shot { grid-column: 2 / span 5; }
 .personal__shot img { height: auto; }
