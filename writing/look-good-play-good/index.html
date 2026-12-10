@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Look good, play good? — Murat Kurul</title>
+<meta name="description" content="Every hooper has heard it. I interviewed eight university basketball players to find out whether the way a shoe looks changes how confident they feel before the first whistle.">
+<meta name="author" content="Murat Kurul">
+<meta name="theme-color" content="#F4EFE6">
+<link rel="canonical" href="https://muratkurul.com/writing/look-good-play-good/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Look good, play good? What basketball players see in their shoes">
+<meta property="og:description" content="I interviewed eight university basketball players to find out whether a shoe's looks change how confident they feel before tip off.">
+<meta property="og:image" content="https://muratkurul.com/assets/writing/look-good-og.jpg">
+<meta property="og:url" content="https://muratkurul.com/writing/look-good-play-good/">
+<meta property="article:published_time" content="2026-12-10">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<link rel="stylesheet" href="../../home.css">
+<link rel="stylesheet" href="../../case.css">
+<style>
+  /* Long-form article in the Harbour theme: one reading column, serif display, sans body. */
+  .story-hero { padding-top: calc(var(--header-h) + env(safe-area-inset-top) + clamp(36px, 6vw, 84px)); }
+  .story-head, .story-lead { max-width: 1120px; margin-inline: auto; }
+  .story-kicker { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: clamp(26px, 3.4vw, 44px); font-size: 14px; color: var(--ink-3); }
+  .story-kicker b { color: var(--accent); font-weight: 500; }
+  .story-title {
+    margin-top: clamp(16px, 2vw, 26px); max-width: 11ch;
+    font: 400 clamp(64px, 11.5vw, 180px)/0.86 var(--serif); letter-spacing: -0.04em; text-wrap: balance;
+  }
+  .story-title em { font-style: italic; color: var(--accent); }
+  .story-deck {
+    display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 96px); align-items: end;
+    margin-top: clamp(30px, 4vw, 56px); padding-top: clamp(22px, 2.6vw, 34px); border-top: 1px solid var(--ink);
+  }
+  .story-standfirst { font: 400 clamp(23px, 2.3vw, 32px)/1.26 var(--serif); letter-spacing: -0.012em; color: var(--ink); text-wrap: pretty; }
+  .story-byline { display: grid; margin: 0; font-size: 14.5px; color: var(--ink-3); }
+  .story-byline > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line-2); }
+  .story-byline > div:first-child { border-top: 1px solid var(--line-2); }
+  .story-byline dt { color: var(--ink-3); }
+  .story-byline dd { margin: 0; color: var(--ink); font-weight: 500; text-align: right; }
+
+  .story-lead { margin-top: clamp(36px, 5vw, 72px); }
+  .story-lead .frame { display: block; aspect-ratio: auto; padding: clamp(14px, 3.4vw, 48px); background: #fff; border-radius: var(--r-md); box-shadow: var(--shadow); }
+  .story-lead img { width: 100%; height: auto; border-radius: 4px; }
+  .story figcaption, .story-lead figcaption { margin-top: 14px; font-size: 13.5px; line-height: 1.5; color: var(--ink-3); }
+
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 1120px; margin: clamp(40px, 5vw, 72px) auto 0; border-top: 1px solid var(--line-2); }
+  .facts div { padding: clamp(16px, 2vw, 24px) clamp(14px, 2vw, 28px) 0 0; }
+  .facts div + div { padding-left: clamp(14px, 2vw, 28px); border-left: 1px solid var(--line-2); }
+  .facts b { display: block; font: 400 clamp(44px, 6vw, 84px)/0.95 var(--serif); letter-spacing: -0.03em; }
+  .facts span { display: block; margin-top: 8px; font-size: 14px; color: var(--ink-3); }
+
+  .story-col { max-width: 700px; margin: 0 auto; }
+  .story { padding-block: clamp(48px, 7vw, 96px) clamp(64px, 8vw, 120px); }
+  .story p { font-size: clamp(17.5px, 1.25vw, 19px); line-height: 1.68; color: var(--ink); text-wrap: pretty; }
+  .story p + p { margin-top: 1.05em; }
+  .story .story-open { font: 400 clamp(25px, 2.5vw, 33px)/1.3 var(--serif); letter-spacing: -0.012em; text-wrap: pretty; }
+  .story .story-open + p { margin-top: 1.4em; }
+  .story h2 {
+    margin: clamp(48px, 6vw, 72px) 0 18px;
+    font: 400 clamp(32px, 3.4vw, 46px)/1.02 var(--serif); letter-spacing: -0.02em; text-wrap: balance;
+  }
+  .story h2 .n { display: block; margin-bottom: 10px; font: 500 13px/1 var(--sans); letter-spacing: 0.02em; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+  .pull { position: relative; margin: clamp(44px, 6vw, 80px) 0; padding: clamp(30px, 4vw, 48px) 0 clamp(22px, 3vw, 34px); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line-2); }
+  .pull::before { content: "\201C"; position: absolute; top: -0.02em; left: -0.02em; font: 400 clamp(90px, 10vw, 140px)/1 var(--serif); color: var(--accent); }
+  .pull blockquote { margin: 0; padding-top: clamp(34px, 4vw, 54px); }
+  .pull blockquote p { font: italic 400 clamp(32px, 3.8vw, 52px)/1.08 var(--serif) !important; letter-spacing: -0.02em; color: var(--ink) !important; text-wrap: balance; }
+  .pull figcaption { margin-top: 16px; }
+  @media (min-width: 1000px) { .pull { margin-inline: -90px; } }
+
+  .shoes { margin: 28px 0 28px; display: grid; gap: 0; }
+  .shoes div { display: grid; grid-template-columns: 3em 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line-2); }
+  .shoes div:last-child { border-bottom: 1px solid var(--line-2); }
+  .shoes dt { font: 400 34px/0.9 var(--serif); color: var(--accent); }
+  .shoes dd { font-size: 16.5px; line-height: 1.5; color: var(--ink-2); }
+  .shoes dd b { color: var(--ink); font-weight: 600; }
+
+  .story-figure { margin: clamp(40px, 5vw, 64px) auto; max-width: 780px; }
+  .story-figure .frame { aspect-ratio: auto; background: #fff; }
+  .story-figure img { width: 100%; height: auto; }
+
+  .method {
+    margin-top: clamp(56px, 7vw, 88px); padding: clamp(22px, 3vw, 32px);
+    background: var(--paper-2, #ECE5D8); border-radius: var(--r-md);
+  }
+  .method h3 { font: 500 14px/1.2 var(--sans); color: var(--accent); }
+  .method p { margin-top: 10px; font-size: 15.5px !important; line-height: 1.6 !important; color: var(--ink-2) !important; }
+
+  .sources { margin-top: clamp(40px, 5vw, 56px); }
+  .sources h3 { font: 500 14px/1.2 var(--sans); color: var(--ink-3); padding-bottom: 12px; border-bottom: 1px solid var(--line-2); }
+  .sources ol { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  .sources li { counter-increment: s; display: grid; grid-template-columns: 2em 1fr; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+  .sources li::before { content: counter(s); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .sources a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .sources a:hover { color: var(--accent); }
+
+  .tocrail { position: fixed; z-index: 20; top: 50%; left: max(20px, calc(50vw - 630px)); width: 170px; transform: translateY(-50%); opacity: 0; pointer-events: none; transition: opacity var(--ui) ease; }
+  .tocrail.is-on { opacity: 1; pointer-events: auto; }
+  .tocrail p { margin: 0 0 12px; font-size: 13px; color: var(--ink-3); }
+  .tocrail ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line-2); }
+  .tocrail a { display: block; margin-left: -1px; padding: 7px 0 7px 14px; border-left: 2px solid transparent; font-size: 13.5px; line-height: 1.3; color: var(--ink-3); text-decoration: none; transition: color var(--ui) ease, border-color var(--ui) ease; }
+  .tocrail a:hover { color: var(--ink); }
+  .tocrail a[aria-current="true"] { color: var(--ink); border-color: var(--accent); font-weight: 500; }
+  @media (max-width: 1359px) { .tocrail { display: none; } }
+  .story h2 { scroll-margin-top: calc(var(--header-h) + 24px); }
+
+  .author { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin-top: clamp(48px, 6vw, 72px); padding: clamp(22px, 3vw, 32px); border: 1px solid var(--line-2); border-radius: var(--r-md); }
+  .author p { max-width: 44ch; margin: 0; font-size: 15.5px !important; line-height: 1.55 !important; color: var(--ink-2) !important; }
+  .author p strong { color: var(--ink); font-weight: 600; }
+  .author .links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .author .links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: 14.5px; font-weight: 500; text-decoration: none; transition: transform var(--press) ease, background var(--ui) ease; }
+  .author .links a:hover { background: var(--accent); }
+  .author .links a:active { transform: scale(0.97); }
+  .author .links a + a { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+  .author .links a + a:hover { color: var(--paper); }
+
+  @media (max-width: 760px) {
+    .story-deck { grid-template-columns: 1fr; }
+    .facts b { font-size: clamp(36px, 11vw, 56px); }
+  }
+  @media (max-width: 640px) {
+    .shoes div { grid-template-columns: 2.2em 1fr; }
+  }
+</style>
+<script>document.documentElement.classList.replace("no-js", "js");</script>
+</head>
+<body class="case">
+<a class="skip-link" id="top" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><span data-progress></span></div>
+<div class="edge-blur is-on" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+
+<header class="header is-solid">
+  <a class="wordmark" href="../../">Murat Kurul</a>
+  <nav class="nav" aria-label="Main">
+    <a href="../../#work">Work</a>
+    <a href="../../#next">Next</a>
+    <a href="../../#about">About</a>
+    <a href="../../#contact">Contact</a>
+  </nav>
+  <a class="chip header__status" href="../../#contact">Open to design roles</a>
+</header>
+
+<main id="main">
+<nav class="tocrail" aria-label="In this piece" data-tocrail><p>In this piece</p><ol><li><a href="#s01">What you wear gets in your head</a></li><li><a href="#s02">Three shoes, eight players</a></li><li><a href="#s03">The loud shoe won</a></li><li><a href="#s04">Your shoes speak before you do</a></li><li><a href="#s05">Bright beats red</a></li><li><a href="#s06">Looking good is only half of it</a></li><li><a href="#s07">So, does looking good help you play good?</a></li></ol></nav>
+
+<article itemscope itemtype="https://schema.org/Article">
+
+  <header class="story-hero wrap">
+    <div class="story-head">
+      <p class="case-back"><a class="link" href="../../#work"><span aria-hidden="true">←</span> All work</a></p>
+      <p class="story-kicker"><b>Writing</b><span>Style</span><span>Sport</span><span>Design</span></p>
+      <h1 class="story-title" itemprop="headline">Look good, <em>play good?</em></h1>
+      <div class="story-deck">
+        <p class="story-standfirst" itemprop="description">Every hooper has heard it. I sat down with eight university basketball players to find out whether the way a shoe looks really changes how a player feels before the first whistle.</p>
+        <dl class="story-byline">
+          <div><dt>By</dt><dd itemprop="author">Murat Kurul</dd></div>
+          <div><dt>Published</dt><dd><time datetime="2026-12-10" itemprop="datePublished">10 December 2026</time></dd></div>
+          <div><dt>Reading time</dt><dd>7 minutes</dd></div>
+        </dl>
+      </div>
+    </div>
+    <figure class="story-lead" data-curtain>
+      <span class="frame"><img src="../../assets/writing/shoes-lineup-1064.webp" srcset="../../assets/writing/shoes-lineup-800.webp 800w, ../../assets/writing/shoes-lineup-1064.webp 1064w" sizes="(min-width: 1200px) 1000px, 92vw" width="1064" height="704" alt="Three Nike basketball shoes side on: a pastel pink and mint LeBron, a white and royal blue Jordan 11 Low, and a grey, heavily structured Nike" fetchpriority="high" decoding="async"></span>
+      <figcaption>The three shoes every player saw, labelled only A, B and C. No names, no prices.</figcaption>
+    </figure>
+    <div class="facts" aria-label="At a glance">
+      <div><b>8</b><span>university basketball players interviewed</span></div>
+      <div><b>3</b><span>unlabelled Nike shoes, side on</span></div>
+      <div><b>1</b><span>question: does looking good help you play good?</span></div>
+    </div>
+  </header>
+
+  <div class="story wrap" itemprop="articleBody">
+    <div class="story-col">
+
+      <p class="story-open">“If you look good, you play good.” I’ve heard it in every changing room I’ve ever sat in. I believed it, too. I’ve played basketball my whole life, most recently in the BUCS league for Loughborough, and I always went for the loudest pair on the wall. With a crowd watching, I felt a little taller in them.</p>
+
+      <p>But a changing room saying isn’t evidence. So for my final year as an industrial design student, I set out to test it. Can the way a shoe looks change how confident a player feels, and how well they think they’re going to play?</p>
+
+      <h2 id="s01"><span class="n">01</span>What you wear gets in your head</h2>
+
+      <p>Sport psychologists have known for decades that confidence matters. A major review of the research in 2000 found a clear link between how much athletes believe in themselves and how well they perform, and a 2022 meta analysis confirmed it across a wide range of sports. Confidence doesn’t guarantee a result. It tips the odds.</p>
+
+      <p>Traditionally, that confidence has been treated as something built inside the athlete, through training, experience and mindset. Design hardly comes into it.</p>
+
+      <p>In 2012, two psychologists, Hajo Adam and Adam Galinsky, challenged that idea. They gave people the same white coat. When it was described as a doctor’s coat, the wearers did better on attention tests than when it was described as a painter’s. They called the effect “enclothed cognition”: what we wear, and what it means to us, changes how we think.</p>
+
+      <p>Colour carries meaning as well. At the 2004 Olympics, combat athletes who were randomly given red won more often than those given blue. Over the decades, English football clubs that play in red have also done better than you’d expect.</p>
+
+      <p>What almost nobody had looked at was the one piece of kit every basketball player chooses for themselves: their shoes.</p>
+
+      <h2 id="s02"><span class="n">02</span>Three shoes, eight players</h2>
+
+      <p>I interviewed eight BUCS players from Loughborough University and the University of East London, including guards, forwards, wings and a centre. Each conversation took place one on one, in a quiet room in Loughborough’s Pilkington Library. Every player saw the same three Nike basketball shoes, side on, with no names attached.</p>
+
+      <dl class="shoes">
+        <div><dt>A</dt><dd><b>A low LeBron</b> in pastel pink, mint and teal, with every line leaning forward.</dd></div>
+        <div><dt>B</dt><dd><b>A Jordan 11 Low</b>, white leather over a glossy royal blue wrap. A design icon.</dd></div>
+        <div><dt>C</dt><dd><b>A grey, heavily built Nike</b> with a bulky heel and a sculpted midfoot.</dd></div>
+      </dl>
+
+      <p>Then I asked each player how each shoe made them feel, and kept asking why.</p>
+
+    </div>
+
+    <figure class="story-figure" data-curtain>
+      <span class="frame"><img src="../../assets/writing/shoes-analysis-700.webp" srcset="../../assets/writing/shoes-analysis-700.webp 700w, ../../assets/writing/shoes-analysis-1200.webp 1200w" sizes="(min-width: 900px) 780px, 92vw" width="1200" height="1697" alt="The three shoes marked up with coloured lines: forward diagonals and an upturned sole on Shoe A, flat sole and soft wavy lines on Shoe B, a heavy heel and structured midfoot on Shoe C" loading="lazy" decoding="async"></span>
+      <figcaption>My design analysis. The lines show where each shoe sends the eye: forward and up on A, flat and grounded on B, heavy and protective on C.</figcaption>
+    </figure>
+
+    <div class="story-col">
+
+      <h2 id="s03"><span class="n">03</span>The loud shoe won</h2>
+
+      <p>The pastel LeBron came out on top. Its swoosh points the way, its upper leans forward as if it’s already moving, and the sole curls up at the toe like it’s about to push off. Before anyone had laced it up, they read it as quick.</p>
+
+      <p>One guard, ten years into the game, called it a guard’s shoe, built for “fast movements, fast directions.” Would it change how he felt on court? “It would really increase my confidence.” Asked which of the three would make him most confident, he picked it straight away. “I like the design of it, mostly.”</p>
+
+      <p>That word, <em>mostly</em>, matters. I’ll come back to it.</p>
+
+      <h2 id="s04"><span class="n">04</span>Your shoes speak before you do</h2>
+
+      <p>The strongest theme in the interviews wasn’t speed. It was identity.</p>
+
+      <figure class="pull">
+        <blockquote><p>“When I go onto the court, the first thing I look at is their shoes.”</p></blockquote>
+        <figcaption>A university guard, ten years playing</figcaption>
+      </figure>
+
+      <p>On a team, everyone wears the same kit. Shoes are the one thing a player gets to pick, which makes them how you introduce yourself before you’ve touched the ball. The same guard put it more bluntly: “The more crazy the shoe is, the crazier the player. Or they don’t know what they’re doing.”</p>
+
+      <p>That cuts both ways. A loud shoe is a promise, and you have to back it up.</p>
+
+      <p>The Jordan 11 had the opposite problem: everyone respected it, but nobody wanted to play in it. “It’s a classic,” the guard said, but he’d wear it “not on the court, but outdoors.” He linked it to the “old heads”, the older generation, and worried about his ankles in it. Its flat sole and soft, wavy panels say grounded, not explosive. In other words, it’s a design icon that reads as a lifestyle shoe rather than a weapon.</p>
+
+      <p>The grey shoe got the coolest reception. “There’s too many squiggly lines,” he said of its patterned upper. It looked solid and safe to him, a role player’s shoe: “They just do the basics.”</p>
+
+      <h2 id="s05"><span class="n">05</span>Bright beats red</h2>
+
+      <p>Most of the research I’d read pointed to red as the colour of dominance, but the players didn’t go for red. They went for bright. “I like bright colours when I play basketball,” the guard told me. The winning shoe was pink and mint, colours that would never appear on a list of aggressive ones.</p>
+
+      <p>What I took from this is that colour never works on its own. On Shoe A, the brightness sits on sharp, forward lines and an upturned sole. Put the same colours on the Jordan’s flat sole and soft curves and they’d say something completely different. Players don’t judge one feature. They read the whole shoe at once.</p>
+
+      <h2 id="s06"><span class="n">06</span>Looking good is only half of it</h2>
+
+      <p>Back to that <em>mostly</em>. The guard chose the LeBron partly because he’d worn LeBrons before, and he trusted them. Familiarity was part of the confidence.</p>
+
+      <p>Looks can only take you so far, too. He’d once bought a colourful pair of LaMelo Balls purely for how they looked. “They look cool,” he said, “but I can’t play in them.” A shoe that promises speed and then lets you slip costs you more confidence than it ever gave you.</p>
+
+      <p>For designers like me, that’s the real lesson. A shoe’s looks can give a player a head start in their own mind, but only if it keeps that promise on court. Grip, ankle support, and even the way the laces lock the foot in all have to back up what the design is saying. Without being asked, he brought up lace covers, because of how they hug the foot.</p>
+
+      <h2 id="s07"><span class="n">07</span>So, does looking good help you play good?</h2>
+
+      <p>From eight conversations, I can’t tell you a shoe makes anyone score more points, because I didn’t measure performance, only how players felt. But I can tell you this: before a single step on court, a shoe has already started talking. It tells the player who they’re going to be today, and it tells everyone watching, too.</p>
+
+      <p>Most basketball shoes are designed for the body. The best ones are designed for the head as well.</p>
+
+      <aside class="method" aria-label="How this was reported">
+        <h3>How I reported this</h3>
+        <p>Eight one on one, semi structured interviews with BUCS basketball players from Loughborough University and the University of East London, audio recorded and analysed by theme. Players saw images of three Nike low top basketball shoes, shown side on, labelled only A, B and C. Players are not named, and quotes have been lightly edited for clarity. This piece is adapted from my final year dissertation in Industrial Design at Loughborough University, supervised by Patrick Waterson.</p>
+      </aside>
+
+      <section class="sources" aria-label="Sources">
+        <h3>Sources</h3>
+        <ol>
+          <li><span>Adam, H. and Galinsky, A.D. (2012) Enclothed cognition. <i>Journal of Experimental Social Psychology</i>, 48(4). <a href="https://doi.org/10.1016/j.jesp.2012.02.008">doi.org/10.1016/j.jesp.2012.02.008</a></span></li>
+          <li><span>Attrill, M.J. et al. (2008) Red shirt colour is associated with long-term team success in English football. <i>Journal of Sports Sciences</i>, 26(6). <a href="https://doi.org/10.1080/02640410701736244">doi.org/10.1080/02640410701736244</a></span></li>
+          <li><span>Hill, R.A. and Barton, R.A. (2005) Red enhances human performance in contests. <i>Nature</i>, 435. <a href="https://doi.org/10.1038/435293a">doi.org/10.1038/435293a</a></span></li>
+          <li><span>Lochbaum, M. et al. (2022) Revisiting the self-confidence and sport performance relationship: a systematic review with meta-analysis. <i>IJERPH</i>, 19(11). <a href="https://doi.org/10.3390/ijerph19116381">doi.org/10.3390/ijerph19116381</a></span></li>
+          <li><span>Moritz, S.E. et al. (2000) The relation of self-efficacy measures to sport performance: a meta-analytic review. <i>Research Quarterly for Exercise and Sport</i>, 71(3). <a href="https://doi.org/10.1080/02701367.2000.10608908">doi.org/10.1080/02701367.2000.10608908</a></span></li>
+        </ol>
+      </section>
+
+      <aside class="author" aria-label="About the author">
+        <p><strong>Murat Kurul</strong> is a designer based in London. This piece comes from his final year Industrial Design dissertation at Loughborough University.</p>
+        <span class="links"><a href="../../#work">See more work</a><a href="../../#contact">Get in touch</a></span>
+      </aside>
+
+    </div>
+  </div>
+
+</article>
+
+  <section class="contact" aria-label="Contact">
+    <div class="wrap">
+      <footer class="footer">
+        <span>© 2026 Murat Kurul · <a href="mailto:mmuratkurul@gmail.com">mmuratkurul@gmail.com</a></span>
+        <span>Richmond, London · <time data-clock>--:--</time> · <a href="../../privacy/">Privacy</a> · <a href="#top">Back to top ↑</a></span>
+      </footer>
+    </div>
+    <p class="signature" aria-hidden="true"><span data-fit>Murat Kurul</span></p>
+  </section>
+
+</main>
+<script>
+(function () {
+  var rail = document.querySelector("[data-tocrail]"), body = document.querySelector(".story");
+  if (!rail || !body || !("IntersectionObserver" in window)) return;
+  var links = [].slice.call(rail.querySelectorAll("a")), heads = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  new IntersectionObserver(function (e) { rail.classList.toggle("is-on", e[0].isIntersecting); }, { rootMargin: "-30% 0px -30% 0px" }).observe(body);
+  var cur = null;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) cur = heads.indexOf(e.target); });
+    links.forEach(function (a, i) { a.setAttribute("aria-current", i === cur ? "true" : "false"); });
+  }, { rootMargin: "-20% 0px -65% 0px" });
+  heads.forEach(function (h) { h && io.observe(h); });
+})();
+</script>
+<script src="../../case.js" defer></script>
+<script src="../../motion.js" defer></script>
+</body>
+</html>
