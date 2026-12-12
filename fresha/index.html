@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
 <link rel="stylesheet" href="../home.css">
 <link rel="stylesheet" href="../case.css">
+<link rel="stylesheet" href="app.css">
 <script>document.documentElement.classList.replace("no-js", "js");</script>
 </head>
 <body class="case" style="--bg:#E8EEE1">
@@ -43,20 +44,24 @@
   <section class="case-hero" aria-labelledby="case-title">
     <div class="wrap">
       <p class="case-back"><a class="link" href="../#fresha"><span aria-hidden="true">←</span> All work</a></p>
-      <p class="ledger"><span class="ledger__no num">03 / 06</span><span class="ledger__name">Fresha</span><span class="ledger__kind">Group project, team of up to four · Product and app · 6 weeks</span><span class="ledger__year num">2026</span></p>
+      <p class="ledger"><span class="ledger__no num">03 / 06</span><span class="ledger__name">Fresha</span><span class="ledger__kind">Two-person project · Product and app · 6 weeks</span><span class="ledger__year num">2026</span></p>
       <h1 class="case-title" id="case-title" style="view-transition-name: title-fresha">Fresha</h1>
       <p class="case-line">Eat confidently. Waste less.</p>
       <p class="entry-tag">iF Design Award competition project · 2025/26</p>
       <div class="case-intro">
         <p class="lede">A handheld scanner that reads spoilage gases and bacteria to show, in seconds, whether food is still safe to eat. A companion app turns every meal saved into CO₂ saved, so cutting waste feels rewarding rather than a chore.</p>
-        <dl class="case-facts"><div><dt class="is-role">My role</dt><dd>Storyboarded the journey, modelled the scanner in 3D, built the prototype, and designed three app screens, including the Result screen</dd></div><div><dt>Competition</dt><dd>iF Design Award competition project, 2025/26</dd></div><div><dt>Team</dt><dd>Group project, up to four</dd></div><div><dt>Duration</dt><dd>6 weeks</dd></div><div><dt>Type</dt><dd>Product and UX design</dd></div></dl>
+        <dl class="case-facts"><div><dt class="is-role">My role</dt><dd>Storyboard, 3D model and renders, the prototype, and the app screens, including Result</dd></div><div><dt>Competition</dt><dd>iF Design Award competition project, 2025/26</dd></div><div><dt>Team</dt><dd>Two of us, working together throughout. Everything shown here is my work; my teammate built the first cardboard prototype.</dd></div><div><dt>Duration</dt><dd>6 weeks</dd></div><div><dt>Type</dt><dd>Product and UX design</dd></div></dl>
+        <p><a class="play" href="#try">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11L13 8z" fill="currentColor"/></svg>
+          Try the prototype
+        </a></p>
       </div>
     </div>
     <figure class="case-cover wrap" data-curtain><span class="frame frame--contain is-cutout"><img src="../assets/sm/fresha-hero.webp" srcset="../assets/sm/fresha-hero.webp 800w, ../assets/fresha-hero.webp 1264w" sizes="92vw" width="1264" height="1112" alt="Two Fresha scanners in sage green, one reading 97% safe and one 14% highly likely contaminated" fetchpriority="high" decoding="async"></span></figure>
   </section>
 
   <div class="wrap case-body">
-    <nav class="case-toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#problem"><span>01</span><span>Problem and story</span></a></li><li><a href="#interface"><span>02</span><span>Interface</span></a></li><li><a href="#app"><span>03</span><span>Companion app</span></a></li><li><a href="#form"><span>04</span><span>Sketch to form</span></a></li></ol></nav>
+    <nav class="case-toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#problem"><span>01</span><span>Problem and story</span></a></li><li><a href="#interface"><span>02</span><span>Interface</span></a></li><li><a href="#app"><span>03</span><span>Companion app</span></a></li><li><a href="#versions"><span>04</span><span>Result, three versions</span></a></li><li><a href="#noread"><span>05</span><span>When there’s no reading</span></a></li><li><a href="#form"><span>06</span><span>Sketch to form</span></a></li></ol></nav>
     <div class="case-chapters">
       <section class="case-chapter" id="problem" aria-labelledby="problem-title">
         <div data-reveal>
@@ -78,13 +83,54 @@
         <div data-reveal>
           <p class="ledger ledger--compact"><span class="ledger__no num">03</span><span class="ledger__name">Companion app</span><span class="ledger__year"></span></p>
           <h2 class="case-h2" id="app-title">One action, one answer, one reason to care.</h2>
-          <div class="case-text"><dl class="callouts"><div><dt>Home: one job</dt><dd>A single “Scan food” action, with recent scans below so leftovers can be checked again.</dd></div><div><dt>Result: the answer first</dt><dd>One number in a ring, a plain verdict (“Safe to eat”), then the detail. Green, amber and red always come with words, never colour alone.</dd></div><div><dt>Impact: a reason to care</dt><dd>Every meal saved becomes CO₂e saved, which unlocks rewards like planting a tree.</dd></div><div><dt>Redesigned in 2026</dt><dd>I updated my original screens to a cleaner, current UI for this portfolio.</dd></div></dl></div>
+          <div class="case-text"><dl class="callouts"><div><dt>Home: one job</dt><dd>A single “Scan food” action, with recent scans below so leftovers can be checked again.</dd></div><div><dt>Result: the answer first</dt><dd>One number in a ring, a plain verdict (“Safe to eat”), then the detail. Green, amber and red always come with words, never colour alone.</dd></div><div><dt>Impact: a reason to care</dt><dd>Every meal saved becomes CO₂e saved, which unlocks rewards like planting a tree.</dd></div></dl></div>
         </div>
-        <figure class="case-media" data-curtain><span class="frame is-cutout"><img src="../assets/sm/fresha-app.webp" srcset="../assets/sm/fresha-app.webp 800w, ../assets/fresha-app.webp 1800w" sizes="(min-width: 960px) 70vw, 92vw" width="1800" height="1134" alt="Three Fresha app screens. Home: your fridge, a Scan food button and recent scans marked 97% safe, 48% check and 14% bin. Result: chicken breast at 97% freshness, safe to eat, 1.3 kg of CO₂e saved, with I’ll eat it and Bin it buttons. Impact: 6.4 kg of CO₂e saved this month and rewards to plant a tree or get £5 off fresh food." loading="lazy" decoding="async"></span></figure>
+        <div class="case-media fz-split" id="try" data-reveal>
+          <div class="fz-split__text">
+            <h3 class="case-h3" style="font:400 clamp(26px,2.6vw,36px)/1.05 var(--serif);letter-spacing:-0.02em">Try it.</h3>
+            <p class="body" style="margin-top:14px">This is the app, running in your browser. Tap through it inside the phone.</p>
+            <ol class="fz-steps"><li>Tap <b>Scan food</b> and pick the <b>chicken</b>. Then eat it, and watch the CO₂ you saved land on <b>Impact</b>.</li><li>Scan the <b>leftover rice</b> and the <b>bagged salad</b>: amber and red get different advice and actions.</li><li>Scan the <b>ham, still sealed</b>. Fresha can’t read it, and says so.</li></ol>
+            <p class="note">The scan is simulated: the food you pick decides the reading. Nothing is sent anywhere, and Rewards and Profile open nothing yet.</p>
+          </div>
+          <div class="fz" data-fz>
+            <div class="fz__stage"><div class="fz__phone"><div class="fz__screen" role="group" aria-label="Interactive Fresha prototype"></div></div></div>
+            <p class="fz__ctl"><button type="button" data-reset>Start again</button></p>
+            <noscript><img src="../assets/sm/fresha-app.webp" alt="Three Fresha app screens: Home, a 97% Result and Impact" width="800" height="504"></noscript>
+          </div>
+        </div>
+      </section>
+      <section class="case-chapter" id="versions" aria-labelledby="versions-title">
+        <div data-reveal>
+          <p class="ledger ledger--compact"><span class="ledger__no num">04</span><span class="ledger__name">Result, three versions</span><span class="ledger__year"></span></p>
+          <h2 class="case-h2" id="versions-title">The answer kept moving up.</h2>
+          <div class="case-text"><p class="body">Result is the screen people come for, so it changed the most. Each version fixed what the last one made people work for.</p></div>
+        </div>
+        <ol class="versions case-media" data-reveal>
+          <li><span class="frame"><img src="../assets/fresha-result-v1.webp" width="560" height="1036" alt="Version 1, on the scanner: a 97% ring above “Food is safe to eat!” and two bullet points of small text" loading="lazy" decoding="async"></span>
+            <h3><span>v1</span>On the scanner, 2025</h3>
+            <p>A ring and a verdict on the device itself. <b>Changed because</b> the bullets were too small to read at arm’s length, and there was nowhere to go next.</p></li>
+          <li><span class="frame"><img src="../assets/fresha-result-v2.webp" width="560" height="1036" alt="Version 2, the competition app: a 97% ring, “Your Chicken is Fresh to eat!”, a CO₂ Impact Insight list and a tree illustration" loading="lazy" decoding="async"></span>
+            <h3><span>v2</span>Competition app, 2025/26</h3>
+            <p>The app added the CO₂ story. <b>Changed because</b> the facts and the tree took more room than the verdict, and you still couldn’t say what you did with the food.</p></li>
+          <li><span class="frame"><img src="../assets/fresha-result-v3.webp" width="560" height="1036" alt="Version 3, the 2026 redesign: 97% freshness, Safe to eat in large type, when to eat it, 1.3 kg of CO₂e in one line, and I’ll eat it or Bin it" loading="lazy" decoding="async"></span>
+            <h3><span>v3</span>Redesign, 2026</h3>
+            <p>The verdict sits right under the number, with when to eat it and how to cook it. The CO₂ is one line. <b>Two buttons</b>, I’ll eat it or Bin it, close the loop and feed Impact.</p></li>
+        </ol>
+      </section>
+      <section class="case-chapter" id="noread" aria-labelledby="noread-title">
+        <div data-reveal>
+          <p class="ledger ledger--compact"><span class="ledger__no num">05</span><span class="ledger__name">When there’s no reading</span><span class="ledger__year">Hard case</span></p>
+          <h2 class="case-h2" id="noread-title">No reading means no number.</h2>
+          <div class="case-text"><p class="body">The sensor reads the air just above the food. Sealed packs, a scanner held too far away and food straight from the freezer give it almost nothing to read. The tempting fix is to show a best guess. A wrong “97%” on chicken is worse than no answer, so Fresha shows none.</p>
+            <dl class="callouts rules"><div><dt>Never guess</dt><dd>An empty, dashed ring instead of a percentage, and no colour that could be read as a verdict.</dd></div><div><dt>Say why, then what to do</dt><dd>The three likely causes, each with the fix: open the pack, hold it 2 to 5 cm away, let it warm up.</dd></div><div><dt>Always a way out</dt><dd>Try again, or go by the date on the pack. Nothing is logged as safe without a reading.</dd></div></dl>
+            <button type="button" class="jump" data-fz-open="noread"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11L13 8z" fill="currentColor"/></svg>Open this case in the prototype</button>
+          </div>
+        </div>
+        <figure class="case-media" data-curtain><div class="case-grid noread-pair"><span class="frame is-cutout"><img src="../assets/fresha-noread.webp" width="600" height="1195" alt="Fresha’s no-reading screen: an empty dashed ring, “No reading yet”, three likely causes with their fixes, and buttons to try again or go by the date instead" loading="lazy" decoding="async"></span><span class="frame is-cutout"><img src="../assets/fresha-noread-retry.webp" width="600" height="1195" alt="After opening the pack and scanning again: 91% freshness, safe to eat" loading="lazy" decoding="async"></span></div><figcaption>No reading on the sealed pack, then 91% once it’s opened.</figcaption></figure>
       </section>
       <section class="case-chapter" id="form" aria-labelledby="form-title">
         <div data-reveal>
-          <p class="ledger ledger--compact"><span class="ledger__no num">04</span><span class="ledger__name">Sketch to form</span><span class="ledger__year"></span></p>
+          <p class="ledger ledger--compact"><span class="ledger__no num">06</span><span class="ledger__name">Sketch to form</span><span class="ledger__year"></span></p>
           <h2 class="case-h2" id="form-title">One hand, one glance.</h2>
           <div class="case-text"><p class="body">A one-handed body with a fold-out stand, a clear READY state, and a sensor head that sits close to the food without touching it. The result reads at a glance, so the decision takes a second, not a sniff test.</p></div>
         </div>
@@ -114,6 +160,7 @@
 
 </main>
 <script src="../case.js" defer></script>
+<script src="app.js" defer></script>
 <script src="../motion.js" defer></script>
 </body>
 </html>
