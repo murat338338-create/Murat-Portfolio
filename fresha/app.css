@@ -184,6 +184,8 @@
 .fz__ctl { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; font-size: 13.5px; color: var(--ink-3); }
 .fz__ctl button { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .fz__ctl button:hover { color: var(--accent); }
+.fz__ctl a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.fz__ctl a:hover { color: var(--accent); }
 
 @media (prefers-reduced-motion: reduce) {
   .fz__view, .fz__ring .arc { animation: none; }
