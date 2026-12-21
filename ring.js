@@ -62,25 +62,62 @@
     ring.addEventListener('pointermove', e => { a.to((e.clientX / innerWidth - .5) * 7); b.to((e.clientY / innerHeight - .5) * -4); });
     ring.addEventListener('pointerleave', () => { a.to(0); b.to(0); });
   }
-  if (!calm) gsap.to({ v: 0 }, { v: 1, duration: 1.5, ease: 'expo.out', onUpdate() { intro = this.targets()[0].v; draw(); } });
+  const rise = () => { if (!calm) gsap.to({ v: 0 }, { v: 1, duration: 1.5, ease: 'expo.out', onUpdate() { intro = this.targets()[0].v; draw(); } }); };
 
-  /* ---------- the ring turns to Droop, its cover fills the screen, and it becomes the real thing ---------- */
-  const dEl = $('[data-droop]'), dr = Scenes.droop(dEl), open = $('[data-open]');
+  /* ---------- first visit: the disc spins up while the covers load, then the page opens out of its centre hole ---------- */
+  const html = document.documentElement, cover = $('.intro');
+  if (cover && html.classList.contains('is-intro')) {
+    lenis && lenis.stop();
+    const cd = cover.querySelector('.intro__cd'), arc = cover.querySelector('circle'), spin = cd.querySelector('.disc').animate([{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], { duration: 900, iterations: Infinity });
+    spin.playbackRate = .15;
+    const imgs = cards.slice(0, UNIQUE).map(c => c.querySelector('img'));
+    const t0 = performance.now(); let shown = 0, gone = false;
+    const loaded = () => imgs.filter(i => i.complete && i.naturalWidth).length / imgs.length;
+    const tick = () => {
+      if (gone) return;
+      const t = performance.now() - t0, real = loaded();
+      shown += (Math.min(real, t / 700) - shown) * .18; // never faster than 0.7 s, never ahead of what has really loaded
+      arc.style.strokeDashoffset = 1 - shown; spin.playbackRate = .15 + shown * 2.4;
+      if ((shown > .985 && t > 700) || t > 2600) open(); else requestAnimationFrame(tick);
+    };
+    const open = () => {
+      if (gone) return; gone = true;
+      try { sessionStorage.setItem('mk-in', '1'); } catch (e) {}
+      const r = cd.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, far = Math.hypot(Math.max(cx, innerWidth - cx), Math.max(cy, innerHeight - cy)) + 40;
+      const hole = { v: r.width * .09 };
+      const set = () => { const m = `radial-gradient(circle at ${cx}px ${cy}px, transparent ${hole.v}px, #000 ${hole.v + 1}px)`; cover.style.webkitMaskImage = m; cover.style.maskImage = m; };
+      set(); arc.style.strokeDashoffset = 0;
+      gsap.timeline({ onComplete: () => { cover.remove(); html.classList.remove('is-intro'); lenis && lenis.start(); ScrollTrigger.refresh(); } })
+        .to(spin, { playbackRate: 6, duration: .25, ease: 'power2.in' })
+        .to(hole, { v: far, duration: .95, ease: 'expo.inOut', onUpdate: set }, '>-.05')
+        .to(cd, { scale: 1.6, opacity: 0, duration: .6, ease: 'power2.in' }, '<')
+        .to(cover.querySelector('.intro__name'), { opacity: 0, y: -12, duration: .3, ease: 'power2.in' }, '<')
+        .add(rise, '<.3');
+    };
+    cover.addEventListener('pointerdown', open); addEventListener('keydown', open, { once: true });
+    requestAnimationFrame(tick);
+  } else rise();
+
+  /* ---------- the ring turns as you scroll, then breaks apart as the project list arrives ---------- */
+  const open = $('[data-open]');
+  if (!calm) ScrollTrigger.create({ trigger: open, start: 'top top', end: 'bottom bottom', scrub, onUpdate: s => { scrollRot = -UNIQUE * STEP * .5 * smooth(seg(s.progress, 0, .8)); burst = seg(s.progress, .62, 1); draw(); } });
+
+  /* ---------- after the list, a Droop cover fills the screen and becomes the real thing ---------- */
+  const dOpen = $('[data-dopen]'), dEl = $('[data-droop]'), dr = Scenes.droop(dEl);
   if (!calm) {
     const photo = dEl.querySelector('.droop__photo'), side = [dEl.querySelector('.droop__line'), dEl.querySelector('.droop__side')];
+    const cd = dOpen.querySelector('.dopen__cd'), cdImg = cd.querySelector('img'), cdDisc = cd.querySelector('.disc');
     let k0 = null, box = null, slumped = false;
     const letters = dr.letters.map(l => { const i = document.createElement('span'); i.style.cssText = 'position:static;display:inline-block'; i.textContent = l.textContent; l.textContent = ''; l.append(i); return i; });
-    const aim = () => { // where the front cover sits, and where the same crop sits in the full photo
-      const keepState = [scrollRot, keep, flat, burst, intro, tx, ty];
-      scrollRot = -UNIQUE * STEP; keep = 0; flat = 1; burst = 0; intro = 1; tx = ty = 0; draw();
-      const pin = open.firstElementChild.getBoundingClientRect(), c = cards[front].querySelector('img').getBoundingClientRect();
+    const aim = () => { // where the cover sits, and where the same crop sits in the full photo
+      const pin = dOpen.firstElementChild.getBoundingClientRect(), c = cdImg.getBoundingClientRect();
       k0 = { x: c.left - pin.left, y: c.top - pin.top, s: c.width };
       photo.style.transform = 'none'; const p = photo.getBoundingClientRect(); box = { x: p.left - pin.left, y: p.top - pin.top, w: p.width, h: p.height };
-      [scrollRot, keep, flat, burst, intro, tx, ty] = keepState; draw();
     };
     const at = p => {
-      const turn = smooth(seg(p, .02, .3)); scrollRot = -UNIQUE * STEP * turn; keep = 1 - seg(p, .02, .24); flat = smooth(seg(p, .22, .34)); burst = seg(p, .34, .5); draw();
-      const z = seg(p, .34, .52), e = z * z * (3 - 2 * z);
+      const o = seg(p, 0, .14); cdDisc.style.transform = `translateX(${(1 - Math.abs(1 - o * 2)) * 40}%) rotate(${o * 220}deg)`;
+      const z = seg(p, .14, .42), e = z * z * (3 - 2 * z);
+      cd.style.opacity = z > 0 ? 0 : 1;
       dEl.style.visibility = z > 0 ? 'visible' : '';
       dEl.style.background = z >= 1 ? '#dd9ea2' : 'none'; dEl.classList.toggle('is-full', z >= 1);
       const sx = .25, sy = 200 / 1752, sw = .5, sh = 1168 / 1752;
@@ -90,12 +127,12 @@
       photo.style.transformOrigin = '0 0';
       photo.style.transform = z >= 1 ? '' : `translate(${X}px,${Y}px) scale(${k})`;
       photo.style.clipPath = z >= 1 ? '' : `inset(${sy * i * 100}% ${sx * i * 100}% ${(1 - sy - sh) * i * 100}% ${sx * i * 100}%)`;
-      const w = seg(p, .47, .6);
+      const w = seg(p, .38, .56);
       letters.forEach((l, n) => { const q = 1 - Math.pow(1 - seg(w, n * .13, n * .13 + .6), 4); l.style.transform = `translateY(${(1 - q) * -110}%)`; l.style.opacity = q; });
-      const t = 1 - Math.pow(1 - seg(p, .56, .64), 3); side.forEach(s => { s.style.opacity = t; s.style.transform = `translateY(${(1 - t) * 30}px)`; s.style.pointerEvents = t > .5 ? '' : 'none'; });
-      const want = p > .74; if (want !== slumped) { slumped = want; dr.go(want ? 1 : 0); }
+      const t = 1 - Math.pow(1 - seg(p, .5, .6), 3); side.forEach(s => { s.style.opacity = t; s.style.transform = `translateY(${(1 - t) * 30}px)`; s.style.pointerEvents = t > .5 ? '' : 'none'; });
+      const want = p > .72; if (want !== slumped) { slumped = want; dr.go(want ? 1 : 0); }
     };
-    ScrollTrigger.create({ trigger: open, start: 'top top', end: 'bottom bottom', scrub, onRefresh: s => { measure(); aim(); at(s.progress); }, onUpdate: s => k0 && at(s.progress) });
+    ScrollTrigger.create({ trigger: dOpen, start: 'top top', end: 'bottom bottom', scrub, onRefresh: s => { aim(); at(s.progress); }, onUpdate: s => k0 && at(s.progress) });
   }
   addEventListener('resize', () => { measure(); draw(); });
 

@@ -48,9 +48,10 @@ const page = ({ dir, title, desc, body, home, theme, js }) => {
 <link rel="icon" href="${r}favicon.svg">
 <link rel="preload" href="${r}fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${r}next.css">
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('fx')</script>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('fx')${home ? ";try{if(!sessionStorage.getItem('mk-in')&&!location.hash)document.documentElement.classList.add('is-intro')}catch(e){}" : ''}}</script>
 </head>
-<body class="p-${home ? 'home' : dir}">
+<body class="p-${home ? 'home' : dir}">${home ? `
+<div class="intro" aria-hidden="true"><div class="intro__cd"><span class="disc"></span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" pathLength="1"/></svg></div><p class="intro__name">Murat Kurul</p></div>` : ''}
 <a class="skip" href="#main">Skip to the work</a>
 <header class="nav"><nav aria-label="Main"><a class="nav__me" href="${home ? '#top' : '../'}">Murat Kurul</a>${home ? '' : `<span class="nav__here">${title.split(/[,.]/)[0]}</span>`}<span class="nav__links"><a href="${r}#work" data-spy="work">Work</a><a href="${r}#about" data-spy="about">About</a><a href="${r}#contact" data-spy="contact">Contact</a><a class="nav__cta" href="mailto:mmuratkurul@gmail.com">Email me</a></span></nav></header>
 <main id="main">
@@ -105,18 +106,21 @@ const half = id => { const [, n, l, bg, ink, u] = by[id]; return `<a class="half
 page({
   home: true, title: 'Murat Kurul, designer', desc: 'Lamps, apps, clothes, a tea brand and a basketball court. Work by Murat Kurul.', theme: '#fbf5ee', body: `
 <h1 class="sr">Murat Kurul, multidisciplinary designer</h1>
-<section class="open" id="top" data-open data-nav="Start"><div class="open__pin">
+<section class="open open--ring" id="top" data-open data-nav="Start"><div class="open__pin">
   <div class="ring" data-ring role="group" aria-label="Every project, as a ring of CDs. Drag it to turn it.">
     <div class="ring__stage">${[0, 1].map(k => P.map((p, i) => `<a class="rcd" href="${p[5] || '#work'}"${ext(p[5])} data-id="${p[0]}" data-name="${p[1]}" data-line="${p[2]}" draggable="false"${k ? ' tabindex="-1" aria-hidden="true"' : ` aria-label="${p[1]}. ${p[2]}"`} style="--edge:${p[3]}"><span class="rcd__edge"></span><img src="img/cd-${p[0]}.webp" alt="" width="560" height="560" draggable="false" decoding="async"></a>`).join('')).join('')}</div>
     <div class="ring__txt" aria-live="polite"><p class="ring__name">Droop</p><p class="ring__line">A knitted band for your back</p></div>
     <div class="ring__ctl"><button type="button" class="arrow" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="arrow" data-step="1" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
-  ${droop('', 'droop/')}
 </div></section>
 <section class="pile" id="work" data-nav="All projects"><h2 class="huge" data-lines>The whole pile</h2>
   <ul>${P.map((p, i) => { const inner = `<b>${p[1]}</b><span>${p[2]}</span>`; const st = `style="--bg:${p[3]};--ink:${p[4]};--dx:${[2, -1, 1.4, -1.8, .6, 1.8, -.6, 1, -1.4, 0, 2.2, -.4, 1.2, -1, .8, -1.6][i % 16]}%"`; return `<li>${p[5] ? `<a class="spine" ${st} href="${p[5]}"${ext(p[5])} data-id="${p[0]}">${inner}</a>` : `<button type="button" class="spine" ${st} data-id="${p[0]}" data-dialog>${inner}</button>`}</li>`; }).join('')}</ul>
   <div class="peek" aria-hidden="true"><span class="disc"></span><img alt="" width="560" height="560"></div>
 </section>
+<section class="open open--droop" data-dopen data-nav="Droop"><div class="open__pin">
+  <div class="dopen__cd" aria-hidden="true"><span class="disc"></span><img src="img/cd-droop.webp" alt="" width="560" height="560" decoding="async"><p class="dopen__txt"><b>Droop</b><span>A knitted band for your back</span></p></div>
+  ${droop('', 'droop/')}
+</div></section>
 <section class="pair" data-pair data-nav="Fresha, Liman">${half('fresha')}${half('liman')}</section>
 <section class="scene scene--yen" data-scene data-nav="Yen"><div class="pin">${yen('', 'yen/')}</div></section>
 <section class="pair" data-pair data-nav="AERØ, Tunnel Vision">${half('aero')}${half('tunnel-vision')}</section>
