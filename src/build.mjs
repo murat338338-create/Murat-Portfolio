@@ -135,7 +135,7 @@ page({
 <section class="pair" data-pair data-nav="Late Game, No Bell">${half('late-game')}${half('lime')}</section>
 <section class="pair" data-pair data-nav="Flush, Settle">${half('flush')}${half('settle')}</section>
 <section class="about" id="about" data-nav="About"><div><h2 class="huge" data-lines>Hi, I’m Murat</h2><p class="lead">I’m a multidisciplinary designer in Richmond, London. I studied industrial design at Loughborough and spent a year in product development at Contex Textile and Conuk Ltd.</p><p class="lead">I’m open to design roles, and to moving for one.</p></div><div class="about__me">${img('', 'me', 'Murat Kurul', 1000, 1477)}</div></section>
-<section class="contact" id="contact" data-nav="Contact"><span class="disc contact__disc" data-spin></span><h2 class="huge" data-lines>Let’s make something</h2><p><a class="mail" href="mailto:mmuratkurul@gmail.com">mmuratkurul@gmail.com</a></p><p class="links"><a href="https://www.linkedin.com/in/murat-kurul" target="_blank" rel="noopener">LinkedIn</a><a href="classic/">My older site</a></p><p class="note">Droop, Yen, Kambur, Tazele, Home Court, Flush, Late Game and No Bell are concepts I set myself. Their photographs are AI-generated (Higgsfield). Flush is a 3D model I built for this site.</p></section>`
+<section class="contact" id="contact" data-nav="Contact"><span class="disc contact__disc" data-spin></span><h2 class="huge" data-lines>Let’s make something</h2><p><a class="mail" href="mailto:mmuratkurul@gmail.com">mmuratkurul@gmail.com</a></p><p class="links"><a href="https://www.linkedin.com/in/murat-kurul" target="_blank" rel="noopener">LinkedIn</a><a href="classic/">My older site</a></p><p class="note">Droop, Yen, Kambur, Tazele, Home Court, Flush, Late Game and No Bell are concepts I set myself. Their photographs are AI-generated (Higgsfield).</p></section>`
 });
 
 /* ---------- project pages ---------- */
@@ -244,36 +244,42 @@ const nightSvg = () => {
   <text x="${((sx(450) + sx(690)) / 2).toFixed(0)}" y="364" class="sgl">cheap night rate</text>
   ${ticks}<g class="ph"><line x1="0" y1="364" x2="0" y2="392"/><circle cx="0" cy="364" r="5"/></g></svg>`;
 };
-const FPARTS = [['head', 'Head', 'Topped with a slice of the same granite, so when it is down you only see kerb.'],
-  ['ring', 'Light ring', 'Fills as the car charges, so you can check it from your window.'],
-  ['reel', 'Cable reel', 'Pays the cable out to the car and pulls it back in. It never lies across the path.'],
-  ['lift', 'Lift', 'A sealed screw that raises the head. No oil to leak into the drain.'],
-  ['tray', 'Drain tray', 'Rain that gets into the well runs out to the gully.'],
-  ['duct', 'Duct', 'Runs under the pavement to your own meter, through the channel councils already fit.']];
+const FPARTS = [['Granite cap', 'A slice of the same stone as the kerb. Down, it is all you see.', 8],
+  ['Light ring', 'Fills as the car charges, so you can check it from your window.', 15],
+  ['Head', 'Marine-grade stainless steel, with a standard Type 2 socket and a flap against rain.', 27],
+  ['Cable reel', 'A spring drum that pays the cable out to the car and pulls it back in.', 47],
+  ['Lift', 'A sealed electric actuator. It stops and drops back if anything is in the way.', 56],
+  ['Frame and well', 'Ductile iron, built to the load class for kerbs, so a lorry can run over it.', 66],
+  ['Drain and heater', 'Water runs out to the gully, and a low heater stops it freezing shut.', 77],
+  ['Power module', 'Earth-leak and DC-fault protection, the meter link and the off-peak timer. An armoured cable runs under the pavement to the house.', 87]];
+const STEPS = [['Pay', 'Tap your phone on the cap. It only answers to your household.'],
+  ['Rise', 'The lift raises the head 25 cm. If a foot or a bag is on it, it stops.'],
+  ['Plug in', 'The cable reels out to the car. Power flows only once the plug is locked in.'],
+  ['Charge', 'From your own meter, on the cheap night rate, as UK law has required of home chargers since 2022.'],
+  ['Sink', 'Unplug, and the cable reels in and the head goes down. The kerb is level again.']];
 page({
-  dir: 'flush', js: 'post.js', title: 'Flush, an electric car charger built into the kerb. Murat Kurul', desc: 'For homes with no driveway. It sits level with the kerb, rises when you tap a card, and no cable ever crosses the pavement.', theme: '#1b1e22', body: `
-<section class="brh" data-fl-hero data-state="off"><div class="brh__stage"><canvas tabindex="0" aria-label="The Flush kerb charger in 3D. Drag or use the arrow keys to turn it."></canvas>${img('../', 'flush-kerb', 'A granite kerb stone with a charger head risen out of it, a lime light ring round its top and a black cable reaching towards the road', 1200, 1200, 'eager class="brh__still"')}</div>
-  <div class="brh__t"><h1 class="huge">Flush</h1><p class="lead">An electric car charger built into the kerb, for the homes with no driveway. No cable ever crosses the pavement.</p></div>
-  <div class="brh__out" aria-live="polite"><p class="brh__r"><span class="brh__n">Flat</span><span class="brh__u"></span></p><p class="brh__say">Down, it is just kerb. You can walk on it, park by it, sweep past it.</p><div class="brh__b"><button class="btn brh__go" type="button">Tap your card</button><span class="hint">Drag it to turn it</span></div></div>
-</section>
+  dir: 'flush', js: 'post.js', title: 'Flush, an electric car charger built into the kerb. Murat Kurul', desc: 'For homes with no driveway. It sits level with the kerb, rises when you pay, and no cable ever crosses the pavement.', theme: '#1b1e22', body: `
+<section class="flh"><picture><source media="(max-width:760px)" srcset="../img/flush-hero-m.webp"><img src="../img/flush-hero.webp" alt="A brushed steel charger with a granite top risen out of a wet London kerb at dusk, a lime light line round its top and a cable running to a parked electric car" width="2000" height="1125" fetchpriority="high"></picture>
+  <div class="flh__t"><h1 class="huge">Flush</h1><p class="lead">An electric car charger built into the kerb, for homes with no driveway. No cable ever crosses the pavement.</p></div><p class="flh__note">Concept render</p></section>
 <section class="brq flq"><p class="huge">No driveway means no cheap charging. So people run a cable out of the window and across the pavement.</p><div><p class="lead">Charging at home costs a few pence a mile. Public chargers cost several times that, so people with a terraced house try to charge from their own socket.</p><p class="lead">The cable lies across the path all night. Someone with a pram, a stick or a white cane has to get over it in the dark.</p></div></section>
 <section class="scene scene--brr" style="--len:4.4"><div class="pin brr flr" data-fl-night data-on="flat">
   <div class="brr__h"><h2 class="h1" data-lines>One night on the street</h2><p>Scroll from five in the evening to eight in the morning. Watch the car, the kerb and the pavement.</p></div>
   <div class="brr__out" aria-live="off"><p class="brr__t">17:00</p><p class="brr__r"><span class="brr__n">Kerb flat</span></p><p class="brr__say">An ordinary kerb.</p><p class="brr__c">No car outside</p></div>
   <div class="brr__svg">${nightSvg()}</div>
 </div></section>
-<section class="ny-air fl-air"><p class="huge">Down, it is just kerb.</p><p class="lead">Its top is cut from the same granite as the stones either side, so the street keeps its look. It only rises for a card it knows, and it charges from your own meter, so you pay the price you pay indoors.</p></section>
-<section class="scene scene--brp" style="--len:2.6"><div class="pin brp" data-fl-parts>
-  <div class="brp__stage"><canvas tabindex="0" aria-label="The charger pulled apart into its six parts. Drag to turn it."></canvas>${img('../', 'flush-parts', 'The kerb charger pulled apart into six parts', 1200, 1200, 'class="brh__still"')}${FPARTS.map(([k], i) => `<span class="brp__dot" data-k="${k}" aria-hidden="true">${i + 1}</span>`).join('')}</div>
-  <div class="brp__t"><h2 class="h1" data-lines>Six parts under one stone</h2><ol class="brp__list">${FPARTS.map(([, a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol></div>
-</div></section>
+<section class="flv" data-fl-film><div class="flv__t"><h2 class="h1" data-lines>Pay, and it rises</h2><p class="lead">Down, it is just kerb. Tap your phone on the cap and the head lifts out of the stone.</p></div>
+  <video src="rise.mp4" poster="../img/flush-down.webp" muted loop playsinline preload="none" aria-label="A phone taps a flat granite kerb, and a steel charger head rises out of it"></video></section>
+<section class="flw"><h2 class="h1" data-lines>How it would work</h2><ol class="flw__s">${STEPS.map(([a, b], i) => `<li><span>${i + 1}</span><b>${a}</b><p>${b}</p></li>`).join('')}</ol>
+  <div class="flw__x"><p class="lead">Pop-up chargers already exist. One rises out of the pavement as a bollard, another is a flat socket you plug a personal adaptor into. Flush goes in the kerb, not the pavement, so there is no edge to trip on. It keeps its own cable, so there is nothing to carry. And it runs on the house’s own meter, at the price you pay indoors.</p></div></section>
+<section class="fle"><div class="fle__stage"><img src="../img/flush-exploded.webp" alt="The charger pulled apart into eight parts stacked in a column: granite cap, light ring, steel head, cable reel, lift, iron frame, drain tray and power module" width="1400" height="1400" loading="lazy">${FPARTS.map(([, , y], i) => `<span class="fle__dot" style="top:${y}%" aria-hidden="true">${i + 1}</span>`).join('')}</div>
+  <div class="fle__t"><h2 class="h1" data-lines>Eight parts under one stone</h2><ol class="fle__list">${FPARTS.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol></div></section>
 <section class="brf"><h2 class="h1" data-lines>Why it matters</h2><div class="brf__g">
   <div><p class="brf__n">£1,500</p><p>a year a driver can save by charging at home instead of running a petrol or diesel car.</p><p class="note">${L('https://www.gov.uk/government/news/new-63-million-boost-for-britains-electric-vehicle-revolution', 'Department for Transport, July 2025')}</p></div>
   <div><p class="brf__n">2p</p><p>a mile is what home electricity can cost. That price is out of reach without a driveway.</p><p class="note">${L('https://www.gov.uk/government/news/new-63-million-boost-for-britains-electric-vehicle-revolution', 'Same announcement')}</p></div>
   <div><p class="brf__n">£25m</p><p>set aside to help councils cut cable channels under pavements. Flush is the part that sits at the end of one.</p><p class="note">${L('https://www.gov.uk/government/news/new-63-million-boost-for-britains-electric-vehicle-revolution', 'Same announcement')}</p></div>
 </div></section>
 <section class="split" style="--bg:#cfff4a;--ink:#1b1e22"><div class="brs"><svg viewBox="0 0 400 400" aria-hidden="true"><rect x="40" y="230" width="320" height="60" fill="#a9a59c"/><rect x="150" y="170" width="100" height="60" fill="#2e3136"/><rect x="150" y="170" width="100" height="10" fill="#a9a59c"/><rect x="150" y="180" width="100" height="5" fill="#1b1e22"/><path d="M250 210 C 290 240 320 240 350 200" fill="none" stroke="#1b1e22" stroke-width="10" stroke-linecap="round"/></svg></div><div><h2 class="h1" data-lines>Made for the street it sits in</h2><p>It fits the space of one standard kerb stone and uses the under-pavement channel councils are already paying for. A company that makes chargers and street equipment could fit it on a whole road in a week.</p><p>One per house, on the house’s own meter. Nobody queues for a public charger.</p></div></section>
-${tests('What I’d test first', [['With people who use the pavement', 'Walk it with someone who uses a white cane and someone with a buggy. Check it really reads as plain kerb, raised and down.'], ['With a council', 'Ask a highways officer what a kerb charger must survive: a lorry wheel, a gritter, a road sweeper.'], ['In the rain', 'Fill the well with water and grit in winter and see whether the drain tray keeps up.']], `<p class="note">A concept I set myself, not made with or for any charger maker or council. The charger is a 3D model I built for this page, not a tested product, and the night on the street is an example.</p>`, 'tests--br tests--fl')}
+${tests('What I’d test first', [['With people who use the pavement', 'Walk it with someone who uses a white cane and someone with a buggy. Check it reads as plain kerb when it is down.'], ['With a council', 'Ask a highways officer what a kerb charger must survive: a lorry wheel, a gritter, a road sweeper.'], ['In the rain', 'Fill the well with water and grit in winter and see whether the drain tray keeps up.']], `<p class="note">A concept I set myself, not made with or for any charger maker or council. The pictures and film are AI renders (Higgsfield) of my design, not a built product, and the night on the street is an example.</p>`, 'tests--br tests--fl')}
 ${next('tazele')}` });
 const H = { img, L, tests, next };
 page({ dir: 'no-bell', js: '../campaigns.js', title: 'No Bell, slow down for deer in Richmond Park. Murat Kurul', desc: 'He doesn’t have a bell. A concept campaign asking hire-bike riders to slow down for the deer in Richmond Park.', theme: '#c96a32', body: noBell(H) });
