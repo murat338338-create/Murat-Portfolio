@@ -7,7 +7,7 @@
   const ring = $('[data-ring]'), stage = $('.ring__stage'), cards = $$('.rcd'), N = cards.length, STEP = 360 / N, UNIQUE = N / 2;
   const nameEl = $('.ring__name'), lineEl = $('.ring__line'), txt = $('.ring__txt'), ctl = $('.ring__ctl');
   const disc = document.createElement('span'); disc.className = 'disc';
-  let R = 500, H = 800, S = 240, phone = false, user = 0, scrollRot = 0, keep = 1, burst = 0, flat = 0, intro = calm ? 1 : 0, front = -1, tx = 0, ty = 0;
+  let away = 0, R = 500, H = 800, S = 240, phone = false, user = 0, scrollRot = 0, keep = 1, burst = 0, flat = 0, intro = calm ? 1 : 0, front = -1, tx = 0, ty = 0;
   const measure = () => { const b = ring.getBoundingClientRect(); H = b.height; phone = innerWidth <= 760; S = cards[0].offsetWidth; R = phone ? innerWidth * .74 : Math.min(innerWidth * .37, H * .74); };
   const wrap = a => ((a + 180) % 360 + 360) % 360 - 180;
   const GAP = 17, SPREAD = STEP + GAP;
@@ -33,8 +33,8 @@
     }
     const out = clamp(1 - bd / (STEP * .5));
     disc.style.transform = `translateZ(-3px) translateX(${out * 44 * (1 - flat)}%) rotate(${out * 70 + rot * 2}deg)`;
-    ctl.style.opacity = Math.min(intro, 1 - flat * 2, 1 - burst * 3); txt.style.opacity = Math.min(intro, 1 - flat * 2, 1 - burst * 3, clamp(.15 + out * 1.6)); ctl.style.pointerEvents = flat > .3 || burst > .2 ? 'none' : '';
-    ctl.style.visibility = flat > .5 ? 'hidden' : '';
+    ctl.style.opacity = Math.min(intro, 1 - away); txt.style.opacity = Math.min(intro, 1 - away, clamp(.15 + out * 1.6)); ctl.style.pointerEvents = away > .3 ? 'none' : '';
+    ctl.style.visibility = txt.style.visibility = away > .98 ? 'hidden' : '';
   }
   const sp = new Spring(0, { damping: .9, response: .5, on: v => { user = v; draw(); } });
   const snap = v => Math.round((v + scrollRot) / STEP) * STEP - scrollRot;
@@ -100,10 +100,10 @@
 
   /* ---------- the ring turns as you scroll, then breaks apart as the project list arrives ---------- */
   const open = $('[data-open]');
-  // turns while pinned; once the list starts to slide up, the CDs fly apart over it, so the screen is never left empty
+  // the name and arrows fade as soon as you scroll; the ring turns while pinned, then scrolls away whole
   if (!calm) ScrollTrigger.create({ trigger: open, start: 'top top', end: 'bottom top', scrub, onUpdate: s => {
     const pinned = clamp((open.offsetHeight - innerHeight) / open.offsetHeight);
-    scrollRot = -UNIQUE * STEP * .5 * smooth(seg(s.progress, 0, pinned)); burst = seg(s.progress, pinned - .04, pinned + .3); draw();
+    away = smooth(seg(s.progress, 0, .08)); scrollRot = -UNIQUE * STEP * .5 * smooth(seg(s.progress, 0, pinned)); draw();
   } });
 
   /* ---------- after the list, a Droop cover fills the screen and becomes the real thing ---------- */
