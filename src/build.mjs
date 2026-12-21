@@ -30,6 +30,7 @@ const P = [
   ['look-good', 'Look Good, Play Good?', 'My dissertation, on what kit does to how you play', '#e8e6e1', '#1a1a1a', 'writing/look-good-play-good/'],
   ['anatude', 'Anatude', 'Layered clothes for climbers, a group project', '#2f3a8f', '#f5e9d6', 'classic/#anatude'],
   ['conuk', 'Conuk', 'A website for a London textile company', '#7b1d1d', '#f4ece4', 'https://conukltd.co.uk/'],
+  ['portfolio', 'This site', 'My portfolio, built as a ring of CDs', '#1d1d1f', '#fbf5ee', 'this-site/'],
   ['ring', 'Signet ring', 'A silver ring for my family', '#5b5f63', '#f1efe9', 'classic/#ring-title'],
   ['furniture', 'Furniture', 'A chair from reclaimed farm timber', '#a7744a', '#1d140c', 'classic/#furniture-title'],
   ['outpace', 'Outpace', 'A chase game on Roblox', '#d3121c', '#fff4ec', 'https://www.roblox.com/games/127296835315714/OUTPACE'],
@@ -281,6 +282,21 @@ page({
 <section class="split" style="--bg:#cfff4a;--ink:#1b1e22"><div class="brs"><svg viewBox="0 0 400 400" aria-hidden="true"><rect x="40" y="230" width="320" height="60" fill="#a9a59c"/><rect x="150" y="170" width="100" height="60" fill="#2e3136"/><rect x="150" y="170" width="100" height="10" fill="#a9a59c"/><rect x="150" y="180" width="100" height="5" fill="#1b1e22"/><path d="M250 210 C 290 240 320 240 350 200" fill="none" stroke="#1b1e22" stroke-width="10" stroke-linecap="round"/></svg></div><div><h2 class="h1" data-lines>Made for the street it sits in</h2><p>It fits the space of one standard kerb stone and uses the under-pavement channel councils are already paying for. A company that makes chargers and street equipment could fit it on a whole road in a week.</p><p>One per house, on the house’s own meter. Nobody queues for a public charger.</p></div></section>
 ${tests('What I’d test first', [['With people who use the pavement', 'Walk it with someone who uses a white cane and someone with a buggy. Check it reads as plain kerb when it is down.'], ['With a council', 'Ask a highways officer what a kerb charger must survive: a lorry wheel, a gritter, a road sweeper.'], ['In the rain', 'Fill the well with water and grit in winter and see whether the drain tray keeps up.']], `<p class="note">A concept I set myself, not made with or for any charger maker or council. The pictures and film are AI renders (Higgsfield) of my design, not a built product, and the night on the street is an example.</p>`, 'tests--br tests--fl')}
 ${next('tazele')}` });
+page({
+  dir: 'this-site', title: 'This site, my portfolio built as a ring of CDs. Murat Kurul', desc: 'How I designed this portfolio: every project gets a cover, and the covers turn in a ring.', theme: '#1d1d1f', body: `
+<section class="pfh"><div class="pfh__t"><h1 class="huge">This site</h1><p class="lead">My portfolio, built as a ring of CDs. Every project gets a cover, like an album.</p></div>
+  ${img('../', 'pf-hero', 'This portfolio open on a laptop: a ring of square project covers with Droop at the front', 1800, 1157, 'eager class="pfh__img"')}</section>
+<section class="pfs"><div class="pfs__t"><h2 class="h1" data-lines>Scroll, and the ring turns</h2><p class="lead">Then it breaks apart into a pile you read like a shelf. Each spine is the colour of its project. Point at one and its cover slides out.</p></div>
+  ${img('../', 'pf-pile', 'The project list, drawn as a leaning pile of coloured CD spines', 1440, 900, 'class="pfs__img"')}</section>
+<section class="pfp"><h2 class="h1" data-lines>Made for a phone too</h2><p class="lead">Every page is checked on a small phone, a large phone, a tablet and a desktop.</p>
+  <div class="pfp__row">${[1, 2, 3].map((n, i) => img('../', 'pf-m' + n, ['The ring of covers on a phone', 'The Kambur lamp on a phone', 'The pile of spines on a phone'][i], 600, 1299)).join('')}</div></section>
+<section class="pfr"><h2 class="h1" data-lines>Rules I kept</h2><ol>
+  <li><b>One idea per screen.</b><span>Each project opens on one picture and one line.</span></li>
+  <li><b>Every button does something.</b><span>Pull Yen’s cuff, slump Droop, drop the ball on Home Court.</span></li>
+  <li><b>Motion follows your scroll.</b><span>Stop scrolling and it stops. Grab the ring and it turns with your hand.</span></li>
+  <li><b>Calm when you ask.</b><span>With reduced motion on, everything still works, it just keeps still.</span></li>
+</ol><p class="pfr__how">Drawn in Figma first, then coded in HTML, CSS and JavaScript, with GSAP and Lenis for the scroll. It runs as a static site on GitHub Pages.</p></section>
+${next('droop')}` });
 const H = { img, L, tests, next };
 page({ dir: 'no-bell', js: '../campaigns.js', title: 'No Bell, slow down for deer in Richmond Park. Murat Kurul', desc: 'He doesn’t have a bell. A concept campaign asking hire-bike riders to slow down for the deer in Richmond Park.', theme: '#c96a32', body: noBell(H) });
 page({ dir: 'late-game', js: '../campaigns.js', title: 'Late Game, a basketball league for over-65s. Murat Kurul', desc: 'A made-up basketball league for over-65s where every shirt number is the player’s age.', theme: '#c8452c', body: lateGame(H) });
