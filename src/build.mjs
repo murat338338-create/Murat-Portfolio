@@ -21,7 +21,7 @@ const P = [
   ['home-court', 'Home Court', 'An outdoor court painted with carpets', '#3a3c42', '#f1b02a', 'home-court/'],
   ['late-game', 'Late Game', 'A basketball league for over-65s', '#c8452c', '#f6ecdc', 'late-game/'],
   ['lime', 'No Bell', 'Deer posters for Forest e-bike riders in Richmond Park', '#c96a32', '#1f2a17', 'no-bell/'],
-  ['nearly', 'Nearly', 'A pebble that lets you feel how long an MRI scan has left', '#22201f', '#f08a5d', 'nearly/'],
+  ['flush', 'Flush', 'An electric car charger built into the kerb', '#1b1e22', '#cfff4a', 'flush/'],
   ['settle', 'Settle', 'An app for shared house bills', '#3b2fa0', '#f1eeff', 'settle/'],
   ['taigh-clo', 'Taigh Clò', 'A weaver’s tiny home on Harris', '#5c6246', '#fbf0d2', 'taigh-clo/'],
   ['postura', 'Postura', 'A wristband that notices the slouch', '#b6e04a', '#1d2b06', 'postura/'],
@@ -133,9 +133,9 @@ page({
   <div class="hc__stage">${court()}</div>
 </div></section>
 <section class="pair" data-pair data-nav="Late Game, No Bell">${half('late-game')}${half('lime')}</section>
-<section class="pair" data-pair data-nav="Nearly, Settle">${half('nearly')}${half('settle')}</section>
+<section class="pair" data-pair data-nav="Flush, Settle">${half('flush')}${half('settle')}</section>
 <section class="about" id="about" data-nav="About"><div><h2 class="huge" data-lines>Hi, I’m Murat</h2><p class="lead">I’m a multidisciplinary designer in Richmond, London. I studied industrial design at Loughborough and spent a year in product development at Contex Textile and Conuk Ltd.</p><p class="lead">I’m open to design roles, and to moving for one.</p></div><div class="about__me">${img('', 'me', 'Murat Kurul', 1000, 1477)}</div></section>
-<section class="contact" id="contact" data-nav="Contact"><span class="disc contact__disc" data-spin></span><h2 class="huge" data-lines>Let’s make something</h2><p><a class="mail" href="mailto:mmuratkurul@gmail.com">mmuratkurul@gmail.com</a></p><p class="links"><a href="https://www.linkedin.com/in/murat-kurul" target="_blank" rel="noopener">LinkedIn</a><a href="classic/">My older site</a></p><p class="note">Droop, Yen, Kambur, Tazele, Home Court, Nearly, Late Game and No Bell are concepts I set myself. Their photographs are AI-generated (Higgsfield). Nearly is a 3D model I built for this site.</p></section>`
+<section class="contact" id="contact" data-nav="Contact"><span class="disc contact__disc" data-spin></span><h2 class="huge" data-lines>Let’s make something</h2><p><a class="mail" href="mailto:mmuratkurul@gmail.com">mmuratkurul@gmail.com</a></p><p class="links"><a href="https://www.linkedin.com/in/murat-kurul" target="_blank" rel="noopener">LinkedIn</a><a href="classic/">My older site</a></p><p class="note">Droop, Yen, Kambur, Tazele, Home Court, Flush, Late Game and No Bell are concepts I set myself. Their photographs are AI-generated (Higgsfield). Flush is a 3D model I built for this site.</p></section>`
 });
 
 /* ---------- project pages ---------- */
@@ -226,50 +226,54 @@ page({
 <section class="guess"><div><h2 class="huge" data-lines>It won’t guess</h2><p>A sealed pack gives the sensor nothing to read, so Fresha shows a dashed ring and no number. A wrong 97% on chicken is worse than no answer.</p><p>Most brands would hide that. I’d put it on a poster.</p><p><a class="more" href="../fresha/">See the scanner and the app</a></p></div><div class="guess__s"><img src="../assets/fresha-noread.webp" alt="The app showing a dashed ring and No reading yet for sealed ham" loading="lazy" decoding="async"></div></section>
 ${tests('What I’d test first', [['The promise', 'Fresha is a concept. Before a real poster says “Eat it”, a lab has to prove the reading, food by food.'], ['Use-by dates', 'They’re there for safety. The campaign must never tell anyone to eat something past one.'], ['The ring', 'Show the posters for two seconds each. If people can’t say what amber means, the words have to do more.']], '<p class="note">A concept campaign for a competition project. The readings are made up. The food, posters, bin and film are drawn in code from my own design, and the scanner is my 3D render.</p>', 't-fr')}
 ${next('droop')}` });
-/* ---------- Nearly: a pebble for MRI scans ---------- */
-const SHIRT = ['#d94f3d', '#f2b01e', '#2546c4', '#0e6a66', '#f7a1b5', '#7d1526', '#f4511e', '#35111e', '#8fc3ea', '#123f2f'];
-// top view of the pebble and a timeline of a knee scan, drawn once; nearly-page.mjs moves it
-const scanSvg = () => {
-  const SEQ = [30, 210, 240, 270, 210, 300], GAP = 30, X0 = 560, X1 = 1150;
-  const total = SEQ.reduce((a, b) => a + b, 0) + GAP * (SEQ.length - 1), sx = d => d / total * (X1 - X0);
-  let t = 0, segs = '';
-  SEQ.forEach((d, i) => { const x = X0 + sx(t); segs += `<rect x="${x.toFixed(1)}" y="300" width="${sx(d).toFixed(1)}" height="30" rx="6" class="sg"/><rect x="${x.toFixed(1)}" y="300" width="0" height="30" rx="6" class="sgf"/><text x="${(x + sx(d) / 2).toFixed(1)}" y="362" class="sgl">${i + 1}</text>`; t += d + GAP; });
-  const beads = Array.from({ length: 8 }, (_, i) => { const a = i / 8 * Math.PI * 2 - Math.PI / 2; return `<circle class="bd" cx="${(250 + Math.cos(a) * 122).toFixed(1)}" cy="${(260 + Math.sin(a) * 92).toFixed(1)}" r="21"/>`; }).join('');
-  return `<svg viewBox="0 0 1200 460" data-x0="${X0}" data-x1="${X1}" role="img" aria-label="The pebble seen from above, with its eight beads, beside a timeline of six scans">
-  <g class="pbw"><g class="pb" style="transform-origin:280px 260px"><ellipse cx="280" cy="260" rx="236" ry="168" class="pb__s"/><ellipse cx="250" cy="260" rx="70" ry="54" class="pb__d"/>${beads}<path d="M514 262 C 540 262 548 268 560 268" class="pb__l"/></g></g>
-  <g class="tl">${segs}<g class="ph"><line x1="0" y1="282" x2="0" y2="346"/><circle cx="0" cy="282" r="6"/></g>
-  <text x="${X0}" y="410" class="sgt">0:00</text><text x="${X1}" y="410" class="sgt" text-anchor="end">${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}</text></g></svg>`;
+/* ---------- Flush: an EV charger in the kerb ---------- */
+// a terraced street at night, side on, and a timeline from 17:00 to 08:00; flush-page.mjs moves it
+const nightSvg = () => {
+  const X0 = 80, X1 = 1120, sx = m => X0 + m / 900 * (X1 - X0);
+  const ticks = [0, 180, 360, 540, 720, 900].map(m => `<text x="${sx(m).toFixed(0)}" y="420" class="sgt" text-anchor="middle">${String((17 + m / 60) % 24).padStart(2, '0')}:00</text>`).join('');
+  return `<svg viewBox="0 0 1200 440" data-x0="${X0}" data-x1="${X1}" role="img" aria-label="A terraced house at night, side on, with a car parked at the kerb and a charger rising out of it, above a timeline from 5pm to 8am">
+  <rect x="0" y="0" width="1200" height="300" class="sky"/>
+  <g class="house"><rect x="160" y="40" width="420" height="250" class="hs"/><rect x="200" y="80" width="110" height="90" class="win"/><rect x="420" y="150" width="70" height="140" class="door"/><rect x="590" y="40" width="420" height="250" class="hs hs--2"/><rect x="660" y="80" width="110" height="90" class="win2"/></g>
+  <rect x="0" y="290" width="1200" height="18" class="pave"/><rect x="0" y="308" width="1200" height="40" class="road"/>
+  <g class="walker" style="opacity:0"><circle cx="120" cy="246" r="9"/><path d="M120 256 v26 M112 290 l8 -10 l8 10 M106 266 l28 4"/><rect x="134" y="262" width="26" height="18" rx="6"/><circle cx="138" cy="286" r="4"/><circle cx="156" cy="286" r="4"/></g>
+  <g class="fh"><rect x="604" y="290" width="40" height="22" rx="3" class="fh__b"/><rect x="604" y="290" width="40" height="4" class="fh__r"/></g>
+  <rect x="580" y="304" width="90" height="10" class="kerb"/>
+  <path d="M640 286 C 660 300 690 300 708 282" class="cab" style="opacity:0"/>
+  <g class="car" transform="translate(760 0)"><path d="M700 300 h330 q10 0 10 -10 v-26 q0 -8 -8 -10 l-60 -10 l-40 -34 q-6 -6 -16 -6 h-120 q-10 0 -18 6 l-46 36 l-26 6 q-8 2 -8 10 v28 q0 10 10 10 z" class="car__b"/><circle cx="770" cy="302" r="22" class="car__w"/><circle cx="970" cy="302" r="22" class="car__w"/><rect x="704" y="268" width="8" height="10" rx="2" class="car__p"/></g>
+  <rect x="${X0}" y="372" width="${X1 - X0}" height="12" rx="6" class="sg"/><rect x="${sx(450).toFixed(1)}" y="372" width="${(sx(690) - sx(450)).toFixed(1)}" height="12" rx="6" class="sgc"/><rect x="${sx(450).toFixed(1)}" y="372" width="0" height="12" rx="6" class="sgf"/>
+  <text x="${((sx(450) + sx(690)) / 2).toFixed(0)}" y="364" class="sgl">cheap night rate</text>
+  ${ticks}<g class="ph"><line x1="0" y1="364" x2="0" y2="392"/><circle cx="0" cy="364" r="5"/></g></svg>`;
 };
-const NPARTS = [['top', 'Top shell', 'Soft silicone, warm to hold, with a dish for your thumb.'],
-  ['beads', 'Ring of beads', 'Eight small air pockets. One rises for each eighth of the scan that is done.'],
-  ['lung', 'Lung', 'A soft bladder that swells and falls in the quiet, six times a minute.'],
-  ['call', 'Call chamber', 'Squeeze hard and the staff are called, just like the old ball.'],
-  ['base', 'Base shell', 'Shaped to sit in a relaxed hand, left or right.'],
-  ['line', 'Air line', 'Plugs into the tube the scanner already runs to the call ball.']];
+const FPARTS = [['head', 'Head', 'Topped with a slice of the same granite, so when it is down you only see kerb.'],
+  ['ring', 'Light ring', 'Fills as the car charges, so you can check it from your window.'],
+  ['reel', 'Cable reel', 'Pays the cable out to the car and pulls it back in. It never lies across the path.'],
+  ['lift', 'Lift', 'A sealed screw that raises the head. No oil to leak into the drain.'],
+  ['tray', 'Drain tray', 'Rain that gets into the well runs out to the gully.'],
+  ['duct', 'Duct', 'Runs under the pavement to your own meter, through the channel councils already fit.']];
 page({
-  dir: 'nearly', js: 'post.js', title: 'Nearly, a pebble that tells you how long an MRI scan has left. Murat Kurul', desc: 'A pebble you hold in an MRI scanner. It runs on air, and lets you feel how much of each scan is left, so you can keep still.', theme: '#22201f', body: `
-<section class="brh" data-ny-hero data-state="quiet"><div class="brh__stage"><canvas tabindex="0" aria-label="The Nearly pebble in 3D. Drag or use the arrow keys to turn it."></canvas>${img('../', 'nearly-pebble', 'A soft putty-coloured pebble with a ring of eight orange beads round a thumb dish, and a clear air line out of its tail', 1200, 1200, 'eager class="brh__still"')}</div>
-  <div class="brh__t"><h1 class="huge">Nearly</h1><p class="lead">A pebble you hold inside an MRI scanner. You can feel how much of each scan is left, so it’s easier to keep still.</p></div>
-  <div class="brh__out" aria-live="polite"><p class="brh__r"><span class="brh__n">3:30</span><span class="brh__u"> left of this scan</span></p><p class="brh__say">Before the scan starts, it breathes slowly in your hand.</p><div class="brh__b"><button class="btn brh__go" type="button">Start a scan</button><span class="hint">Drag the pebble to turn it</span></div></div>
+  dir: 'flush', js: 'post.js', title: 'Flush, an electric car charger built into the kerb. Murat Kurul', desc: 'For homes with no driveway. It sits level with the kerb, rises when you tap a card, and no cable ever crosses the pavement.', theme: '#1b1e22', body: `
+<section class="brh" data-fl-hero data-state="off"><div class="brh__stage"><canvas tabindex="0" aria-label="The Flush kerb charger in 3D. Drag or use the arrow keys to turn it."></canvas>${img('../', 'flush-kerb', 'A granite kerb stone with a charger head risen out of it, a lime light ring round its top and a black cable reaching towards the road', 1200, 1200, 'eager class="brh__still"')}</div>
+  <div class="brh__t"><h1 class="huge">Flush</h1><p class="lead">An electric car charger built into the kerb, for the homes with no driveway. No cable ever crosses the pavement.</p></div>
+  <div class="brh__out" aria-live="polite"><p class="brh__r"><span class="brh__n">Flat</span><span class="brh__u"></span></p><p class="brh__say">Down, it is just kerb. You can walk on it, park by it, sweep past it.</p><div class="brh__b"><button class="btn brh__go" type="button">Tap your card</button><span class="hint">Drag it to turn it</span></div></div>
 </section>
-<section class="brq nyq"><p class="huge">You lie in a loud tube and you’re told to keep still. Nobody can tell you for how long.</p><div><p class="lead">Each scan is a run of loud sequences, from half a minute to five. Between them it goes quiet, and you don’t know if it’s over.</p><p class="lead">So people move. A swallow, an itch, a shift of the shoulder, and that sequence has to be done again.</p></div></section>
-<section class="scene scene--brr" style="--len:4.4"><div class="pin brr nyr" data-ny-scan data-on="quiet">
-  <div class="brr__h"><h2 class="h1" data-lines>You can feel what’s left</h2><p>One bead rises for each eighth of the scan that’s done. In the quiet the beads drop and the pebble breathes, so you know you can swallow. Scroll through a knee scan.</p></div>
-  <div class="brr__out" aria-live="off"><p class="brr__t">0:00</p><p class="brr__r"><span class="brr__n">Scan 1 of 6</span></p><p class="brr__say">Loud. Keep still.</p><p class="brr__c">0 of 6 scans done</p></div>
-  <div class="brr__svg">${scanSvg()}</div>
+<section class="brq flq"><p class="huge">No driveway means no cheap charging. So people run a cable out of the window and across the pavement.</p><div><p class="lead">Charging at home costs a few pence a mile. Public chargers cost several times that, so people with a terraced house try to charge from their own socket.</p><p class="lead">The cable lies across the path all night. Someone with a pram, a stick or a white cane has to get over it in the dark.</p></div></section>
+<section class="scene scene--brr" style="--len:4.4"><div class="pin brr flr" data-fl-night data-on="flat">
+  <div class="brr__h"><h2 class="h1" data-lines>One night on the street</h2><p>Scroll from five in the evening to eight in the morning. Watch the car, the kerb and the pavement.</p></div>
+  <div class="brr__out" aria-live="off"><p class="brr__t">17:00</p><p class="brr__r"><span class="brr__n">Kerb flat</span></p><p class="brr__say">An ordinary kerb.</p><p class="brr__c">No car outside</p></div>
+  <div class="brr__svg">${nightSvg()}</div>
 </div></section>
-<section class="ny-air"><p class="huge">No metal. No battery. Just air.</p><p class="lead">The magnet in a 3 tesla scanner is about 60,000 times stronger than the Earth’s. Nothing with metal or a battery can go in your hand. So Nearly runs on the air tube every scanner already has for the call ball. The scanner knows how long each sequence takes, so it can puff the beads up on time.</p></section>
-<section class="scene scene--brp" style="--len:2.6"><div class="pin brp" data-ny-parts>
-  <div class="brp__stage"><canvas tabindex="0" aria-label="The pebble pulled apart into its six parts. Drag to turn it."></canvas>${img('../', 'nearly-parts', 'The pebble pulled apart into six parts', 1200, 1200, 'class="brh__still"')}${NPARTS.map(([k], i) => `<span class="brp__dot" data-k="${k}" aria-hidden="true">${i + 1}</span>`).join('')}</div>
-  <div class="brp__t"><h2 class="h1" data-lines>Six soft parts</h2><ol class="brp__list">${NPARTS.map(([, a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol></div>
+<section class="ny-air fl-air"><p class="huge">Down, it is just kerb.</p><p class="lead">Its top is cut from the same granite as the stones either side, so the street keeps its look. It only rises for a card it knows, and it charges from your own meter, so you pay the price you pay indoors.</p></section>
+<section class="scene scene--brp" style="--len:2.6"><div class="pin brp" data-fl-parts>
+  <div class="brp__stage"><canvas tabindex="0" aria-label="The charger pulled apart into its six parts. Drag to turn it."></canvas>${img('../', 'flush-parts', 'The kerb charger pulled apart into six parts', 1200, 1200, 'class="brh__still"')}${FPARTS.map(([k], i) => `<span class="brp__dot" data-k="${k}" aria-hidden="true">${i + 1}</span>`).join('')}</div>
+  <div class="brp__t"><h2 class="h1" data-lines>Six parts under one stone</h2><ol class="brp__list">${FPARTS.map(([, a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol></div>
 </div></section>
-<section class="brf"><h2 class="h1" data-lines>What the research says</h2><div class="brf__g">
-  <div><p class="brf__n">19.8%</p><p>of MRI exams had at least one sequence scanned again, most often because the patient moved.</p><p class="note">${L('https://pubmed.ncbi.nlm.nih.gov/25963225/', 'Andre and others, Journal of the American College of Radiology, 2015')}</p></div>
-  <div><p class="brf__n">$115k</p><p>a year in lost scanner time, for each scanner, from movement alone.</p><p class="note">${L('https://pubmed.ncbi.nlm.nih.gov/25963225/', 'Same study')}</p></div>
-  <div><p class="brf__n">29.4%</p><p>of inpatient and A&amp;E exams had serious movement blur, against 7.5% for outpatients.</p><p class="note">${L('https://pubmed.ncbi.nlm.nih.gov/25963225/', 'Same study')}</p></div>
+<section class="brf"><h2 class="h1" data-lines>Why it matters</h2><div class="brf__g">
+  <div><p class="brf__n">£1,500</p><p>a year a driver can save by charging at home instead of running a petrol or diesel car.</p><p class="note">${L('https://www.gov.uk/government/news/new-63-million-boost-for-britains-electric-vehicle-revolution', 'Department for Transport, July 2025')}</p></div>
+  <div><p class="brf__n">2p</p><p>a mile is what home electricity can cost. That price is out of reach without a driveway.</p><p class="note">${L('https://www.gov.uk/government/news/new-63-million-boost-for-britains-electric-vehicle-revolution', 'Same announcement')}</p></div>
+  <div><p class="brf__n">£25m</p><p>set aside to help councils cut cable channels under pavements. Flush is the part that sits at the end of one.</p><p class="note">${L('https://www.gov.uk/government/news/new-63-million-boost-for-britains-electric-vehicle-revolution', 'Same announcement')}</p></div>
 </div></section>
-<section class="split" style="--bg:#f08a5d;--ink:#22201f"><div class="brs"><svg viewBox="0 0 400 400" aria-hidden="true"><ellipse cx="200" cy="200" rx="170" ry="122" fill="#d9cfc1"/><ellipse cx="190" cy="200" rx="50" ry="38" fill="#cbbfae"/>${Array.from({ length: 8 }, (_, i) => { const a = i / 8 * Math.PI * 2 - Math.PI / 2; return `<circle cx="${(190 + Math.cos(a) * 88).toFixed(1)}" cy="${(200 + Math.sin(a) * 66).toFixed(1)}" r="15" fill="${i < 5 ? '#22201f' : '#bfb3a3'}"/>`; }).join('')}</svg></div><div><h2 class="h1" data-lines>Made for the scanner it sits in</h2><p>It needs nothing new in the room. It uses the call ball’s air line, and the timing the scanner already has. A scanner maker could ship it in the box.</p><p>Fewer repeats means shorter lists, and fewer people asked to come back.</p></div></section>
-${tests('What I’d test first', [['With radiographers', 'Ask what they say to people now between sequences, and whether the beads would save them from shouting through the intercom.'], ['Children', 'Children are often sedated so they keep still. Test whether feeling the time left helps a seven-year-old hold on.'], ['Cold hands', 'Check older and shaky hands can feel one bead rise, and tune how far each one lifts.']], `<p class="note">A concept I set myself, not made with or for any scanner maker or hospital. The pebble is a 3D model I built for this page, not a tested medical device, and the knee scan timings are an example.</p>`, 'tests--br tests--ny')}
+<section class="split" style="--bg:#cfff4a;--ink:#1b1e22"><div class="brs"><svg viewBox="0 0 400 400" aria-hidden="true"><rect x="40" y="230" width="320" height="60" fill="#a9a59c"/><rect x="150" y="170" width="100" height="60" fill="#2e3136"/><rect x="150" y="170" width="100" height="10" fill="#a9a59c"/><rect x="150" y="180" width="100" height="5" fill="#1b1e22"/><path d="M250 210 C 290 240 320 240 350 200" fill="none" stroke="#1b1e22" stroke-width="10" stroke-linecap="round"/></svg></div><div><h2 class="h1" data-lines>Made for the street it sits in</h2><p>It fits the space of one standard kerb stone and uses the under-pavement channel councils are already paying for. A company that makes chargers and street equipment could fit it on a whole road in a week.</p><p>One per house, on the house’s own meter. Nobody queues for a public charger.</p></div></section>
+${tests('What I’d test first', [['With people who use the pavement', 'Walk it with someone who uses a white cane and someone with a buggy. Check it really reads as plain kerb, raised and down.'], ['With a council', 'Ask a highways officer what a kerb charger must survive: a lorry wheel, a gritter, a road sweeper.'], ['In the rain', 'Fill the well with water and grit in winter and see whether the drain tray keeps up.']], `<p class="note">A concept I set myself, not made with or for any charger maker or council. The charger is a 3D model I built for this page, not a tested product, and the night on the street is an example.</p>`, 'tests--br tests--fl')}
 ${next('tazele')}` });
 const H = { img, L, tests, next };
 page({ dir: 'no-bell', js: '../campaigns.js', title: 'No Bell, slow down for deer in Richmond Park. Murat Kurul', desc: 'He doesn’t have a bell. A concept campaign asking hire-bike riders to slow down for the deer in Richmond Park.', theme: '#c96a32', body: noBell(H) });

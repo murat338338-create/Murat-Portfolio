@@ -852,17 +852,19 @@ svg .vn{font:800 150px var(--unb);letter-spacing:-.06em;fill:var(--k,#10213f);te
 .dopen__txt{position:absolute;left:50%;top:calc(100% + 26px);translate:-50% 0;width:max-content;text-align:center;display:grid;gap:6px}
 .dopen__txt b{font-size:clamp(28px,3vw,44px);letter-spacing:-.045em;line-height:1}
 .dopen__txt span{font-size:15px}
-/* ---------- Nearly: Breather's product page, re-tuned for a scanner room ---------- */
-.p-nearly{--nav:#ece6dc;--petrol:#22201f;--mist:#ece6dc;--hot:#f08a5d;--water:#9fd6c0;--sand:#ece6dc}
-.p-nearly .brh[data-state=noise] .brh__r{color:var(--hot)}.p-nearly .brh[data-state=quiet] .brh__r,.p-nearly .brh[data-state=done] .brh__r{color:var(--water)}
-.nyq .huge{font-size:clamp(40px,5.4vw,92px);line-height:.98}
+/* ---------- Flush: the product page template, re-tuned for a street at night ---------- */
+.p-flush{--nav:#e9e7e2;--petrol:#1b1e22;--mist:#e9e7e2;--hot:#cfff4a;--water:#cfff4a;--sand:#e9e7e2}
+.p-flush .brh[data-state=on] .brh__r{color:var(--hot)}.p-flush .brh[data-state=off] .brh__r{color:var(--mist)}
+.flq .huge{font-size:clamp(40px,5.2vw,88px);line-height:.98}
 .ny-air{display:grid;gap:clamp(20px,3vw,40px);padding:clamp(90px,11vw,170px) var(--pad);background:var(--petrol);color:var(--mist)}
 .ny-air .huge{font-size:clamp(48px,8vw,140px);max-width:9em;line-height:.95}.ny-air .lead{max-width:34em}
-.nyr .pb__s{fill:#d9cfc1}.nyr .pb__d{fill:#cbbfae}.nyr .pb__l{fill:none;stroke:#b9b2a6;stroke-width:10;stroke-linecap:round}
-.nyr .pb{transition:transform .5s var(--out)}
-.nyr .bd{fill:#bfb3a3;transition:fill .25s,transform .3s var(--out);transform-box:fill-box;transform-origin:center}.nyr .bd.on{fill:#f08a5d;transform:scale(1.12)}
-.nyr .sg{fill:#22201f;opacity:.12}.nyr .sgf{fill:#f08a5d}.nyr .sgl,.nyr .sgt{font:600 20px var(--text);fill:#22201f;text-anchor:middle;opacity:.7}.nyr .sgt{text-anchor:start}
-.nyr .ph line{stroke:#22201f;stroke-width:3}.nyr .ph circle{fill:#22201f}
-.nyr[data-on=noise] .brr__r{color:#b8501f}.nyr[data-on=quiet] .brr__r,.nyr[data-on=done] .brr__r{color:#2c7a5e}
-.tests--ny{background:#9fd6c0;color:var(--petrol)}
-@media(prefers-reduced-motion:reduce){.nyr .bd,.nyr .pb{transition:none}}
+.flr .sky{fill:#1b1e22}.flr .hs{fill:#2a2e34}.flr .hs--2{fill:#262a2f}.flr .win{fill:#f3d99a;transition:opacity .4s}.flr .win2{fill:#3a3f46}.flr .door{fill:#4a3a33}
+.flr .pave{fill:#8d8a84}.flr .road{fill:#33363b}.flr .kerb{fill:#a9a59c}.flr .fh__b{fill:#2e3136}.flr .fh__r{fill:#cfff4a}
+.flr .cab{fill:none;stroke:#0d0e10;stroke-width:5;stroke-linecap:round;transition:opacity .3s}
+.flr .car__b{fill:#5d6470}.flr .car__w{fill:#121315}.flr .car__p{fill:#cfff4a}
+.flr .walker{fill:none;stroke:#e9e7e2;stroke-width:4;stroke-linecap:round;transition:opacity .3s}.flr .walker circle:first-child{fill:#e9e7e2}.flr .walker rect,.flr .walker circle{fill:#e9e7e2;stroke:none}
+.flr .sg{fill:#1b1e22;opacity:.14}.flr .sgc{fill:#1b1e22;opacity:.18}.flr .sgf{fill:#7aa31a}.flr .sgl,.flr .sgt{font:600 18px var(--text);fill:#1b1e22;text-anchor:middle;opacity:.7}
+.flr .ph line{stroke:#1b1e22;stroke-width:3}.flr .ph circle{fill:#1b1e22}
+.flr[data-on=charge] .brr__r{color:#4f6e0a}.flr[data-on=wait] .brr__r{color:#1b1e22}
+.tests--fl{background:#cfff4a;color:var(--petrol)}
+@media(prefers-reduced-motion:reduce){.flr .win,.flr .cab,.flr .walker{transition:none}}
