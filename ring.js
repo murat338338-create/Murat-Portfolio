@@ -33,7 +33,7 @@
     }
     const out = clamp(1 - bd / (STEP * .5));
     disc.style.transform = `translateZ(-3px) translateX(${out * 44 * (1 - flat)}%) rotate(${out * 70 + rot * 2}deg)`;
-    ctl.style.opacity = Math.min(intro, 1 - flat * 2); txt.style.opacity = Math.min(intro, 1 - flat * 2, clamp(.15 + out * 1.6)); ctl.style.pointerEvents = flat > .3 ? 'none' : '';
+    ctl.style.opacity = Math.min(intro, 1 - flat * 2, 1 - burst * 3); txt.style.opacity = Math.min(intro, 1 - flat * 2, 1 - burst * 3, clamp(.15 + out * 1.6)); ctl.style.pointerEvents = flat > .3 || burst > .2 ? 'none' : '';
     ctl.style.visibility = flat > .5 ? 'hidden' : '';
   }
   const sp = new Spring(0, { damping: .9, response: .5, on: v => { user = v; draw(); } });
@@ -100,7 +100,11 @@
 
   /* ---------- the ring turns as you scroll, then breaks apart as the project list arrives ---------- */
   const open = $('[data-open]');
-  if (!calm) ScrollTrigger.create({ trigger: open, start: 'top top', end: 'bottom bottom', scrub, onUpdate: s => { scrollRot = -UNIQUE * STEP * .5 * smooth(seg(s.progress, 0, .8)); burst = seg(s.progress, .62, 1); draw(); } });
+  // turns while pinned; once the list starts to slide up, the CDs fly apart over it, so the screen is never left empty
+  if (!calm) ScrollTrigger.create({ trigger: open, start: 'top top', end: 'bottom top', scrub, onUpdate: s => {
+    const pinned = clamp((open.offsetHeight - innerHeight) / open.offsetHeight);
+    scrollRot = -UNIQUE * STEP * .5 * smooth(seg(s.progress, 0, pinned)); burst = seg(s.progress, pinned - .04, pinned + .3); draw();
+  } });
 
   /* ---------- after the list, a Droop cover fills the screen and becomes the real thing ---------- */
   const dOpen = $('[data-dopen]'), dEl = $('[data-droop]'), dr = Scenes.droop(dEl);
