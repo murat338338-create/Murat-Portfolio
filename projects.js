@@ -210,5 +210,22 @@
     Scenes.passing(el, 'center 62%', go);
   });
   when('[data-film]', b => { const v = $('.film video'); const say = p => { b.textContent = p ? 'Pause the film' : 'Play the film'; b.setAttribute('aria-pressed', p); }; b.addEventListener('click', () => v.paused ? v.play() : v.pause()); v.addEventListener('play', () => say(true)); v.addEventListener('pause', () => say(false)); v.addEventListener('click', () => b.click()); });
+  /* ---------- Anatude: climb the Annapurna trail and the layers change ---------- */
+  when('[data-an-climb]', el => {
+    const m = el.querySelector('[data-m]'), place = el.querySelector('[data-place]'), vent = el.querySelector('[data-vent]'), dot = el.querySelector('[data-dot]'), hi = el.querySelector('.anc__hi');
+    const L = k => el.querySelector(`[data-layer="${k}"]`);
+    const C = [[232, 87, 42], [91, 63, 196], [20, 26, 58]];
+    const mix = t => { const [a, b, u] = t < .5 ? [C[0], C[1], t * 2] : [C[1], C[2], t * 2 - 1]; return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * u)).join(',')})`; };
+    const show = p => {
+      const h = Math.round(822 + (8091 - 822) * p);
+      m.textContent = h.toLocaleString('en-GB');
+      place.textContent = h < 2000 ? 'Pokhara' : h < 3600 ? 'Rhododendron forest' : h < 6000 ? 'Annapurna Base Camp' : 'Towards Annapurna I';
+      L('mid').classList.toggle('is-on', h >= 2500); L('shell').classList.toggle('is-on', h >= 4000);
+      vent.textContent = h < 3600 ? 'open' : 'shut';
+      el.style.setProperty('--bg', mix(p)); dot.style.bottom = `${(p * 100).toFixed(1)}%`;
+      hi.style.opacity = clamp((h - 3400) / 900);
+    };
+    scene(el.closest('.scene'), show);
+  });
   M.common();
 })();
