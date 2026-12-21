@@ -3,7 +3,9 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { PLATES, NOSE } from './plates.mjs';
 import { CARPETS, ORDER } from './carpets.mjs';
 import { noBell, lateGame } from './campaigns.mjs';
+import { createHash } from 'node:crypto';
 const here = new URL('.', import.meta.url), out = new URL('../', here);
+const V = createHash('md5').update(['next.css', 'core.js', 'scenes.js', 'ring.js', 'projects.js', 'campaigns.js'].map(f => readFileSync(new URL('../' + f, import.meta.url))).join('')).digest('hex').slice(0, 8);
 const knit = readFileSync(new URL('yen-knit.svg', here), 'utf8').replace('<svg ', '<svg class="knit" role="img" aria-label="Yen" ').replace(/<rect[^>]*>/g, '').replace(/\n+/g, '');
 const lines = readFileSync(new URL('img/lines.svg', out), 'utf8').match(/ d="([^"]+)"/)[1];
 
@@ -19,7 +21,7 @@ const P = [
   ['home-court', 'Home Court', 'An outdoor court painted with carpets', '#3a3c42', '#f1b02a', 'home-court/'],
   ['late-game', 'Late Game', 'A basketball league for over-65s', '#c8452c', '#f6ecdc', 'late-game/'],
   ['lime', 'No Bell', 'Deer posters for Forest e-bike riders in Richmond Park', '#c96a32', '#1f2a17', 'no-bell/'],
-  ['breather', 'Breather', 'A water post for hot sewing rows, a Siemens concept', '#0f2b2e', '#43c4ff', 'breather/'],
+  ['nearly', 'Nearly', 'A pebble that lets you feel how long an MRI scan has left', '#22201f', '#f08a5d', 'nearly/'],
   ['settle', 'Settle', 'An app for shared house bills', '#3b2fa0', '#f1eeff', 'settle/'],
   ['taigh-clo', 'Taigh Clò', 'A weaver’s tiny home on Harris', '#5c6246', '#fbf0d2', 'taigh-clo/'],
   ['postura', 'Postura', 'A wristband that notices the slouch', '#b6e04a', '#1d2b06', 'postura/'],
@@ -47,7 +49,7 @@ const page = ({ dir, title, desc, body, home, theme, js }) => {
 <meta name="theme-color" content="${theme}">
 <link rel="icon" href="${r}favicon.svg">
 <link rel="preload" href="${r}fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${r}next.css">
+<link rel="stylesheet" href="${r}next.css?v=${V}">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('fx')${home ? ";try{if(!sessionStorage.getItem('mk-in')&&!location.hash)document.documentElement.classList.add('is-intro')}catch(e){}" : ''}}</script>
 </head>
 <body class="p-${home ? 'home' : dir}">${home ? `
@@ -58,9 +60,9 @@ const page = ({ dir, title, desc, body, home, theme, js }) => {
 ${body}
 </main>
 ${['gsap', 'ScrollTrigger', 'SplitText', 'lenis'].map(l => `<script src="${r}lib/${l}.min.js" defer></script>`).join('\n')}
-<script src="${r}core.js" defer></script>
-<script src="${r}scenes.js" defer></script>
-${home ? '<script src="ring.js" defer></script>' : `<script src="${r}projects.js" defer></script>`}${js ? `\n<script src="${js}" defer></script>` : ''}
+<script src="${r}core.js?v=${V}" defer></script>
+<script src="${r}scenes.js?v=${V}" defer></script>
+${home ? `<script src="ring.js?v=${V}" defer></script>` : `<script src="${r}projects.js?v=${V}" defer></script>`}${js ? `\n<script src="${js}?v=${V}" defer></script>` : ''}
 </body>
 </html>
 `);
@@ -131,9 +133,9 @@ page({
   <div class="hc__stage">${court()}</div>
 </div></section>
 <section class="pair" data-pair data-nav="Late Game, No Bell">${half('late-game')}${half('lime')}</section>
-<section class="pair" data-pair data-nav="Breather, Settle">${half('breather')}${half('settle')}</section>
+<section class="pair" data-pair data-nav="Nearly, Settle">${half('nearly')}${half('settle')}</section>
 <section class="about" id="about" data-nav="About"><div><h2 class="huge" data-lines>Hi, I’m Murat</h2><p class="lead">I’m a multidisciplinary designer in Richmond, London. I studied industrial design at Loughborough and spent a year in product development at Contex Textile and Conuk Ltd.</p><p class="lead">I’m open to design roles, and to moving for one.</p></div><div class="about__me">${img('', 'me', 'Murat Kurul', 1000, 1477)}</div></section>
-<section class="contact" id="contact" data-nav="Contact"><span class="disc contact__disc" data-spin></span><h2 class="huge" data-lines>Let’s make something</h2><p><a class="mail" href="mailto:mmuratkurul@gmail.com">mmuratkurul@gmail.com</a></p><p class="links"><a href="https://www.linkedin.com/in/murat-kurul" target="_blank" rel="noopener">LinkedIn</a><a href="classic/">My older site</a></p><p class="note">Droop, Yen, Kambur, Tazele, Home Court, Breather, Late Game and No Bell are concepts I set myself. Their photographs are AI-generated (Higgsfield). Breather is a 3D model I built for this site.</p></section>`
+<section class="contact" id="contact" data-nav="Contact"><span class="disc contact__disc" data-spin></span><h2 class="huge" data-lines>Let’s make something</h2><p><a class="mail" href="mailto:mmuratkurul@gmail.com">mmuratkurul@gmail.com</a></p><p class="links"><a href="https://www.linkedin.com/in/murat-kurul" target="_blank" rel="noopener">LinkedIn</a><a href="classic/">My older site</a></p><p class="note">Droop, Yen, Kambur, Tazele, Home Court, Nearly, Late Game and No Bell are concepts I set myself. Their photographs are AI-generated (Higgsfield). Nearly is a 3D model I built for this site.</p></section>`
 });
 
 /* ---------- project pages ---------- */
@@ -224,52 +226,50 @@ page({
 <section class="guess"><div><h2 class="huge" data-lines>It won’t guess</h2><p>A sealed pack gives the sensor nothing to read, so Fresha shows a dashed ring and no number. A wrong 97% on chicken is worse than no answer.</p><p>Most brands would hide that. I’d put it on a poster.</p><p><a class="more" href="../fresha/">See the scanner and the app</a></p></div><div class="guess__s"><img src="../assets/fresha-noread.webp" alt="The app showing a dashed ring and No reading yet for sealed ham" loading="lazy" decoding="async"></div></section>
 ${tests('What I’d test first', [['The promise', 'Fresha is a concept. Before a real poster says “Eat it”, a lab has to prove the reading, food by food.'], ['Use-by dates', 'They’re there for safety. The campaign must never tell anyone to eat something past one.'], ['The ring', 'Show the posters for two seconds each. If people can’t say what amber means, the words have to do more.']], '<p class="note">A concept campaign for a competition project. The readings are made up. The food, posters, bin and film are drawn in code from my own design, and the scanner is my 3D render.</p>', 't-fr')}
 ${next('droop')}` });
-/* ---------- Breather: a Siemens concept ---------- */
+/* ---------- Nearly: a pebble for MRI scans ---------- */
 const SHIRT = ['#d94f3d', '#f2b01e', '#2546c4', '#0e6a66', '#f7a1b5', '#7d1526', '#f4511e', '#35111e', '#8fc3ea', '#123f2f'];
-const row = () => {
-  let st = '', ws = '';
-  for (let i = 0; i < 10; i++) {
-    const top = i < 5, x = 110 + (i % 5) * 175, ty = top ? 290 : 444, wy = top ? 238 : 582;
-    st += `<rect x="${x}" y="${ty}" width="150" height="86" rx="10" fill="#f7f3ea" stroke="#1d2b2c" stroke-opacity=".16" stroke-width="2"/><rect x="${x + 36}" y="${ty + (top ? 16 : 30)}" width="78" height="40" rx="9" fill="#1d2b2c"/><circle class="ml" cx="${x + 100}" cy="${ty + (top ? 28 : 58)}" r="6"/>`;
-    ws += `<g class="w" data-xy="${x + 75},${wy}" transform="translate(${x + 75} ${wy})"><rect x="-31" y="${top ? -10 : -16}" width="62" height="26" rx="13" fill="${SHIRT[i]}"/><circle cy="${top ? -8 : 8}" r="15" fill="#2a1c16"/></g>`;
-  }
-  return `<svg viewBox="0 0 1320 820" role="img" aria-label="Ten people sewing in two rows facing a belt, with the water post at the end of the row. When the light turns blue they all walk to the post.">
-<defs><radialGradient id="hg" cx="45%" cy="50%" r="70%"><stop offset="0" stop-color="#ff7a2f" stop-opacity=".95"/><stop offset="1" stop-color="#ff7a2f" stop-opacity=".15"/></radialGradient><radialGradient id="lg"><stop offset="0" stop-color="#43c4ff" stop-opacity=".75"/><stop offset="1" stop-color="#43c4ff" stop-opacity="0"/></radialGradient></defs>
-<rect width="1320" height="820" rx="28" fill="#e6dfd1"/><rect class="heat" width="1320" height="820" rx="28" fill="url(#hg)" opacity="0"/>
-<rect x="90" y="392" width="900" height="36" rx="10" fill="#c8bfae"/>${[0, 1, 2, 3, 4, 5].map(k => `<rect x="${150 + k * 140}" y="398" width="54" height="24" rx="5" fill="#9c8f78"/>`).join('')}
-${st}<circle class="halo" cx="1080" cy="410" r="120" fill="url(#lg)" opacity="0"/><rect x="1040" y="370" width="80" height="80" rx="18" fill="#e3e6e0" stroke="#1d2b2c" stroke-opacity=".25" stroke-width="2"/><circle class="lamp" cx="1080" cy="410" r="25" fill="#ecf3ee" stroke="#1d2b2c" stroke-width="4"/>
-${ws}</svg>`;
+// top view of the pebble and a timeline of a knee scan, drawn once; nearly-page.mjs moves it
+const scanSvg = () => {
+  const SEQ = [30, 210, 240, 270, 210, 300], GAP = 30, X0 = 560, X1 = 1150;
+  const total = SEQ.reduce((a, b) => a + b, 0) + GAP * (SEQ.length - 1), sx = d => d / total * (X1 - X0);
+  let t = 0, segs = '';
+  SEQ.forEach((d, i) => { const x = X0 + sx(t); segs += `<rect x="${x.toFixed(1)}" y="300" width="${sx(d).toFixed(1)}" height="30" rx="6" class="sg"/><rect x="${x.toFixed(1)}" y="300" width="0" height="30" rx="6" class="sgf"/><text x="${(x + sx(d) / 2).toFixed(1)}" y="362" class="sgl">${i + 1}</text>`; t += d + GAP; });
+  const beads = Array.from({ length: 8 }, (_, i) => { const a = i / 8 * Math.PI * 2 - Math.PI / 2; return `<circle class="bd" cx="${(250 + Math.cos(a) * 122).toFixed(1)}" cy="${(260 + Math.sin(a) * 92).toFixed(1)}" r="21"/>`; }).join('');
+  return `<svg viewBox="0 0 1200 460" data-x0="${X0}" data-x1="${X1}" role="img" aria-label="The pebble seen from above, with its eight beads, beside a timeline of six scans">
+  <g class="pbw"><g class="pb" style="transform-origin:280px 260px"><ellipse cx="280" cy="260" rx="236" ry="168" class="pb__s"/><ellipse cx="250" cy="260" rx="70" ry="54" class="pb__d"/>${beads}<path d="M514 262 C 540 262 548 268 560 268" class="pb__l"/></g></g>
+  <g class="tl">${segs}<g class="ph"><line x1="0" y1="282" x2="0" y2="346"/><circle cx="0" cy="282" r="6"/></g>
+  <text x="${X0}" y="410" class="sgt">0:00</text><text x="${X1}" y="410" class="sgt" text-anchor="end">${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}</text></g></svg>`;
 };
-const PARTS = [['ring', 'Light ring', 'Blue means the row is on a break. You can see it from anywhere on the floor.'],
-  ['sensor', 'Heat sensor', 'A black globe and a shaded air sensor, at the height people sit.'],
-  ['timer', 'Break timer', 'Counts the three minutes down, so nobody has to watch a clock.'],
-  ['fan', 'Fan', 'Blows across the people drinking, not across the cloth.'],
-  ['tap', 'Cold tap', 'Water below 15 °C, the temperature NIOSH advises.'],
-  ['cups', 'Cups', 'Steel cups on an arm, so the queue moves.'],
-  ['base', 'Tank and line link', 'Holds the water and tells the row’s machines to pause.']];
+const NPARTS = [['top', 'Top shell', 'Soft silicone, warm to hold, with a dish for your thumb.'],
+  ['beads', 'Ring of beads', 'Eight small air pockets. One rises for each eighth of the scan that is done.'],
+  ['lung', 'Lung', 'A soft bladder that swells and falls in the quiet, six times a minute.'],
+  ['call', 'Call chamber', 'Squeeze hard and the staff are called, just like the old ball.'],
+  ['base', 'Base shell', 'Shaped to sit in a relaxed hand, left or right.'],
+  ['line', 'Air line', 'Plugs into the tube the scanner already runs to the call ball.']];
 page({
-  dir: 'breather', js: 'post.js', title: 'Breather, a water post for hot sewing rows. Murat Kurul', desc: 'A water post for the end of every sewing row. When the row gets too hot, the whole row stops for water. A Siemens concept by Murat Kurul.', theme: '#0f2b2e', body: `
-<section class="brh" data-br-hero data-state="cool"><div class="brh__stage"><canvas tabindex="0" aria-label="The Breather post in 3D. Drag or use the arrow keys to turn it."></canvas>${img('../', 'breather-post', 'The Breather post: a pale column with a light ring, a fan, a timer, a cold tap and a water tank', 1200, 1500, 'eager class="brh__still"')}</div>
-  <div class="brh__t"><h1 class="huge">Breather</h1><p class="lead">A water post for the end of every sewing row, as a Siemens concept. When the row gets too hot, the whole row stops for water, and the break is paid.</p></div>
-  <div class="brh__out" aria-live="polite"><p class="brh__r"><span class="brh__n">27.2</span><span> °C at the row</span></p><p class="brh__say">The row is working.</p><div class="brh__b"><button class="btn brh__go" type="button">Make the row hot</button><span class="hint">Drag the post to turn it</span></div></div>
+  dir: 'nearly', js: 'post.js', title: 'Nearly, a pebble that tells you how long an MRI scan has left. Murat Kurul', desc: 'A pebble you hold in an MRI scanner. It runs on air, and lets you feel how much of each scan is left, so you can keep still.', theme: '#22201f', body: `
+<section class="brh" data-ny-hero data-state="quiet"><div class="brh__stage"><canvas tabindex="0" aria-label="The Nearly pebble in 3D. Drag or use the arrow keys to turn it."></canvas>${img('../', 'nearly-pebble', 'A soft putty-coloured pebble with a ring of eight orange beads round a thumb dish, and a clear air line out of its tail', 1200, 1200, 'eager class="brh__still"')}</div>
+  <div class="brh__t"><h1 class="huge">Nearly</h1><p class="lead">A pebble you hold inside an MRI scanner. You can feel how much of each scan is left, so it’s easier to keep still.</p></div>
+  <div class="brh__out" aria-live="polite"><p class="brh__r"><span class="brh__n">3:30</span><span class="brh__u"> left of this scan</span></p><p class="brh__say">Before the scan starts, it breathes slowly in your hand.</p><div class="brh__b"><button class="btn brh__go" type="button">Start a scan</button><span class="hint">Drag the pebble to turn it</span></div></div>
 </section>
-<section class="brq"><blockquote><p class="huge">“I actually avoid drinking more water because of the workload.”</p></blockquote><div><p class="lead">A sewer in Dhaka said this to ${L('https://cri.org/reports/my-body-is-burning-extreme-heat-and-labor-rights-in-bangladesh/', 'Climate Rights International')} in 2025. Her target was 150 pieces an hour.</p><p class="lead">When every hour has a target, stopping for a drink costs you pieces, and asking gets you noticed. So people wait until they feel faint.</p></div></section>
-<section class="scene scene--brr" style="--len:4.2"><div class="pin brr" data-br-row data-on="ok">
-  <div class="brr__h"><h2 class="h1" data-lines>Nobody has to ask</h2><p>The post reads the heat where the row sits. Past the limit, the light turns blue and the whole row stops for three paid minutes. Then they start again. Scroll through a made-up hot day.</p></div>
-  <div class="brr__out" aria-live="off"><p class="brr__t">08:00</p><p class="brr__r"><span class="brr__n">26.6</span> °C, limit 29</p><p class="brr__say">Under the limit. The row works.</p><p class="brr__c">0 breaks</p></div>
-  <div class="brr__svg">${row()}</div>
+<section class="brq nyq"><p class="huge">You lie in a loud tube and you’re told to keep still. Nobody can tell you for how long.</p><div><p class="lead">Each scan is a run of loud sequences, from half a minute to five. Between them it goes quiet, and you don’t know if it’s over.</p><p class="lead">So people move. A swallow, an itch, a shift of the shoulder, and that sequence has to be done again.</p></div></section>
+<section class="scene scene--brr" style="--len:4.4"><div class="pin brr nyr" data-ny-scan data-on="quiet">
+  <div class="brr__h"><h2 class="h1" data-lines>You can feel what’s left</h2><p>One bead rises for each eighth of the scan that’s done. In the quiet the beads drop and the pebble breathes, so you know you can swallow. Scroll through a knee scan.</p></div>
+  <div class="brr__out" aria-live="off"><p class="brr__t">0:00</p><p class="brr__r"><span class="brr__n">Scan 1 of 6</span></p><p class="brr__say">Loud. Keep still.</p><p class="brr__c">0 of 6 scans done</p></div>
+  <div class="brr__svg">${scanSvg()}</div>
 </div></section>
-<section class="scene scene--brp" style="--len:2.6"><div class="pin brp" data-br-parts>
-  <div class="brp__stage"><canvas tabindex="0" aria-label="The post pulled apart into its seven parts. Drag to turn it."></canvas>${img('../', 'breather-parts', 'The post pulled apart into seven parts', 1200, 1500, 'class="brh__still"')}${PARTS.map(([k], i) => `<span class="brp__dot" data-k="${k}" aria-hidden="true">${i + 1}</span>`).join('')}</div>
-  <div class="brp__t"><h2 class="h1" data-lines>Seven parts on one post</h2><ol class="brp__list">${PARTS.map(([, a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol></div>
+<section class="ny-air"><p class="huge">No metal. No battery. Just air.</p><p class="lead">The magnet in a 3 tesla scanner is about 60,000 times stronger than the Earth’s. Nothing with metal or a battery can go in your hand. So Nearly runs on the air tube every scanner already has for the call ball. The scanner knows how long each sequence takes, so it can puff the beads up on time.</p></section>
+<section class="scene scene--brp" style="--len:2.6"><div class="pin brp" data-ny-parts>
+  <div class="brp__stage"><canvas tabindex="0" aria-label="The pebble pulled apart into its six parts. Drag to turn it."></canvas>${img('../', 'nearly-parts', 'The pebble pulled apart into six parts', 1200, 1200, 'class="brh__still"')}${NPARTS.map(([k], i) => `<span class="brp__dot" data-k="${k}" aria-hidden="true">${i + 1}</span>`).join('')}</div>
+  <div class="brp__t"><h2 class="h1" data-lines>Six soft parts</h2><ol class="brp__list">${NPARTS.map(([, a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol></div>
 </div></section>
 <section class="brf"><h2 class="h1" data-lines>What the research says</h2><div class="brf__g">
-  <div><p class="brf__n">4.1%</p><p>of working time was lost to heat across eight factories in Dhaka.</p><p class="note">${L('https://www.ilr.cornell.edu/sites/default/files-d8/2026-09/gli-six-seasons-four-summers-report-sep-2026-final.pdf', 'Cornell Global Labor Institute, 2026')}</p></div>
-  <div><p class="brf__n">−13</p><p>beats a minute for men ironing at 40 °C when they had a fan and water. For women sewing, −7.</p><p class="note">${L('https://pubmed.ncbi.nlm.nih.gov/41130225/', 'University of Sydney, Lancet Planetary Health, 2025')}</p></div>
-  <div><p class="brf__n">1 cup</p><p>of water every 15 to 20 minutes is the advice for moderate work in the heat.</p><p class="note">${L('https://www.cdc.gov/niosh/heat-stress/recommendations/index.html', 'NIOSH')}</p></div>
+  <div><p class="brf__n">19.8%</p><p>of MRI exams had at least one sequence scanned again, most often because the patient moved.</p><p class="note">${L('https://pubmed.ncbi.nlm.nih.gov/25963225/', 'Andre and others, Journal of the American College of Radiology, 2015')}</p></div>
+  <div><p class="brf__n">$115k</p><p>a year in lost scanner time, for each scanner, from movement alone.</p><p class="note">${L('https://pubmed.ncbi.nlm.nih.gov/25963225/', 'Same study')}</p></div>
+  <div><p class="brf__n">29.4%</p><p>of inpatient and A&amp;E exams had serious movement blur, against 7.5% for outpatients.</p><p class="note">${L('https://pubmed.ncbi.nlm.nih.gov/25963225/', 'Same study')}</p></div>
 </div></section>
-<section class="split" style="--bg:#43c4ff;--ink:#0f2b2e"><div class="brs"><svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="#0f2b2e"/><circle cx="200" cy="200" r="86" fill="#e9f3ee"/><circle cx="200" cy="200" r="86" fill="none" stroke="#43c4ff" stroke-width="22"/></svg></div><div><h2 class="h1" data-lines>Why Siemens</h2><p>Siemens already sells the hard parts: signal lights for machines and sensors for buildings. Breather adds one rule on top. The light asks for the whole row, so no one person has to.</p><p>Brands already write heat into their supplier rules. This gives a factory a way to show it keeps them.</p></div></section>
-${tests('What I’d test first', [['Is it paid?', 'If the row stops and the pay stops too, people will cover the light. The three minutes have to be on the clock.'], ['Where it’s hottest', 'Ask three people who sew where the heat sits, and what happens now when someone feels faint.'], ['Women first', 'In the Sydney trial, cooling helped men more than women. Test the post with the women who sew.']], `<p class="note">A concept I set myself. It isn’t made with or for Siemens. The post is a 3D model I built for this page, not a CAD part, and the hot day is made up to show how it works.</p>`, 'tests--br')}
+<section class="split" style="--bg:#f08a5d;--ink:#22201f"><div class="brs"><svg viewBox="0 0 400 400" aria-hidden="true"><ellipse cx="200" cy="200" rx="170" ry="122" fill="#d9cfc1"/><ellipse cx="190" cy="200" rx="50" ry="38" fill="#cbbfae"/>${Array.from({ length: 8 }, (_, i) => { const a = i / 8 * Math.PI * 2 - Math.PI / 2; return `<circle cx="${(190 + Math.cos(a) * 88).toFixed(1)}" cy="${(200 + Math.sin(a) * 66).toFixed(1)}" r="15" fill="${i < 5 ? '#22201f' : '#bfb3a3'}"/>`; }).join('')}</svg></div><div><h2 class="h1" data-lines>Made for the scanner it sits in</h2><p>It needs nothing new in the room. It uses the call ball’s air line, and the timing the scanner already has. A scanner maker could ship it in the box.</p><p>Fewer repeats means shorter lists, and fewer people asked to come back.</p></div></section>
+${tests('What I’d test first', [['With radiographers', 'Ask what they say to people now between sequences, and whether the beads would save them from shouting through the intercom.'], ['Children', 'Children are often sedated so they keep still. Test whether feeling the time left helps a seven-year-old hold on.'], ['Cold hands', 'Check older and shaky hands can feel one bead rise, and tune how far each one lifts.']], `<p class="note">A concept I set myself, not made with or for any scanner maker or hospital. The pebble is a 3D model I built for this page, not a tested medical device, and the knee scan timings are an example.</p>`, 'tests--br tests--ny')}
 ${next('tazele')}` });
 const H = { img, L, tests, next };
 page({ dir: 'no-bell', js: '../campaigns.js', title: 'No Bell, slow down for deer in Richmond Park. Murat Kurul', desc: 'He doesn’t have a bell. A concept campaign asking hire-bike riders to slow down for the deer in Richmond Park.', theme: '#c96a32', body: noBell(H) });

@@ -852,3 +852,17 @@ svg .vn{font:800 150px var(--unb);letter-spacing:-.06em;fill:var(--k,#10213f);te
 .dopen__txt{position:absolute;left:50%;top:calc(100% + 26px);translate:-50% 0;width:max-content;text-align:center;display:grid;gap:6px}
 .dopen__txt b{font-size:clamp(28px,3vw,44px);letter-spacing:-.045em;line-height:1}
 .dopen__txt span{font-size:15px}
+/* ---------- Nearly: Breather's product page, re-tuned for a scanner room ---------- */
+.p-nearly{--nav:#ece6dc;--petrol:#22201f;--mist:#ece6dc;--hot:#f08a5d;--water:#9fd6c0;--sand:#ece6dc}
+.p-nearly .brh[data-state=noise] .brh__r{color:var(--hot)}.p-nearly .brh[data-state=quiet] .brh__r,.p-nearly .brh[data-state=done] .brh__r{color:var(--water)}
+.nyq .huge{font-size:clamp(40px,5.4vw,92px);line-height:.98}
+.ny-air{display:grid;gap:clamp(20px,3vw,40px);padding:clamp(90px,11vw,170px) var(--pad);background:var(--petrol);color:var(--mist)}
+.ny-air .huge{font-size:clamp(48px,8vw,140px);max-width:9em;line-height:.95}.ny-air .lead{max-width:34em}
+.nyr .pb__s{fill:#d9cfc1}.nyr .pb__d{fill:#cbbfae}.nyr .pb__l{fill:none;stroke:#b9b2a6;stroke-width:10;stroke-linecap:round}
+.nyr .pb{transition:transform .5s var(--out)}
+.nyr .bd{fill:#bfb3a3;transition:fill .25s,transform .3s var(--out);transform-box:fill-box;transform-origin:center}.nyr .bd.on{fill:#f08a5d;transform:scale(1.12)}
+.nyr .sg{fill:#22201f;opacity:.12}.nyr .sgf{fill:#f08a5d}.nyr .sgl,.nyr .sgt{font:600 20px var(--text);fill:#22201f;text-anchor:middle;opacity:.7}.nyr .sgt{text-anchor:start}
+.nyr .ph line{stroke:#22201f;stroke-width:3}.nyr .ph circle{fill:#22201f}
+.nyr[data-on=noise] .brr__r{color:#b8501f}.nyr[data-on=quiet] .brr__r,.nyr[data-on=done] .brr__r{color:#2c7a5e}
+.tests--ny{background:#9fd6c0;color:var(--petrol)}
+@media(prefers-reduced-motion:reduce){.nyr .bd,.nyr .pb{transition:none}}
