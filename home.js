@@ -167,7 +167,7 @@
       a.href = PROJECTS[c[0]].href;
       a.tabIndex = -1;
       a.draggable = false;
-      a.innerHTML = '<img src="assets/card/' + c[1] + '.jpg" alt="" decoding="async" draggable="false">';
+      a.innerHTML = '<img src="../assets/card/' + c[1] + '.jpg" alt="" decoding="async" draggable="false">';
       ring.appendChild(a);
       cards.push({ el: a, project: c[0], fly: new Spring(0.72, 0.78, reduce ? 1 : 0), launch: null, delay: 0, hover: 0, fade: reduce ? 1 : 0, started: false, z: null, hidden: null });
     });

@@ -1,0 +1,75 @@
+<!doctype html>
+<meta charset="utf-8"><title>Fresha, stop sniffing (film source, 1080 x 1920)</title><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:B;src:url(../fonts/bricolage.woff2);font-weight:200 800;font-stretch:75% 100%}
+*{margin:0;box-sizing:border-box}
+#f{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:B;letter-spacing:-.055em;background:#f6d26b}
+#f>*{position:absolute}
+.bg{inset:0}
+.pl{width:940px;height:940px;left:70px;top:420px}
+.pl svg{position:absolute;inset:0;overflow:visible;width:100%;height:100%}
+.ring{fill:none;stroke-width:44}
+#nose{left:0;bottom:-120px;height:2100px;width:1400px;overflow:visible}
+.w{left:70px;right:70px;font-weight:800;line-height:.84}
+#sn{top:110px;left:470px;right:20px;font-size:190px;color:#3d1d12}
+#stop{top:560px;font-size:330px;color:#12301f}
+.n{top:130px;font-size:300px}
+.s{bottom:330px;right:360px;font-size:236px}
+.what{bottom:236px;font-size:52px;font-weight:600;letter-spacing:-.03em;line-height:1}
+#dev{width:640px;left:560px;top:930px;filter:drop-shadow(0 40px 30px #0005)}
+#end{top:1180px;color:#cfe3c6}
+#end b{display:block;font-size:300px;line-height:.9}
+#end span{display:block;font-size:66px;font-weight:600;letter-spacing:-.03em;line-height:1.15;margin-top:34px}
+#note{left:70px;bottom:80px;font-size:30px;font-weight:500;letter-spacing:-.01em;color:#cfe3c6;opacity:.8}
+</style>
+<div id="f"></div>
+<script src="../lib/gsap.min.js"></script>
+<script type="module">
+import { PLATES, NOSE } from './plates.mjs';
+const [curry, , chicken, ham] = PLATES, C = 2 * Math.PI * 372, c = 2 * Math.PI * 33, F = document.getElementById('f');
+const pl = (p, id) => `<div class="pl" id="${id}"><svg viewBox="0 0 800 800"><g>${p.art}</g><circle class="ring" cx="400" cy="400" r="372" stroke="${p.ring}" transform="rotate(-90 400 400)" stroke-dasharray="${p.pct === null ? '58 39.39' : '0 ' + C}"/></svg></div>`;
+F.innerHTML = `<div class="bg" id="b1" style="background:${curry.bg}"></div><div class="bg" id="b2" style="background:${chicken.bg}"></div><div class="bg" id="b3" style="background:${ham.bg}"></div>
+${pl(curry, 'p1')}${pl(chicken, 'p2')}${pl(ham, 'p3')}
+<svg id="nose" viewBox="0 0 600 900" preserveAspectRatio="xMinYMax meet">${NOSE}</svg>
+<div class="bg" id="b4" style="background:#12301f"></div><div class="bg" id="b0" style="background:#12a53f"></div>
+<p class="w" id="sn">Sniff.</p><p class="w" id="stop">Stop sniff&shy;ing.</p>
+<p class="w n" id="n"></p><p class="w s" id="s"></p><p class="w what" id="wh"></p>
+<svg id="dev" viewBox="0 0 934 1054" overflow="visible"><image href="../img/fresha-scanner.webp" width="934" height="1054"/><g transform="matrix(1.33 -.55 1.275 .675 45 69)" font-family="B" text-anchor="middle" fill="#fff"><rect x="2" y="3" width="96" height="190" rx="9" fill="#050706"/><circle cx="50" cy="62" r="33" fill="none" stroke="#26302a" stroke-width="7"/><circle id="sa" cx="50" cy="62" r="33" fill="none" stroke-width="7" transform="rotate(-90 50 62)"/><text id="st" x="50" y="70" font-weight="700" font-size="23"></text></g></svg>
+<p class="w" id="end"><b>Fresha</b><span>Eat confidently.<br>Waste less.</span></p><p id="note">A concept campaign. Readings are made up.</p>`;
+document.getElementById('stop').innerHTML = 'Stop<br>sniffing.'; document.getElementById('stop').style.fontSize = '256px';
+const $ = i => document.getElementById(i), T = gsap.timeline({ paused: true });
+const set = (sel, v) => gsap.set(sel, v);
+set(['#b1', '#b2', '#b3', '#b4'], { yPercent: 100 }); set('#b0', { yPercent: 100 }); set(['#p2', '#p3'], { x: 1200, rotation: 160 }); set('#p1', { x: 330, y: 470, scale: .8, rotation: 0 });
+set('#nose', { xPercent: -100 }); set(['#stop', '#end', '#note'], { autoAlpha: 0 }); set('#dev', { x: 900, y: 900 }); set('#sn', { autoAlpha: 0 });
+const text = (t, id, v, color) => T.call(() => {}, null, t).set($(id), { textContent: v, ...(color ? { color } : {}) }, t);
+/* sniffing */
+T.to('#nose', { xPercent: -26, duration: .55, ease: 'expo.out' }, .1).set('#sn', { autoAlpha: 1 }, .75);
+[.75, 1.35, 1.65].forEach((t, i) => { T.to('#nose', { scaleX: 1.05, scaleY: .975, transformOrigin: '30% 70%', duration: .1, ease: 'power2.out' }, t).to('#nose', { scaleX: 1, scaleY: 1, duration: .18, ease: 'power2.inOut' }, t + .1); T.fromTo('#sn', { y: -16 }, { y: 0, duration: .2 }, t); if (i) text(t, 'sn', i === 1 ? 'Sniff sniff.' : 'Sniff sniff sniff.'); });
+/* stop */
+T.to('#b0', { yPercent: 0, duration: .34, ease: 'power4.inOut' }, 2.25).set('#sn', { autoAlpha: 0 }, 2.5).set('#nose', { autoAlpha: 0 }, 2.6).set('#stop', { autoAlpha: 1 }, 2.5).fromTo('#stop', { y: 260, rotation: 5 }, { y: 0, rotation: 0, duration: .5, ease: 'expo.out' }, 2.5);
+/* readings */
+const read = (t, p, id, bg, prev) => {
+  if (prev) T.to(prev, { x: -1200, rotation: -150, duration: .42, ease: 'power3.in' }, t - .08);
+  T.set(['#n', '#s', '#wh'], { color: p.ink }, t).set('#n', { textContent: '' }, t).set('#s', { textContent: '' }, t).set('#wh', { textContent: p.what }, t);
+  T.to(bg, { yPercent: 0, duration: .4, ease: 'power4.inOut' }, t);
+  if (id !== '#p1') T.to(id, { x: 0, rotation: 0, duration: .6, ease: 'expo.out' }, t + .14);
+  const a = document.querySelector(id + ' .ring'), o = { v: 0 };
+  T.set('#sa', { attr: { stroke: p.pct === null ? '#7d8a83' : p.ring } }, t + .3);
+  T.to(o, { v: 1, duration: .85, ease: 'power2.inOut', onUpdate() { if (p.pct === null) { a.style.opacity = o.v; $('sa').setAttribute('stroke-dasharray', '9 8.3'); $('st').textContent = '–'; } else { const q = Math.round(p.pct * o.v) + '%'; a.setAttribute('stroke-dasharray', `${C * p.pct / 100 * o.v} ${C}`); $('sa').setAttribute('stroke-dasharray', `${c * p.pct / 100 * o.v} ${c}`); $('n').textContent = q; $('st').textContent = q; } } }, t + .6);
+  if (p.pct === null) { a.style.opacity = 0; T.set('#n', { textContent: 'It won’t guess.' }, t + .85); }
+  T.set('#n', { fontSize: p.pct === null ? 146 : 300 }, t).set('#s', { textContent: p.say, fontSize: p.pct === null ? 130 : 236 }, t + 1.35).fromTo('#s', { y: 90, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .32, ease: 'expo.out' }, t + 1.35);
+};
+T.to('#b1', { yPercent: 0, duration: .01 }, 3.3).set('#p1', { x: 0, y: 0, scale: 1 }, 3.3).to('#b0', { yPercent: -100, duration: .42, ease: 'power4.inOut' }, 3.4).to('#stop', { y: -1700, duration: .42, ease: 'power4.inOut' }, 3.4);
+T.to('#dev', { x: 0, y: 0, duration: .75, ease: 'expo.out' }, 3.6);
+read(3.42, curry, '#p1', '#b1');
+T.to('#dev', { x: 70, y: 70, rotation: 5, duration: .24, ease: 'power2.out' }, 5.85).to('#dev', { x: 0, y: 0, rotation: 0, duration: .5, ease: 'expo.out' }, 6.15);
+read(5.9, chicken, '#p2', '#b2', '#p1');
+T.to('#dev', { x: 70, y: 70, rotation: 5, duration: .24, ease: 'power2.out' }, 7.95).to('#dev', { x: 0, y: 0, rotation: 0, duration: .5, ease: 'expo.out' }, 8.25);
+read(8, ham, '#p3', '#b3', '#p2');
+/* end */
+T.to('#b4', { yPercent: 0, duration: .45, ease: 'power4.inOut' }, 10.15).set(['#n', '#s', '#wh'], { autoAlpha: 0 }, 10.4).set('#st', { textContent: '97%' }, 10.4).set('#sa', { attr: { stroke: '#2fc65a', 'stroke-dasharray': `${c * .97} ${c}` } }, 10.4)
+ .to('#dev', { x: -390, y: -790, scale: 1.18, rotation: -4, duration: .8, ease: 'expo.inOut' }, 10.1).set('#end', { autoAlpha: 1 }, 10.55).fromTo('#end', { y: 120 }, { y: 0, duration: .6, ease: 'expo.out' }, 10.55).set('#note', { autoAlpha: .8 }, 10.9).to({}, { duration: .01 }, 12.49);
+await document.fonts.load('800 100px B'); await document.fonts.ready;
+window.seek = t => { T.time(t); }; window.ready = true;
+if (location.hash === '#play') T.play(); else T.time(0);
+</script>
