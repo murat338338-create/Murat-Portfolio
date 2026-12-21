@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>This site, my portfolio built as a ring of CDs. Murat Kurul</title>
+<meta name="description" content="How I designed this portfolio: every project gets a cover, and the covers turn in a ring.">
+<meta name="theme-color" content="#1d1d1f">
+<link rel="icon" href="../favicon.svg">
+<link rel="preload" href="../fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../next.css?v=fed2c0dc">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('fx')}</script>
+</head>
+<body class="p-this-site">
+<a class="skip" href="#main">Skip to the work</a>
+<header class="nav"><nav aria-label="Main"><a class="nav__me" href="../">Murat Kurul</a><span class="nav__here">This site</span><span class="nav__links"><a href="../#work" data-spy="work">Work</a><a href="../#about" data-spy="about">About</a><a href="../#contact" data-spy="contact">Contact</a><a class="nav__cta" href="mailto:mmuratkurul@gmail.com">Email me</a></span></nav></header>
+<main id="main">
+
+<section class="pfh"><div class="pfh__t"><h1 class="huge">This site</h1><p class="lead">My portfolio, built as a ring of CDs. Every project gets a cover, like an album.</p></div>
+  <img src="../img/pf-hero.webp" alt="This portfolio open on a laptop: a ring of square project covers with Droop at the front" width="1800" height="1157" decoding="async"  class="pfh__img"></section>
+<section class="pfs"><div class="pfs__t"><h2 class="h1" data-lines>Scroll, and the ring turns</h2><p class="lead">Then it breaks apart into a pile you read like a shelf. Each spine is the colour of its project. Point at one and its cover slides out.</p></div>
+  <img src="../img/pf-pile.webp" alt="The project list, drawn as a leaning pile of coloured CD spines" width="1440" height="900" decoding="async" loading="lazy" class="pfs__img"></section>
+<section class="pfp"><h2 class="h1" data-lines>Made for a phone too</h2><p class="lead">Every page is checked on a small phone, a large phone, a tablet and a desktop.</p>
+  <div class="pfp__row"><img src="../img/pf-m1.webp" alt="The ring of covers on a phone" width="600" height="1299" decoding="async" loading="lazy" ><img src="../img/pf-m2.webp" alt="The Kambur lamp on a phone" width="600" height="1299" decoding="async" loading="lazy" ><img src="../img/pf-m3.webp" alt="The pile of spines on a phone" width="600" height="1299" decoding="async" loading="lazy" ></div></section>
+<section class="pfr"><h2 class="h1" data-lines>Rules I kept</h2><ol>
+  <li><b>One idea per screen.</b><span>Each project opens on one picture and one line.</span></li>
+  <li><b>Every button does something.</b><span>Pull Yen’s cuff, slump Droop, drop the ball on Home Court.</span></li>
+  <li><b>Motion follows your scroll.</b><span>Stop scrolling and it stops. Grab the ring and it turns with your hand.</span></li>
+  <li><b>Calm when you ask.</b><span>With reduced motion on, everything still works, it just keeps still.</span></li>
+</ol><p class="pfr__how">Drawn in Figma first, then coded in HTML, CSS and JavaScript, with GSAP and Lenis for the scroll. It runs as a static site on GitHub Pages.</p></section>
+<a class="nextp" data-next href="../droop/" style="--bg:#de9fa3;--ink:#123f2f"><span><small>Next project</small><b class="huge">Droop</b><span>A knitted band for your back</span></span><span class="cd"><span class="disc"></span><span class="cd__case"><img src="../img/cd-droop.webp" alt="" width="560" height="560" decoding="async" loading="lazy" ></span></span></a>
+</main>
+<script src="../lib/gsap.min.js" defer></script>
+<script src="../lib/ScrollTrigger.min.js" defer></script>
+<script src="../lib/SplitText.min.js" defer></script>
+<script src="../lib/lenis.min.js" defer></script>
+<script src="../core.js?v=fed2c0dc" defer></script>
+<script src="../scenes.js?v=fed2c0dc" defer></script>
+<script src="../projects.js?v=fed2c0dc" defer></script>
+</body>
+</html>

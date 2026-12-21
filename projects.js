@@ -20,7 +20,9 @@
     if (calm) return;
     const t = $$('.hc__title path', el); t.forEach(p => p.setAttribute('pathLength', 1));
     const tl = gsap.timeline();
-    tl.fromTo(el.querySelector('.court'), { rotationX: 0, scale: .94 }, { rotationX: 34, scale: 1, duration: 1.6, ease: 'expo.out' }, .15);
+    // on phones the court is a flat stack of carpets, so it only settles in; tilting it would push it off the screen
+    const flat = matchMedia('(max-width:760px)').matches;
+    tl.fromTo(el.querySelector('.court'), { rotationX: 0, scale: .94 }, { rotationX: flat ? 0 : 34, scale: 1, duration: 1.6, ease: 'expo.out' }, .15);
     tl.fromTo(t, { strokeDasharray: '1.02 1.02', strokeDashoffset: 1.02 }, { strokeDashoffset: 0, duration: .7, ease: 'power2.inOut', stagger: .05 }, 0);
     cs.forEach((c, i) => tl.fromTo(c, { clipPath: i % 4 < 2 ? 'inset(0% 100% 0% 0%)' : 'inset(0% 0% 0% 100%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: .75, ease: 'expo.out' }, .25 + (i % 4) * .08 + (i > 3 ? .16 : 0)));
     tl.fromTo('.court__lines path', { strokeDasharray: '1 1', strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.3, ease: 'power2.inOut' }, .75);
