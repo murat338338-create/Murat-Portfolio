@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fresha app, try it. Murat Kurul</title>
+<meta name="description" content="The Fresha app, running in your browser. Scan food, see the reading, grow a tree.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<style>
+html,body{margin:0;height:100%;background:#cfe3c6;overflow:hidden}
+body{display:grid;place-items:center;font-family:-apple-system,"SF Pro Text",system-ui,sans-serif}
+.fz{gap:12px}
+body{padding-top:max(44px,env(safe-area-inset-top));box-sizing:border-box}
+.fz__phone{width:min(86vw,392px,calc((100dvh - 120px) * 0.468))}
+.fz__ctl{margin:0;display:flex;gap:18px;font-size:14px;color:#1c3a2a}
+.fz__ctl button,.fz__ctl a{color:inherit;text-decoration:underline;text-underline-offset:3px;font:inherit}
+</style>
+</head>
+<body>
+<div class="fz" data-fz>
+  <div class="fz__stage"><div class="fz__phone"><div class="fz__screen" role="group" aria-label="The Fresha app. Tap inside the phone."></div></div></div>
+  <p class="fz__ctl"><button type="button" data-reset>Start again</button></p>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
