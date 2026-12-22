@@ -32,7 +32,6 @@ const P = [
   ['conuk', 'Conuk', 'A website for a London textile company', '#7b1d1d', '#f4ece4', 'https://conukltd.co.uk/'],
   ['portfolio', 'This site', 'My portfolio, built as a ring of CDs', '#1d1d1f', '#fbf5ee', 'this-site/'],
   ['ring', 'Signet ring', 'A silver ring for my family', '#5b5f63', '#f1efe9', 'classic/#ring-title'],
-  ['furniture', 'Furniture', 'A chair from reclaimed farm timber', '#a7744a', '#1d140c', 'classic/#furniture-title'],
   ['outpace', 'Outpace', 'A chase game on Roblox', '#d3121c', '#fff4ec', 'https://www.roblox.com/games/127296835315714/OUTPACE'],
 ];
 const by = Object.fromEntries(P.map(p => [p[0], p]));
