@@ -241,3 +241,19 @@ button.flz__row:active { background: #f1ece4; }
   .flz__sheet, .flz__modal, .flz__toast, .flz__alert { animation: flz-fade 200ms ease; }
   .flz__kerb.ph-ready .sign circle { animation: none; }
 }
+
+/* ---------- launch: the charger head rises out of the kerb, then opens into the app ---------- */
+.flz-l { position: absolute; inset: 0; z-index: 20; display: grid; place-items: center; background: var(--ink); cursor: pointer; touch-action: none; }
+.flz-l__island { position: absolute; left: 50%; top: calc(var(--u) * 11); width: calc(var(--u) * 124); height: calc(var(--u) * 36); margin-left: calc(var(--u) * -62); border-radius: 99px; background: #000; }
+.flz-l__mark { position: relative; width: calc(var(--u) * 120); height: calc(var(--u) * 120); }
+.flz-l__slot { position: absolute; left: calc(var(--u) * 45.6); top: 0; width: calc(var(--u) * 28.8); height: calc(var(--u) * 86.4); overflow: hidden; }
+.flz-l__head { position: absolute; left: 0; top: calc(var(--u) * 24); width: 100%; height: calc(var(--u) * 67.2); border-radius: calc(var(--u) * 7.2); background: var(--cream); transform: translateY(calc(var(--u) * 70)); }
+.flz-l__head b { position: absolute; left: 0; right: 0; top: 39.3%; height: 14.3%; background: var(--lime); opacity: .3; }
+.flz-l__kerb { position: absolute; left: calc(var(--u) * 19.2); top: calc(var(--u) * 86.4); width: calc(var(--u) * 81.6); height: calc(var(--u) * 9.6); border-radius: calc(var(--u) * 2.4); background: var(--cream); }
+.flz-l.is-on .flz-l__head { animation: flz-rise 560ms cubic-bezier(0.23, 1, 0.32, 1) 120ms both; }
+.flz-l.is-on .flz-l__head b { animation: flz-glow 260ms ease-out 560ms both; }
+.flz-l.is-open .flz-l__head, .flz-l.is-open .flz-l__kerb { opacity: 0; transition: opacity 200ms ease-out; }
+.flz-l.is-still .flz-l__head { transform: none; }
+.flz-l.is-still .flz-l__head b { opacity: 1; }
+@keyframes flz-rise { from { transform: translateY(calc(var(--u) * 70)); } to { transform: none; } }
+@keyframes flz-glow { to { opacity: 1; box-shadow: 0 0 calc(var(--u) * 14) var(--lime); } }

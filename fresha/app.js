@@ -327,7 +327,9 @@
     if (cur && cur.dataset.scroll) scrolls[cur.dataset.scroll] = cur.scrollTop;
     var dark = st.view === "scan" || st.view === "cele" || st.view === "welcome";
     screen.style.background = dark ? "#050806" : "";
+    var keep = screen.querySelector(".fz-l");
     screen.innerHTML = '<div class="fz__island"></div><div class="fz__bar"' + (dark ? ' style="color:#fff;background:none"' : "") + "><span>9:41</span><span>5G&nbsp;&nbsp;100%</span></div>" + V[st.view]() + sheet() + alertBox() + '<div class="fz__toast" role="status" aria-live="polite"></div>';
+    if (keep) screen.appendChild(keep);
     var v = screen.querySelector(".fz__view");
     if (anim === "keep" && v) { v.style.animation = "none"; v.scrollTop = scrolls[v.dataset.scroll] || 0; }
     var prog = screen.querySelector("[data-prog]");
@@ -437,8 +439,87 @@
     });
   });
 
-  root.querySelector("[data-reset]").addEventListener("click", function () { clearTimeout(timer); scrolls = {}; st = fresh(); render(); });
+  root.querySelector("[data-reset]").addEventListener("click", function () { clearTimeout(timer); scrolls = {}; st = fresh(); render(); launch.replay(); });
   // The standalone app page (app.html) can open on a given state: app.html#noread
   var start = location.hash.slice(1);
   if (start === "noread" || start === "rewards") openState(start); else render();
+
+  /* ---------- launch: the logo opens into the app ----------
+     The splash sits over the screen with a hole cut in it (evenodd clip-path). The hole starts as the
+     logo's own shape and grows to the whole screen, so the logo becomes the window onto the app.
+     Plays when the phone first comes into view, on "Start again", and (inside the overlay) each time it opens.
+     A tap skips it. Reduced motion gets a short fade. */
+  function launcher(cls, build) {
+    var sp = null, raf = 0, timers = [], playing = false;
+    function bez(x1, y1, x2, y2) {
+      return function (t) {
+        var u = t;
+        for (var i = 0; i < 8; i++) {
+          var x = 3 * (1 - u) * (1 - u) * u * x1 + 3 * (1 - u) * u * u * x2 + u * u * u - t;
+          var dx = 3 * (1 - u) * (1 - u) * x1 + 6 * (1 - u) * u * (x2 - x1) + 3 * u * u * (1 - x2);
+          if (Math.abs(dx) < 1e-6) break; u = Math.min(1, Math.max(0, u - x / dx));
+        }
+        return 3 * (1 - u) * (1 - u) * u * y1 + 3 * (1 - u) * u * u * y2 + u * u * u;
+      };
+    }
+    var ease = bez(0.7, 0, 0.2, 1);
+    function rr(x, y, w, h, r) {
+      r = Math.max(0, Math.min(r, w / 2, h / 2));
+      return "M" + (x + r) + " " + y + "H" + (x + w - r) + "A" + r + " " + r + " 0 0 1 " + (x + w) + " " + (y + r) +
+        "V" + (y + h - r) + "A" + r + " " + r + " 0 0 1 " + (x + w - r) + " " + (y + h) + "H" + (x + r) +
+        "A" + r + " " + r + " 0 0 1 " + x + " " + (y + h - r) + "V" + (y + r) + "A" + r + " " + r + " 0 0 1 " + (x + r) + " " + y + "Z";
+    }
+    function clear() { cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers = []; }
+    function done() { clear(); playing = false; if (sp) { sp.remove(); sp = null; } }
+    function prep() {
+      clear(); if (sp) sp.remove();
+      sp = document.createElement("div"); sp.className = cls; sp.setAttribute("aria-hidden", "true");
+      sp.innerHTML = '<i class="' + cls + '__island"></i>' + build.html;
+      sp.addEventListener("pointerdown", function (e) { e.preventDefault(); done(); });
+      screen.appendChild(sp);
+    }
+    function play() {
+      if (!sp || !sp.isConnected) prep();
+      playing = true;
+      if (reduce) {
+        sp.classList.add("is-still");
+        timers.push(setTimeout(function () { sp.style.transition = "opacity 240ms ease"; sp.style.opacity = "0"; }, 450));
+        timers.push(setTimeout(done, 720));
+        return;
+      }
+      void sp.offsetWidth; sp.classList.add("is-on");
+      timers.push(setTimeout(open, build.intro));
+    }
+    function open() {
+      if (!sp) return;
+      var hole = sp.querySelector(build.hole), s = sp.getBoundingClientRect(), h = hole.getBoundingClientRect();
+      var W = s.width, H = s.height, k = s.width / sp.offsetWidth || 1;
+      var a = { x: (h.left - s.left) / k, y: (h.top - s.top) / k, w: h.width / k, h: h.height / k, r: h.width / k * build.radius };
+      var b = { x: -4, y: -4, w: W / k + 8, h: H / k + 8, r: 0 };
+      W /= k; H /= k;
+      sp.classList.add("is-open");
+      var t0 = performance.now(), D = build.open;
+      (function f(now) {
+        var p = Math.min(1, (now - t0) / D), e = ease(p), L = function (m, n) { return m + (n - m) * e; };
+        var cp = 'path(evenodd, "M0 0H' + W + "V" + H + 'H0Z' + rr(L(a.x, b.x), L(a.y, b.y), L(a.w, b.w), L(a.h, b.h), L(a.r, b.r)) + '")';
+        sp.style.clipPath = cp; sp.style.webkitClipPath = cp;
+        if (p < 1) raf = requestAnimationFrame(f); else done();
+      })(t0);
+    }
+    var seen = false, framed = window.self !== window.top;
+    prep();
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting && (!seen || framed && !playing)) { seen = true; play(); }
+          else if (!e.isIntersecting && framed && seen && !playing) prep();
+        });
+      }, { threshold: 0.5 }).observe(screen);
+    } else play();
+    return { replay: function () { prep(); play(); }, skip: done };
+  }
+  var launch = launcher("fz-l", {
+    html: '<span class="fz-l__logo">F<i></i></span>',
+    hole: ".fz-l__logo", radius: 22 / 84, intro: 900, open: 640
+  });
 })();
