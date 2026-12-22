@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { PLATES, NOSE } from './plates.mjs';
 import { CARPETS, ORDER } from './carpets.mjs';
 import { noBell, lateGame } from './campaigns.mjs';
+import { mark } from './mark.mjs';
 import { createHash } from 'node:crypto';
 const here = new URL('.', import.meta.url), out = new URL('../', here);
 const V = createHash('md5').update(['next.css', 'core.js', 'scenes.js', 'ring.js', 'projects.js', 'campaigns.js', 'tazele/games.js', 'tazele/games.css'].map(f => readFileSync(new URL('../' + f, import.meta.url))).join('')).digest('hex').slice(0, 8);
@@ -53,9 +54,9 @@ const page = ({ dir, title, desc, body, home, theme, js }) => {
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('fx')${home ? ";try{if(!sessionStorage.getItem('mk-in')&&!location.hash)document.documentElement.classList.add('is-intro')}catch(e){}" : ''}}</script>
 </head>
 <body class="p-${home ? 'home' : dir}">${home ? `
-<div class="intro" aria-hidden="true"><div class="intro__cd"><span class="disc"></span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" pathLength="1"/></svg></div><p class="intro__name">Murat Kurul</p></div>` : ''}
+<div class="intro" aria-hidden="true"><div class="intro__cd"><span class="disc"></span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" pathLength="1"/></svg><span class="intro__label"></span>${mark('intro__mark')}</div><p class="intro__name">Murat Kurul</p></div>` : ''}
 <a class="skip" href="#main">Skip to the work</a>
-<header class="nav"><nav aria-label="Main"><a class="nav__me" href="${home ? '#top' : '../'}">Murat Kurul</a>${home ? '' : `<span class="nav__here">${title.split(/[,.]/)[0]}</span>`}<span class="nav__links"><a href="${r}#work" data-spy="work">Work</a><a href="${r}#about" data-spy="about">About</a><a href="${r}#contact" data-spy="contact">Contact</a><a class="nav__cta" href="mailto:mmuratkurul@gmail.com">Email me</a></span></nav></header>
+<header class="nav"><nav aria-label="Main"><a class="nav__me" href="${home ? '#top' : '../'}">${mark()}Murat Kurul</a>${home ? '' : `<span class="nav__here">${title.split(/[,.]/)[0]}</span>`}<span class="nav__links"><a href="${r}#work" data-spy="work">Work</a><a href="${r}#about" data-spy="about">About</a><a href="${r}#contact" data-spy="contact">Contact</a><a class="nav__cta" href="mailto:mmuratkurul@gmail.com">Email me</a></span></nav></header>
 <main id="main">
 ${body}
 </main>

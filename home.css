@@ -813,3 +813,7 @@ html:not(.has-mouse) .index__thumb, html:not(.has-mouse) .cursor { display: none
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 420ms; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* the MK mark beside the name */
+.wordmark{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.wordmark .mk{width:28px;height:28px;flex:none}
