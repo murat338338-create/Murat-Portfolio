@@ -34,8 +34,8 @@ if (nightEl) {
     nightEl.dataset.on = plugged ? (m >= 450 && m < 690 ? 'charge' : 'wait') : 'flat';
     cnt.textContent = carIn > .5 ? `Battery ${Math.round(m < 450 ? 31 : batt)}%` : 'No car outside';
     if (m < 100) { now.textContent = 'Kerb flat'; say.textContent = 'An ordinary kerb. Nothing to trip on, nothing to steal.'; }
-    else if (m < 115) { now.textContent = 'Home, 18:40'; say.textContent = 'Park outside your own door and tap your phone on the kerb.'; }
-    else if (m < 300) { now.textContent = 'Plugged in, waiting'; say.textContent = 'It waits for the cheap night rate on your own meter.'; }
+    else if (m < 115) { now.textContent = 'Home, 18:40'; say.textContent = 'Park by the kerb and tap your phone on the sign beside it.'; }
+    else if (m < 300) { now.textContent = 'Plugged in, waiting'; say.textContent = 'It waits for the cheap night rate.'; }
     else if (m < 335) { now.textContent = 'Someone walks past'; say.textContent = 'With a buggy, in the dark. The pavement is clear.'; }
     else if (m < 450) { now.textContent = 'Plugged in, waiting'; say.textContent = 'Cheap rate starts at half past midnight.'; }
     else if (m < 690) { now.textContent = 'Charging'; say.textContent = 'The ring fills as the battery does. You can check it from your window.'; }
@@ -44,4 +44,36 @@ if (nightEl) {
   };
   if (calm || !nightEl.closest('.scene')) show(.6);
   else ScrollTrigger.create({ trigger: nightEl.closest('.scene'), start: 'top top', end: 'bottom bottom', scrub, onUpdate: s => show(s.progress), onRefresh: s => show(s.progress) });
+}
+
+/* ---------- the app: tap a pin, see the street, hold the charger for 15 minutes ---------- */
+const app = $('[data-fl-app]');
+if (app) {
+  const pins = [...app.querySelectorAll('[data-pin]')], sheet = $('[data-sheet]', app), card = $('.fap__card', app), hint = $('.fap__hint', app);
+  const name = $('.fap__name', app), meta = $('.fap__meta', app), go = $('[data-hold]', app), only = $('[data-free-only]', app);
+  let cur = null, timer = 0, left = 0;
+  const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  const stop = () => { clearInterval(timer); timer = 0; go.textContent = 'Hold it for 15 min'; go.classList.remove('is-held'); if (cur) cur.classList.remove('is-held'); };
+  const pick = pin => {
+    if (cur && cur !== pin) stop();
+    pins.forEach(p => p.setAttribute('aria-pressed', p === pin));
+    cur = pin; const free = +pin.dataset.free;
+    name.textContent = pin.dataset.name;
+    meta.textContent = `${free ? `${free} free now` : 'All in use, one frees up around 06:00'} · ${pin.dataset.walk} min walk`;
+    go.disabled = !free; card.hidden = false; hint.hidden = true; sheet.classList.add('is-open');
+  };
+  pins.forEach(p => p.addEventListener('click', () => pick(p)));
+  go.addEventListener('click', () => {
+    if (timer) return stop();
+    left = 15 * 60; go.classList.add('is-held'); cur.classList.add('is-held');
+    const tick = () => { go.textContent = `Held for you · ${mmss(left)} · Cancel`; if (left-- <= 0) stop(); };
+    tick(); timer = setInterval(tick, 1000);
+  });
+  only.addEventListener('click', () => {
+    const on = only.getAttribute('aria-pressed') !== 'true'; only.setAttribute('aria-pressed', on);
+    pins.forEach(p => { p.hidden = on && !+p.dataset.free; });
+    if (on && cur && !+cur.dataset.free) { cur = null; card.hidden = true; hint.hidden = false; sheet.classList.remove('is-open'); }
+  });
+  // open on the nearest free one so the screen is never empty
+  pick(pins[0]);
 }
