@@ -424,17 +424,21 @@
   });
 
   // Buttons elsewhere on the page can open a given state, for example the no-reading case.
+  function openState(what) {
+    clearTimeout(timer); st = fresh(); scrolls = {};
+    if (what === "noread") { st.food = "ham"; st.tries = 1; log("ham", "none"); st.view = "noread"; }
+    if (what === "rewards") st.view = "rewards";
+    render();
+  }
   document.querySelectorAll("[data-fz-open]").forEach(function (b) {
     b.addEventListener("click", function () {
-      clearTimeout(timer); st = fresh(); scrolls = {};
-      var what = b.getAttribute("data-fz-open");
-      if (what === "noread") { st.food = "ham"; st.tries = 1; log("ham", "none"); st.view = "noread"; }
-      if (what === "rewards") st.view = "rewards";
-      render();
+      openState(b.getAttribute("data-fz-open"));
       root.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
     });
   });
 
   root.querySelector("[data-reset]").addEventListener("click", function () { clearTimeout(timer); scrolls = {}; st = fresh(); render(); });
-  render();
+  // The standalone app page (app.html) can open on a given state: app.html#noread
+  var start = location.hash.slice(1);
+  if (start === "noread" || start === "rewards") openState(start); else render();
 })();

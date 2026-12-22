@@ -227,5 +227,14 @@
     };
     scene(el.closest('.scene'), show);
   });
+  when('[data-app]', d => {
+    const f = d.querySelector('iframe');
+    let back = null;
+    const open = e => { back = e.currentTarget; if (!f.src) f.src = f.dataset.src; d.showModal(); M.lenis && M.lenis.stop && M.lenis.stop(); };
+    document.querySelectorAll('[data-app-open]').forEach(b => b.addEventListener('click', open));
+    d.querySelector('[data-app-close]').addEventListener('click', () => d.close());
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+    d.addEventListener('close', () => { M.lenis && M.lenis.start && M.lenis.start(); back && back.focus(); });
+  });
   M.common();
 })();
