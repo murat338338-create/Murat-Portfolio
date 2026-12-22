@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flush app, try it. Murat Kurul</title>
+<meta name="description" content="The Flush app, running in your browser. Find a kerb charger, hold it, start it at the sign, charge on the night rate.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/flush-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<style>
+html,body{margin:0;height:100%;background:#1b1e22;overflow:hidden}
+body{display:grid;place-items:center;padding-top:max(44px,env(safe-area-inset-top));box-sizing:border-box;font-family:-apple-system,"SF Pro Text",system-ui,sans-serif}
+.flz{gap:12px}
+.flz__phone{width:min(86vw,380px,calc((100dvh - 120px) * 0.455))}
+.flz__ctl{margin:0;display:flex;gap:18px;font-size:14px;color:#e9e7e2}
+.flz__ctl button{color:inherit;text-decoration:underline;text-underline-offset:3px;font:inherit;background:none;border:0;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="flz" data-flz>
+  <div class="flz__stage"><div class="flz__phone"><div class="flz__screen" role="group" aria-label="The Flush app. Tap inside the phone."></div></div></div>
+  <p class="flz__ctl"><button type="button" data-reset>Start again</button></p>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

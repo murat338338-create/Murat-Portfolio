@@ -918,7 +918,7 @@ svg .vn{font:800 150px var(--unb);letter-spacing:-.06em;fill:var(--k,#10213f);te
 @media(max-width:760px){.flr .brr__svg{display:block;overflow:clip;align-self:center}.flr .brr__svg svg{width:190%;max-width:none;height:auto;max-height:none;translate:-33% 0}}
 /* Flush: logo title, the app, the mark */
 .flh__logo{margin:0;line-height:0}.flh__t{display:grid;gap:18px}.flh .flh__logo img{position:static;inset:auto;width:clamp(200px,30vw,440px);height:auto;object-fit:fill}
-.fap{background:#1b1e22;color:#e9e7e2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,6vw,100px);align-items:center;padding:clamp(70px,9vw,140px) var(--pad)}
+.fap{background:#1b1e22;color:#e9e7e2;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(30px,6vw,100px);align-items:center;padding:clamp(70px,9vw,140px) var(--pad)}
 .fap__t{display:grid;gap:16px;max-width:34rem}.fap__t p:not(.lead){opacity:.75}
 .fap__phone{width:min(320px,82vw);aspect-ratio:320/660;border-radius:46px;padding:10px;background:#0d0e10;box-shadow:0 0 0 2px #34373d,0 40px 80px -30px #000}
 .fap__scr{position:relative;height:100%;border-radius:37px;overflow:hidden;background:#24272c;font:500 14px/1.3 var(--text)}
@@ -1032,3 +1032,31 @@ html:has(.appd[open]){overflow:hidden}
   .sniff__n{height:min(70vw,60vh);order:2}.sniff__n svg{height:100%}
   .sniff__t{padding:90px var(--pad) 20px}
 }
+
+/* ---------- Signet ring ---------- */
+.p-ring,body:has(.rgh){--rg-ink:#1f2124;--rg-bg:#e9e6df}
+.rgh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:5vw;align-items:center;min-height:var(--vh);padding:110px var(--pad) 60px;background:#e9e6df;color:#1f2124}
+.rgh .lead{margin-top:1em;max-width:26em}
+.rgh__p img,.rgs img,.rgg img{display:block;width:100%;height:auto;border-radius:6px}
+figure figcaption{margin-top:10px;font-size:14px;opacity:.7}
+.rgs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:center;padding:clamp(60px,8vw,140px) var(--pad);background:#1f2124;color:#efece6}
+.rgs p{margin-top:1.1em;max-width:28em}
+.rgg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);padding:clamp(60px,8vw,140px) var(--pad);background:#e9e6df;color:#1f2124;align-items:start}
+.rgg__b{margin-top:clamp(40px,10vw,180px)}
+.rgn{padding:0 var(--pad) clamp(60px,8vw,120px);background:#e9e6df;color:#1f2124}
+.rgn p{max-width:34em}.rgn .note{margin-top:1em}
+@media(max-width:760px){.rgh,.rgs,.rgg{grid-template-columns:minmax(0,1fr)}.rgh{padding-top:96px;min-height:0}.rgg__b{margin-top:0}}
+
+/* Flush: the working app beside its logo */
+.fap .flz{width:min(380px,86vw)}
+.fap__steps{margin:6px 0 0;padding-left:1.2em;display:grid;gap:8px;opacity:.85}
+.fap__steps b{color:#cfff4a;font-weight:600}
+.fap__more{display:flex;flex-wrap:wrap;gap:10px 22px}
+.fap__more a{color:#cfff4a;text-underline-offset:4px}
+.fap__brand{display:grid;justify-items:center;gap:18px;text-align:center}
+.fap__brand img{border-radius:26px;box-shadow:0 0 0 1px #3d4148,0 20px 40px -18px #000}
+.fap__brand .fap__word{width:180px;height:auto;border-radius:0;box-shadow:none}
+.fap__brand p{font-size:14px;opacity:.65;max-width:12em}
+.flz__ctl{margin:0}.flz__ctl button{font:inherit;font-size:14px;color:#e9e7e2;background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;opacity:.8}
+@media(max-width:1100px){.fap{grid-template-columns:minmax(0,1fr) auto}.fap__t{grid-column:1/-1}.fap__brand{justify-self:end}}
+@media(max-width:760px){.fap{grid-template-columns:minmax(0,1fr)}.fap__brand{justify-self:start;grid-template-columns:auto auto;align-items:center;text-align:left;justify-items:start;gap:14px}.fap__brand img{width:64px;height:64px;border-radius:15px}.fap__brand .fap__word{width:110px}.fap__brand p{grid-column:1/-1}.fap .flz{justify-self:center}}
