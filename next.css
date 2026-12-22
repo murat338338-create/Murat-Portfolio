@@ -843,7 +843,7 @@ svg .vn{font:800 150px var(--unb);letter-spacing:-.06em;fill:var(--k,#10213f);te
 .intro{display:none}
 .is-intro .intro{display:grid;position:fixed;inset:0;z-index:200;place-content:center;justify-items:center;gap:28px;background:var(--paper);cursor:progress}
 .is-intro body{overflow:hidden}
-.intro__cd{position:relative;width:min(46vw,260px);aspect-ratio:1}
+.intro__cd{position:relative;width:min(66vw,320px);aspect-ratio:1}
 .intro__cd .disc{position:absolute;inset:0}
 .intro__cd svg{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);rotate:-90deg;overflow:visible}
 .intro__cd circle{fill:none;stroke:var(--black);stroke-width:.8;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1}
@@ -1060,3 +1060,23 @@ figure figcaption{margin-top:10px;font-size:14px;opacity:.7}
 .flz__ctl{margin:0}.flz__ctl button{font:inherit;font-size:14px;color:#e9e7e2;background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;opacity:.8}
 @media(max-width:1100px){.fap{grid-template-columns:minmax(0,1fr) auto}.fap__t{grid-column:1/-1}.fap__brand{justify-self:end}}
 @media(max-width:760px){.fap{grid-template-columns:minmax(0,1fr)}.fap__brand{justify-self:start;grid-template-columns:auto auto;align-items:center;text-align:left;justify-items:start;gap:14px}.fap__brand img{width:64px;height:64px;border-radius:15px}.fap__brand .fap__word{width:110px}.fap__brand p{grid-column:1/-1}.fap .flz{justify-self:center}}
+
+/* the MK mark: an eagle whose wings are the M and whose head, right wing and tail are the K */
+.mk{width:30px;height:30px;flex:none;overflow:visible}
+.nav__me .mk{margin-right:9px}
+.mk__l,.mk__r{transform-origin:50px 56px;transform-box:view-box}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .nav__me:hover .mk__l{animation:mk-l .46s var(--out)}.nav__me:hover .mk__r{animation:mk-r .46s var(--out)}
+}
+@keyframes mk-l{35%{transform:rotate(-24deg)}}
+@keyframes mk-r{35%{transform:rotate(24deg)}}
+/* loading: the mark sits on the disc's label and its wings open as the covers arrive (--open 0 to 1, set in ring.js) */
+.intro__label{position:absolute;inset:27%;border-radius:50%;background:var(--paper)}
+.intro__cd .intro__mark{position:absolute;inset:33.5% auto auto 34%;width:32%;height:32%;rotate:none;color:var(--black);--open:0}
+.intro__mark .mk__l{transform:rotate(calc((1 - var(--open))*-66deg)) scale(calc(.72 + .28*var(--open)))}
+.intro__mark .mk__r{transform:rotate(calc((1 - var(--open))*66deg)) scale(calc(.72 + .28*var(--open)))}
+.mk-fly{position:fixed;z-index:201;left:0;top:0;transform-origin:0 0;pointer-events:none;color:var(--black);will-change:transform}
+.is-landing .nav{visibility:visible!important}
+.is-landing .nav__me .mk{opacity:0}
+@media(max-width:430px){.nav nav{gap:4px;font-size:16px}.nav a{padding:0 7px}.nav__me .mk{width:26px;height:26px;margin-right:6px}.nav__links{gap:0}.nav__cta{padding:0 12px!important;margin-left:3px}}
+@media(max-width:380px){.nav__links a[data-spy="about"]{display:none}}

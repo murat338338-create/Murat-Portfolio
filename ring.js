@@ -68,7 +68,7 @@
   const html = document.documentElement, cover = $('.intro');
   if (cover && html.classList.contains('is-intro')) {
     lenis && lenis.stop();
-    const cd = cover.querySelector('.intro__cd'), arc = cover.querySelector('circle'), spin = cd.querySelector('.disc').animate([{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], { duration: 900, iterations: Infinity });
+    const cd = cover.querySelector('.intro__cd'), arc = cover.querySelector('circle'), bird = cover.querySelector('.intro__mark'), spin = cd.querySelector('.disc').animate([{ transform: 'rotate(0)' }, { transform: 'rotate(360deg)' }], { duration: 900, iterations: Infinity });
     spin.playbackRate = .15;
     const imgs = cards.slice(0, UNIQUE).map(c => c.querySelector('img'));
     const t0 = performance.now(); let shown = 0, gone = false;
@@ -77,7 +77,7 @@
       if (gone) return;
       const t = performance.now() - t0, real = loaded();
       shown += (Math.min(real, t / 700) - shown) * .18; // never faster than 0.7 s, never ahead of what has really loaded
-      arc.style.strokeDashoffset = 1 - shown; spin.playbackRate = .15 + shown * 2.4;
+      arc.style.strokeDashoffset = 1 - shown; bird.style.setProperty('--open', clamp(shown).toFixed(3)); spin.playbackRate = .15 + shown * 2.4;
       if ((shown > .985 && t > 700) || t > 2600) open(); else requestAnimationFrame(tick);
     };
     const open = () => {
@@ -87,9 +87,21 @@
       const hole = { v: r.width * .09 };
       const set = () => { const m = `radial-gradient(circle at ${cx}px ${cy}px, transparent ${hole.v}px, #000 ${hole.v + 1}px)`; cover.style.webkitMaskImage = m; cover.style.maskImage = m; };
       set(); arc.style.strokeDashoffset = 0;
-      gsap.timeline({ onComplete: () => { cover.remove(); html.classList.remove('is-intro'); lenis && lenis.start(); ScrollTrigger.refresh(); } })
+      // the mark leaves the disc and lands in the top bar, so the bar's logo is the one you just watched
+      const seat = $('.nav__me .mk'), from = bird.getBoundingClientRect(), fly = bird.cloneNode(true);
+      fly.setAttribute('class', 'mk mk-fly'); fly.style.width = fly.style.height = from.width + 'px';
+      fly.querySelectorAll('[class]').forEach(w => { w.style.transform = getComputedStyle(bird.querySelector('.' + w.getAttribute('class'))).transform; });
+      document.body.appendChild(fly); bird.style.opacity = 0; html.classList.add('is-landing');
+      const to = seat.getBoundingClientRect(), k = to.width / from.width;
+      gsap.set(fly, { x: from.left, y: from.top });
+      fly.querySelectorAll('[class]').forEach(w => w.animate([{ transform: w.style.transform }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'forwards' }));
+      const wing = (c, d) => fly.querySelector(c).animate([{ transform: 'none' }, { transform: `rotate(${d}deg)` }, { transform: 'none' }], { duration: 420, delay: 270, easing: 'ease-in-out' });
+      wing('.mk__l', -26); wing('.mk__r', 26);
+      gsap.timeline({ onComplete: () => { cover.remove(); fly.remove(); html.classList.remove('is-intro', 'is-landing'); lenis && lenis.start(); ScrollTrigger.refresh(); } })
         .to(spin, { playbackRate: 6, duration: .25, ease: 'power2.in' })
         .to(hole, { v: far, duration: .95, ease: 'expo.inOut', onUpdate: set }, '>-.05')
+        .to(fly, { x: to.left, duration: .8, ease: 'power3.inOut' }, '<')
+        .to(fly, { y: to.top, scale: k, duration: .8, ease: 'power2.inOut' }, '<')
         .to(cd, { scale: 1.6, opacity: 0, duration: .6, ease: 'power2.in' }, '<')
         .to(cover.querySelector('.intro__name'), { opacity: 0, y: -12, duration: .3, ease: 'power2.in' }, '<')
         .add(rise, '<.3');
