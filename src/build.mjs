@@ -8,6 +8,8 @@ import { supper } from './supper.mjs';
 import { createHash } from 'node:crypto';
 const here = new URL('.', import.meta.url), out = new URL('../', here);
 const V = createHash('md5').update(['next.css', 'core.js', 'scenes.js', 'ring.js', 'projects.js', 'campaigns.js', 'tazele/games.js', 'tazele/games.css'].map(f => readFileSync(new URL('../' + f, import.meta.url))).join('')).digest('hex').slice(0, 8);
+// changes with the file, so nobody is shown a saved older PDF
+const PDF_V = createHash('md5').update(readFileSync(new URL('../uploads/Murat_Kurul_CV_and_Portfolio.pdf', import.meta.url))).digest('hex').slice(0, 8);
 const knit = readFileSync(new URL('yen-knit.svg', here), 'utf8').replace('<svg ', '<svg class="knit" role="img" aria-label="Yen" ').replace(/<rect[^>]*>/g, '').replace(/\n+/g, '');
 const lines = readFileSync(new URL('img/lines.svg', out), 'utf8').match(/ d="([^"]+)"/)[1];
 
@@ -139,7 +141,7 @@ page({
 <section class="pair" data-pair data-nav="Late Game, No Bell">${half('late-game')}${half('lime')}</section>
 <section class="pair" data-pair data-nav="Flush, Settle">${half('flush')}${half('settle')}</section>
 <section class="about" id="about" data-nav="About"><div><h2 class="huge" data-lines>Hi, I’m Murat</h2><p class="lead">I’m a multidisciplinary designer in Richmond, London. I studied industrial design at Loughborough and spent a year in product development at Contex Textile and Conuk Ltd.</p><p class="lead">I’m open to design roles, and to moving for one.</p></div><div class="about__me">${img('', 'me', 'Murat Kurul', 1000, 1477)}</div></section>
-<section class="contact" id="contact" data-nav="Contact"><span class="disc contact__disc" data-spin></span><h2 class="huge" data-lines>Let’s make something</h2><p><a class="mail" href="mailto:mmuratkurul@gmail.com">mmuratkurul@gmail.com</a></p><p class="links"><a href="https://www.linkedin.com/in/murat-kurul" target="_blank" rel="noopener">LinkedIn</a><a href="uploads/Murat_Kurul_CV_and_Portfolio.pdf" target="_blank" rel="noopener">CV and portfolio (PDF)</a></p><p class="note">Droop, Yen, Kambur, Tazele, Home Court, Flush, Late Game and No Bell are concepts I set myself. Their photographs are AI-generated (Higgsfield).</p></section>`
+<section class="contact" id="contact" data-nav="Contact"><span class="disc contact__disc" data-spin></span><h2 class="huge" data-lines>Let’s make something</h2><p><a class="mail" href="mailto:mmuratkurul@gmail.com">mmuratkurul@gmail.com</a></p><p class="links"><a href="https://www.linkedin.com/in/murat-kurul" target="_blank" rel="noopener">LinkedIn</a><a href="uploads/Murat_Kurul_CV_and_Portfolio.pdf?v=${PDF_V}" target="_blank" rel="noopener">CV and portfolio (PDF)</a></p><p class="note">Droop, Yen, Kambur, Tazele, Home Court, Flush, Late Game and No Bell are concepts I set myself. Their photographs are AI-generated (Higgsfield).</p></section>`
 });
 
 /* ---------- project pages ---------- */
