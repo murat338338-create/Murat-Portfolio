@@ -1148,3 +1148,5 @@ figure figcaption{margin-top:10px;font-size:14px;opacity:.7}
 .sup:not(.is-ready) .brp__dot{opacity:0}
 @media(max-width:820px),(max-height:560px){.sup .brp__list li{opacity:1}}
 @media(prefers-reduced-motion:reduce){.sup__wait{transition:none}}
+.suh__for{font-size:16px;line-height:1.4;max-width:34em}
+@media(max-height:560px) and (orientation:landscape){.suh .flh__t{gap:4px}.suh .huge{font-size:44px}.suh .lead{margin-top:4px}}
