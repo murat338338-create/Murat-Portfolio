@@ -13,10 +13,18 @@ const DAY = [
   ['su-sail', 'Supper heeling under full sail on a blue sea, seen from above and behind'],
   ['su-stern', 'Supper at anchor at sunset, seen from behind, with the name in gold on the stern and the roof starting to glow'],
   ['su-cabin', 'The parents’ cabin: a wide bed under a strip of glass, with linen, mahogany and two reading lamps'],
-  ['su-mist', 'Supper from straight behind on a still, misty morning'],
+  ['su-mist', 'Supper from straight behind on a still, misty morning, with the name in gold on the stern'],
 ];
+// phones show the same day as four whole pictures in a row; times and battery match supper-page.mjs at those hours
+const STEPS = [
+  ['10:00', 60, 'Sails up', 'The wind drives the boat, and the water it moves through turns the propeller.'],
+  ['15:00', 75, 'Anchor down', 'Five hours have put back about 25 kWh. Someone lays the table, and the roof starts to glow.'],
+  ['23:00', 68, 'Everyone in bed', 'The lights, the fridge and the hot water have all come out of the battery.'],
+  ['06:30', 61, 'Coffee', 'Nearly back to where yesterday started. The sails go up again.'],
+];
+const high = n => n === 'su-cabin' ? 1400 : n === 'su-stern' ? 1738 : 1751;
 export const supper = ({ img, tests, next }) => `
-<section class="flh suh"><picture><source media="(max-width:760px)" srcset="../img/su-hero-m.webp"><img src="../img/su-hero.webp" alt="A long green sailing yacht at anchor at dusk. Its arched glass roof glows from inside, and a small wooden rowing boat is tied behind it" width="2000" height="1125" fetchpriority="high"></picture>
+<section class="flh suh"><picture><source media="(max-width:820px)" srcset="../img/su-hero-p.webp"><img src="../img/su-hero.webp" alt="A long green sailing yacht at anchor at dusk. Its arched glass roof glows from inside, and a small wooden rowing boat is tied behind it" width="2000" height="1125" fetchpriority="high"></picture>
   <div class="flh__t"><h1 class="huge">Supper</h1><p class="lead">A 32 m sailing yacht for a couple whose children have moved out.</p><p class="suh__for">Entered in Digital Yacht Week 2027, a student competition in collaboration with Yacht Club de Monaco.</p></div><p class="flh__note">Concept render</p></section>
 <section class="brq"><h2 class="huge" data-lines>The surest way to get them back is to feed them</h2><div><p class="lead">So I started with a table for six and put one long glass roof over it. The kitchen is two steps away.</p><p class="lead">After dark the roof glows, and anyone still ashore can see which boat is home.</p></div></section>
 <section class="photo su-photo" data-par>${img('../', 'su-dining', 'The table laid for six under an arched glass roof on mahogany ribs, with red pendant lamps, a linen runner and bookshelves behind', 2000, 1493)}</section>
@@ -26,11 +34,12 @@ export const supper = ({ img, tests, next }) => `
     <p class="sup__b"><button type="button" class="btn" data-light aria-pressed="false">Light the lantern</button><span class="hint">Drag the boat to turn it.</span></p></div>
 </div></section>
 <section class="scene scene--sud" style="--len:4.2"><div class="pin sud" data-su-day>
-  <div class="sud__pics">${DAY.map(([n, alt], i) => `<img src="../img/${n}.webp" alt="${alt}" width="1400" height="${n === 'su-cabin' ? 1400 : n === 'su-stern' ? 1738 : 1751}" loading="lazy"${i ? '' : ' class="is-on"'}>`).join('')}</div>
+  <div class="sud__pics">${DAY.map(([n, alt], i) => `<img src="../img/${n}.webp" alt="${alt}" width="1400" height="${high(n)}" loading="lazy"${i ? '' : ' class="is-on"'}>`).join('')}</div>
   <div class="sud__t"><h2 class="h1" data-lines>Five hours of sailing pays for the night</h2>
     <p class="sud__time" data-time>10:00</p><p class="sud__what" data-what>Sails up</p><p class="sud__say" data-say>The wind drives the boat, and the water it moves through turns the propeller.</p>
     <div class="sud__bat"><p><span>Battery</span><b data-pct>60%</b></p><div class="sud__bar"><i data-bar></i></div></div>
     <p class="note">An example day at my own estimates, not a test.</p></div>
+  <ol class="sud__list">${DAY.map(([n, alt], i) => { const [t, b, a, say] = STEPS[i]; return `<li><img src="../img/${n}.webp" alt="${alt}" width="1400" height="${high(n)}" loading="lazy"><p class="sud__time">${t}</p><p class="sud__what">${a}</p><p>${say}</p><div class="sud__bat"><p><span>Battery</span><b>${b}%</b></p><div class="sud__bar"><i style="transform:scaleX(${b / 100})"></i></div></div></li>`; }).join('')}</ol>
 </div></section>
 <section class="suc"><div class="suc__h"><h2 class="h1" data-lines>The whole boat, cut open</h2><p class="lead">Everyone shares one long room. The cabins sit forward of the bookshelf, with the parents’ bed under the last stretch of glass.</p></div>
   <div class="suc__pan" tabindex="0" role="group" aria-label="Two drawings of the boat"><figure><img src="../img/su-long.webp" alt="Side view cut down the middle: steering wheel, sofa, table and kitchen under the glass roof, then the cabins, with batteries, propeller, rudder and keel below" width="2640" height="655" loading="lazy"><figcaption>From the side<span class="suc__sw">. Swipe to see the rest</span></figcaption></figure>

@@ -1150,3 +1150,25 @@ figure figcaption{margin-top:10px;font-size:14px;opacity:.7}
 @media(prefers-reduced-motion:reduce){.sup__wait{transition:none}}
 .suh__for{font-size:16px;line-height:1.4;max-width:34em}
 @media(max-height:560px) and (orientation:landscape){.suh .flh__t{gap:4px}.suh .huge{font-size:44px}.suh .lead{margin-top:4px}}
+/* Supper's day: the pictures are never cropped at the stern. Wide screens get a 4:5 frame, phones get all four whole, one after another */
+.sud__list{display:none}
+.sud__pics{width:min(100%,62.4vh,656px);height:auto;aspect-ratio:4/5;justify-self:center}
+@media(max-height:560px) and (orientation:landscape){.sud__pics{width:auto;height:100%;max-width:100%}}
+@media(max-width:820px) and (orientation:portrait),(max-width:820px) and (min-height:561px){
+  .fx .scene--sud{height:auto}.fx .scene--sud>.pin{position:relative;height:auto}
+  .sud{display:flex;flex-direction:column;align-items:stretch;gap:28px;padding:72px var(--pad)}
+  .sud__pics,.sud__t>.sud__time,.sud__t>.sud__what,.sud__t>.sud__say,.sud__t>.sud__bat{display:none}
+  .sud__t{display:contents}.sud .h1{font-size:clamp(34px,9.6vw,60px);margin:0}.sud .note{order:2;margin:0}
+  .sud__list{order:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:56px 28px;margin:0;padding:0;list-style:none}
+  .sud__list li{display:grid;gap:8px;align-content:start}
+  .sud__list img{width:100%;height:auto;border-radius:18px;margin-bottom:8px}
+  .sud__list .sud__time{font-size:48px}.sud__list .sud__bat{max-width:none;margin-top:8px}
+}
+/* the opening picture and the table are whole on phones too: the words sit under the boat, not on it */
+@media(max-width:820px) and (orientation:portrait),(max-width:820px) and (min-height:561px){
+  .suh{min-height:0;display:block;padding:76px 0 44px}
+  .suh::after{display:none}
+  .suh picture,.suh img{position:static;display:block;height:auto}.suh img{aspect-ratio:16/9}
+  .suh .flh__t{padding:26px var(--pad) 0}.suh .flh__note{position:static;margin:14px var(--pad) 0}
+  .su-photo{height:auto;min-height:0;aspect-ratio:2000/1493}.su-photo img{top:0;height:100%;transform:none!important;translate:none!important}
+}
