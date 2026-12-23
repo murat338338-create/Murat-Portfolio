@@ -4,6 +4,7 @@ import { PLATES, NOSE } from './plates.mjs';
 import { CARPETS, ORDER } from './carpets.mjs';
 import { noBell, lateGame } from './campaigns.mjs';
 import { mark } from './mark.mjs';
+import { supper } from './supper.mjs';
 import { createHash } from 'node:crypto';
 const here = new URL('.', import.meta.url), out = new URL('../', here);
 const V = createHash('md5').update(['next.css', 'core.js', 'scenes.js', 'ring.js', 'projects.js', 'campaigns.js', 'tazele/games.js', 'tazele/games.css'].map(f => readFileSync(new URL('../' + f, import.meta.url))).join('')).digest('hex').slice(0, 8);
@@ -12,6 +13,7 @@ const lines = readFileSync(new URL('img/lines.svg', out), 'utf8').match(/ d="([^
 
 const P = [
   ['droop', 'Droop', 'A knitted band for your back', '#de9fa3', '#123f2f', 'droop/'],
+  ['supper', 'Supper', 'A yacht built round a dinner table', '#0f2a22', '#ffc987', 'supper/'],
   ['fresha', 'Fresha', 'Food-safety scanner and app', '#cfe3c6', '#1c3a2a', 'eat-or-bin/'],
   ['yen', 'Yen', 'A lamp in a jumper', '#f6d26b', '#4a1620', 'yen/'],
   ['tunnel-vision', 'Tunnel Vision', 'Campaign concept for PUMA and Prime Video', '#7fd1c7', '#0e2f2e', 'tunnel-vision/'],
@@ -126,6 +128,7 @@ page({
 </div></section>
 <section class="pair" data-pair data-nav="Fresha, Liman">${half('fresha')}${half('liman')}</section>
 <section class="scene scene--yen" data-scene data-nav="Yen"><div class="pin">${yen('', 'yen/')}</div></section>
+<section class="pair" data-pair data-nav="Supper, Taigh Clò">${half('supper')}${half('taigh-clo')}</section>
 <section class="pair" data-pair data-nav="AERØ, Tunnel Vision">${half('aero')}${half('tunnel-vision')}</section>
 <section class="scene scene--kambur" data-scene data-nav="Kambur"><div class="pin">${kambur('', 'kambur/')}</div></section>
 <section class="live-tz" data-nav="Tazele">${tazele('', 'tazele/')}</section>
@@ -359,6 +362,7 @@ page({
 ${tests('What I’d test first', [['On a real trail', 'Walk a day of the Annapurna trail in it and note every stop where the tag was wrong.'], ['The gloves', 'Can every vent zip be found and opened with a thick glove on, without looking?'], ['The posters', 'Hang them on a stairwell and ask people which floor feels coldest. If they guess, the colour works.']], `<p class="note">The suit, sketches and moodboard were group work. The renders are AI-generated (Higgsfield) from our sketch, and the campaign, posters and tag are my own new work. A concept, not a product you can buy.</p>`)}
 ${next('flush')}` });
 const H = { img, L, tests, next };
+page({ dir: 'supper', js: 'post.js', title: 'Supper, a sailing yacht built round a dinner table. Murat Kurul', desc: 'A 32 m wooden sailing yacht with a table for six under one long glass roof. A concept by Murat Kurul.', theme: '#0f2a22', body: supper(H) });
 page({ dir: 'no-bell', js: '../campaigns.js', title: 'No Bell, slow down for deer in Richmond Park. Murat Kurul', desc: 'He doesn’t have a bell. A concept campaign asking hire-bike riders to slow down for the deer in Richmond Park.', theme: '#c96a32', body: noBell(H) });
 page({ dir: 'late-game', js: '../campaigns.js', title: 'Late Game, a basketball league for over-65s. Murat Kurul', desc: 'A made-up basketball league for over-65s where every shirt number is the player’s age.', theme: '#c8452c', body: lateGame(H) });
 console.log('10 pages written');
