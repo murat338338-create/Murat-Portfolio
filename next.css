@@ -1142,3 +1142,9 @@ figure figcaption{margin-top:10px;font-size:14px;opacity:.7}
   .sud__t{gap:4px}.sud .h1{font-size:23px;margin-bottom:4px}.sud__time{font-size:38px}.sud__what{font-size:18px}.sud__say{font-size:16px;line-height:1.35;min-height:4.1em}.sud__bar{height:10px;margin-top:4px}.sud .note{margin-top:2px;font-size:13px}
   .rail{right:3px;height:60vh}.rail__track{width:12px}.rail__track::before,.rail__fill{left:5px}.rail__thumb{left:3px;width:6px}.rail__tick{width:12px}.rail__tick::before{left:4px;width:4px}
 }
+/* Supper's model takes a moment to arrive: a still of it stands in, and the numbers wait */
+.sup__wait{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transition:opacity .4s var(--out)}
+.sup.is-ready .sup__wait,.sup.no-gl .sup__wait{opacity:0}
+.sup:not(.is-ready) .brp__dot{opacity:0}
+@media(max-width:820px),(max-height:560px){.sup .brp__list li{opacity:1}}
+@media(prefers-reduced-motion:reduce){.sup__wait{transition:none}}

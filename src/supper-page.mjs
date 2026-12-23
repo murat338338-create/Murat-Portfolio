@@ -7,7 +7,7 @@ const here = new URL('.', document.currentScript.src).href, ver = new URL(docume
 const el = $('[data-su-model]');
 if (el) {
   const canvas = $('canvas', el), dots = $$('.brp__dot', el), items = $$('.brp__list li', el), btn = $('[data-light]', el);
-  let v = null, open = 0, seen = false, dirty = true;
+  let opened = () => {}, v = null, open = 0, seen = false, dirty = true;
   const light = new Spring(0, { damping: 1, response: .9, on: x => { el.style.setProperty('--lit', clamp(x).toFixed(3)); if (v) v.s.light = clamp(x); dirty = true; } });
   const draw = () => { if (!v) return; v.s.open = open; v.frame(); dots.forEach(d => { const [x, y] = v.where(d.dataset.k); d.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`; }); };
   const show = p => { open = p; el.style.setProperty('--on', smooth(seg(p, .5, .85)).toFixed(3)); dirty = true; };
@@ -18,7 +18,7 @@ if (el) {
   const load = () => {
     const s = document.createElement('script'); s.src = here + 'model.js' + ver;
     s.onerror = still; s.onload = () => window.SupperModel(canvas, here + 'supper.glb' + ver).then(m => {
-      v = m; v.s.light = clamp(light.value); draw(); el.classList.add('is-ready');
+      v = m; v.s.light = clamp(light.value); draw(); el.classList.add('is-ready'); opened();
       let last = performance.now();
       const loop = now => {
         const dt = Math.min(.05, (now - last) / 1000); last = now;
@@ -32,7 +32,7 @@ if (el) {
     }).catch(still);
     document.head.append(s);
   };
-  const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); load(); } }, { rootMargin: '900px' }); near.observe(el);
+  const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); load(); } }, { rootMargin: '1800px' }); near.observe(el);
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; dirty = true; }, { rootMargin: '80px' }).observe(canvas);
   addEventListener('resize', () => { dirty = true; });
 
@@ -46,7 +46,7 @@ if (el) {
 
   const flat = matchMedia('(max-width:820px),(max-height:560px)').matches;
   if (calm) show(1);
-  else if (flat) { const o = { p: 0 }; show(0); gsap.to(o, { p: 1, duration: 1.8, ease: 'power2.inOut', onUpdate: () => show(o.p), scrollTrigger: { trigger: el, start: 'top 30%', once: true } }); }
+  else if (flat) { show(0); opened = () => { const o = { p: 0 }; gsap.to(o, { p: 1, duration: 1.8, ease: 'power2.inOut', onUpdate: () => show(o.p), scrollTrigger: { trigger: el, start: 'top 30%', once: true } }); }; }
   else { const f = s => show(seg(s.progress, .12, .85)); ScrollTrigger.create({ trigger: el.closest('.scene'), start: 'top top', end: 'bottom bottom', scrub, onUpdate: f, onRefresh: f }); }
 }
 
