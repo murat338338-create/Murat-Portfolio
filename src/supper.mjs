@@ -1,8 +1,8 @@
 // Supper: a 32 m sailing yacht built round a dinner table. The page's markup; supper-page.mjs moves it, supper-model.mjs draws the live model.
 const PARTS = [
-  ['sails', 'Sails and mast', 'A spruce mast, a mainsail and a jib.'],
+  ['sails', 'Sails and mast', 'A carbon mast finished in wood, a mainsail and a jib.'],
   ['roof', 'The glass roof', 'One long arch on mahogany ribs. After dark it is the lantern.'],
-  ['deck', 'Teak deck', 'The side decks sit below the rail, so there are no guardrails to spoil the line.'],
+  ['deck', 'Teak deck', 'The side decks sit below the rail, so you’re held in without a fence round the boat.'],
   ['rooms', 'The rooms', 'The table for six, the kitchen, the books and the cabins.'],
   ['hull', 'Hull', 'Dark green, 32 m long, with the name on the stern.'],
   ['power', 'Batteries and propeller', 'Under sail the water turns the propeller, and that charges them.'],
@@ -17,8 +17,8 @@ const DAY = [
 ];
 export const supper = ({ img, tests, next }) => `
 <section class="flh suh"><picture><source media="(max-width:760px)" srcset="../img/su-hero-m.webp"><img src="../img/su-hero.webp" alt="A long green sailing yacht at anchor at dusk. Its arched glass roof glows from inside, and a small wooden rowing boat is tied behind it" width="2000" height="1125" fetchpriority="high"></picture>
-  <div class="flh__t"><h1 class="huge">Supper</h1><p class="lead">A 32 m wooden sailing yacht, built round a dinner table.</p><p class="suh__for">Entered in Digital Yacht Week 2027, a student competition in collaboration with Yacht Club de Monaco.</p></div><p class="flh__note">Concept render</p></section>
-<section class="brq"><h2 class="huge" data-lines>The children have moved out. The surest way to get them back is to feed them.</h2><div><p class="lead">So I started with the table. It seats six under one long arch of glass, with the kitchen two steps away.</p><p class="lead">After dark the whole roof glows. Anyone still ashore can see which boat is home.</p></div></section>
+  <div class="flh__t"><h1 class="huge">Supper</h1><p class="lead">A 32 m sailing yacht for a couple whose children have moved out.</p><p class="suh__for">Entered in Digital Yacht Week 2027, a student competition in collaboration with Yacht Club de Monaco.</p></div><p class="flh__note">Concept render</p></section>
+<section class="brq"><h2 class="huge" data-lines>The surest way to get them back is to feed them</h2><div><p class="lead">So I started with a table for six and put one long glass roof over it. The kitchen is two steps away.</p><p class="lead">After dark the roof glows, and anyone still ashore can see which boat is home.</p></div></section>
 <section class="photo su-photo" data-par>${img('../', 'su-dining', 'The table laid for six under an arched glass roof on mahogany ribs, with red pendant lamps, a linen runner and bookshelves behind', 2000, 1493)}</section>
 <section class="scene scene--brp" style="--len:3.2"><div class="pin brp sup" data-su-model>
   <div class="brp__stage"><img class="sup__wait" src="../img/su-model.webp" alt="" width="900" height="1000" loading="lazy"><canvas tabindex="0" role="img" aria-label="A live 3D model of Supper. Drag it, or use the left and right arrow keys, to turn it."></canvas><img class="brh__still" src="../img/su-sail.webp" alt="Supper under full sail" width="1400" height="1751" loading="lazy">${PARTS.map(([k], i) => `<span class="brp__dot" data-k="${k}" aria-hidden="true">${i + 1}</span>`).join('')}</div>

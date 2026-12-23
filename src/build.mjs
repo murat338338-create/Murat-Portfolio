@@ -364,7 +364,7 @@ page({
 ${tests('What I’d test first', [['On a real trail', 'Walk a day of the Annapurna trail in it and note every stop where the tag was wrong.'], ['The gloves', 'Can every vent zip be found and opened with a thick glove on, without looking?'], ['The posters', 'Hang them on a stairwell and ask people which floor feels coldest. If they guess, the colour works.']], `<p class="note">The suit, sketches and moodboard were group work. The renders are AI-generated (Higgsfield) from our sketch, and the campaign, posters and tag are my own new work. A concept, not a product you can buy.</p>`)}
 ${next('flush')}` });
 const H = { img, L, tests, next };
-page({ dir: 'supper', js: 'post.js', title: 'Supper, a sailing yacht built round a dinner table. Murat Kurul', desc: 'A 32 m wooden sailing yacht with a table for six under one long glass roof. A concept by Murat Kurul.', theme: '#0f2a22', body: supper(H) });
+page({ dir: 'supper', js: 'post.js', title: 'Supper, a sailing yacht built round a dinner table. Murat Kurul', desc: 'A 32 m sailing yacht with a table for six under one long glass roof. A concept by Murat Kurul.', theme: '#0f2a22', body: supper(H) });
 page({ dir: 'no-bell', js: '../campaigns.js', title: 'No Bell, slow down for deer in Richmond Park. Murat Kurul', desc: 'He doesn’t have a bell. A concept campaign asking hire-bike riders to slow down for the deer in Richmond Park.', theme: '#c96a32', body: noBell(H) });
 page({ dir: 'late-game', js: '../campaigns.js', title: 'Late Game, a basketball league for over-65s. Murat Kurul', desc: 'A made-up basketball league for over-65s where every shirt number is the player’s age.', theme: '#c8452c', body: lateGame(H) });
 console.log('10 pages written');
