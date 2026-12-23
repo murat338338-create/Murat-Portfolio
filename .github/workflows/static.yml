@@ -39,7 +39,8 @@ jobs:
           mkdir -p _site/uploads
           cp -R index.html site.css site.js home.css home.js case.css case.js motion.js favicon.svg *.dc.html assets aero fresha liman postura night-court privacy tunnel-vision drape settle taigh-clo writing next.css core.js ring.js scenes.js projects.js campaigns.js fonts img lib classic droop yen kambur tazele home-court eat-or-bin stop-sniffing breather no-bell late-game nearly flush this-site anatude ring supper _site/
           rm _site/tunnel-vision/ads/make_lottie.py
-          cp uploads/Murat_Kurul_CV.pdf uploads/Murat_Kurul_Portfolio.pdf uploads/Murat_Kurul_CV_and_Portfolio.pdf _site/uploads/
+          # The two older addresses may be on job applications, so they serve the current PDF too.
+          for f in CV_and_Portfolio CV Portfolio; do cp uploads/Murat_Kurul_CV_and_Portfolio.pdf "_site/uploads/Murat_Kurul_$f.pdf"; done
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
