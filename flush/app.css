@@ -142,8 +142,9 @@
 .flz__rates small { grid-column: 1 / -1; font-size: calc(var(--u) * 11.5); }
 .flz__rates svg { width: calc(var(--u) * 16); height: calc(var(--u) * 16); grid-row: 1; }
 .flz__held { display: grid; grid-template-columns: calc(var(--u) * 72) 1fr; align-items: center; gap: calc(var(--u) * 14); }
-.flz__held svg .t { stroke: #e4ded4; stroke-width: 6; }
-.flz__held svg .a { stroke: var(--ink); stroke-width: 6; stroke-dasharray: 176; transition: stroke-dashoffset 1s linear; }
+/* a thick green band over a pale track, so full looks full and you can see it drain */
+.flz__held svg .t { stroke: #e4ded4; stroke-width: 11; }
+.flz__held svg .a { stroke: #66c400; stroke-width: 11; stroke-linecap: butt; stroke-dasharray: 100; transition: stroke-dashoffset 1s linear; }
 .flz__big { font-size: calc(var(--u) * 34); font-weight: 750; font-variant-numeric: tabular-nums; letter-spacing: -.02em; line-height: 1.05; }
 
 /* charging */
@@ -167,11 +168,35 @@
 .flz__empty b { display: block; color: var(--ink); font-size: calc(var(--u) * 18); margin-bottom: calc(var(--u) * 4); }
 
 /* the kerb drawing on the start screen */
-.flz__kerb { width: 100%; margin: calc(var(--u) * 10) 0; }
+.flz .flz__kerb { stroke: none; width: 100%; margin: calc(var(--u) * 10) 0; }
 .flz__kerb .head { transform: translateY(56px); transition: transform 1.5s var(--ease); }
-.flz__kerb.ph-rising .head, .flz__kerb.ph-plug .head { transform: none; }
-.flz__kerb .cable { opacity: 0; transition: opacity .4s .2s; }
-.flz__kerb.ph-plug .cable { opacity: 1; }
+.flz__kerb:not(.ph-ready) .head { transform: none; }
+/* the cable reels halfway out and waits, then runs to the port and locks */
+.flz__kerb .port { fill: #1b1e22; stroke: #7d8087; stroke-width: 2.5; transition: stroke 200ms .4s, fill 200ms .4s; }
+.flz__kerb .cable { fill: none; stroke: #0b0c0e; stroke-width: 6; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; transition: stroke-dashoffset 480ms var(--ease), opacity 120ms; }
+.flz__kerb .tip { fill: #8b8e94; stroke: none; opacity: 0; offset-path: path("M104 126 C 86 150 60 150 38 112"); offset-distance: 0%; transition: offset-distance 480ms var(--ease), opacity 120ms; }
+.flz__kerb.ph-plug .cable, .flz__kerb.ph-check .cable { opacity: 1; stroke-dashoffset: 48; }
+.flz__kerb.ph-plug .tip, .flz__kerb.ph-check .tip { opacity: 1; offset-distance: 52%; }
+.flz__kerb.ph-locked .cable { opacity: 1; stroke-dashoffset: 0; }
+.flz__kerb.ph-locked .tip { opacity: 1; offset-distance: 100%; }
+.flz__kerb.ph-locked .port { stroke: var(--lime); fill: var(--lime); }
+.flz__say { display: grid; justify-items: center; gap: calc(var(--u) * 14); width: 100%; }
+.flz__wait { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 10); min-height: calc(var(--u) * 52); font-weight: 650; font-size: calc(var(--u) * 16); color: #e9e7e2; }
+.flz__wait i { width: calc(var(--u) * 18); height: calc(var(--u) * 18); border-radius: 50%; border: calc(var(--u) * 2.5) solid rgba(255,255,255,.22); border-top-color: var(--lime); animation: flz-spin .8s linear infinite; }
+.flz__wait svg { width: calc(var(--u) * 22); height: calc(var(--u) * 22); stroke-width: 2.6; }
+.flz__wait.is-ok { color: var(--lime); }
+@keyframes flz-spin { to { transform: rotate(1turn); } }
+.flz__hold { color: var(--ink); font-size: calc(var(--u) * 15); font-weight: 600; text-align: center; }
+
+/* demo controls: outside the phone, so nobody takes them for the app */
+.flz__ctl { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 0; min-height: 44px; font-size: 14px; }
+.flz__ctl span { flex: 1 0 100%; text-align: center; opacity: .7; line-height: 1.3; }
+.flz__ctl button { min-height: 44px; padding: 0 16px; border-radius: 99px; border: 1px solid rgba(233,231,226,.32); color: #e9e7e2; font-weight: 600; white-space: nowrap; text-decoration: none; transition: transform 160ms cubic-bezier(.23,1,.32,1), background-color 160ms; }
+.flz__ctl button:active { transform: scale(.97); }
+.flz__ctl button:focus-visible { outline-color: #5aa9ff; border-radius: 99px; }
+.flz__ctl [data-world] { border-color: #cfff4a; color: #cfff4a; }
+.flz__ctl [data-world][hidden] { display: none; }
+@media (hover: hover) and (pointer: fine) { .flz__ctl button:hover { background: rgba(233,231,226,.1); } }
 .flz__kerb.ph-ready .sign circle { animation: flz-pulse 1.6s ease-in-out infinite; transform-origin: 237px 51px; }
 @keyframes flz-pulse { 50% { transform: scale(.86); opacity: .7; } }
 
@@ -240,6 +265,8 @@ button.flz__row:active { background: #f1ece4; }
   .flz__base, .flz__layer, .flz__kerb .head, .flz__tg i, .flz__gauge svg .a { transition: none; }
   .flz__sheet, .flz__modal, .flz__toast, .flz__alert { animation: flz-fade 200ms ease; }
   .flz__kerb.ph-ready .sign circle { animation: none; }
+  .flz__kerb .cable, .flz__kerb .tip, .flz__kerb .port, .flz__held svg .a { transition: none; }
+  .flz__wait i { animation-duration: 2.4s; }
 }
 
 /* ---------- launch: the charger head rises out of the kerb, then opens into the app ---------- */

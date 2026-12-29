@@ -1,6 +1,7 @@
 /* Flush, interactive. The app for a kerb charger: find a free bay, hold it, start it at the sign,
    charge on the night rate, unplug. A small state machine; every button does something.
-   Time is simulated: the clock starts at 21:40 and "Skip" buttons move it on. Nothing is sent anywhere. */
+   Time is simulated: the clock starts at 21:40. Anything that is not the app (skipping time, pushing the
+   plug in, starting again) sits in the demo controls under the phone. Nothing is sent anywhere. */
 (function () {
   var root = document.querySelector("[data-flz]");
   if (!root) return;
@@ -124,7 +125,7 @@
     if (st.hold) {
       var h = street(st.hold.id), p = st.hold.left / 900;
       return '<div class="flz__sheet" data-k="hold"><div class="flz__grab"></div>' +
-        '<div class="flz__held"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" class="t"/><circle cx="32" cy="32" r="28" class="a" data-hold-arc style="stroke-dashoffset:' + (176 * (1 - p)).toFixed(1) + '" transform="rotate(-90 32 32)"/></svg>' +
+        '<div class="flz__held"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" class="t"/><circle cx="32" cy="32" r="26" class="a" pathLength="100" data-hold-arc style="stroke-dashoffset:' + (100 * (1 - p)).toFixed(2) + '" transform="rotate(-90 32 32)"/></svg>' +
         '<div><p class="flz__k">Held for you</p><p class="flz__big" data-hold-t>' + mmss(st.hold.left) + '</p><p class="flz__m">Bay ' + (st.hold.bay + 1) + ", " + esc(h.name) + " · " + h.walk + " min walk</p></div></div>" +
         btn("I’m here", "arrive", "is-lime") + btn("Cancel hold", "cancel-hold", "is-ghost") + "</div>";
     }
@@ -160,17 +161,16 @@
     var c = st.session;
     if (!c) return '<div class="flz__page"><h1 class="flz__title">Charging</h1><div class="flz__empty">' + ic("bolt") + '<p><b>Nothing charging</b>Find a free kerb near you, hold it, and start it at the sign.</p>' + btn("Find a charger", "tab", "is-dark", ' data-v="map"') + "</div></div>";
     var s = street(c.id), r = 2 * Math.PI * 92, p = c.pct / 100;
-    if (c.phase === "rising" || c.phase === "plug") return '<div class="flz__page"><h1 class="flz__title">Charging</h1><div class="flz__empty">' + ic("plug") + '<p><b>Plug in to start</b>Bay ' + (c.bay + 1) + ", " + esc(s.name) + ' is up and waiting for your cable.</p>' + btn("Back to the bay", "push", "is-dark", ' data-v="start"') + "</div></div>";
+    if (settingUp(c)) return '<div class="flz__page"><h1 class="flz__title">Charging</h1><div class="flz__empty">' + ic("plug") + '<p><b>Plug in to start</b>Bay ' + (c.bay + 1) + ", " + esc(s.name) + ' is up. It starts by itself when the plug locks.</p>' + btn("Back to the bay", "push", "is-dark", ' data-v="start"') + "</div></div>";
     var waiting = c.phase === "waiting", full = c.phase === "full";
     var head = full ? "Full enough" : waiting ? "Waiting for the night rate" : "Charging";
     var sub = full ? "Stopped at " + st.settings.stop + "%. Unplug when you leave." : waiting ? "Starts at 00:30 · " + Math.ceil(minsTo(NIGHT_FROM) / 60) + " h to go" : KW + " kW · full by " + hhmm(st.clock + Math.ceil((st.settings.stop - c.pct) / (KW / PACK * 100) * 60));
-    var skip = full ? "" : btn(ic("ff") + (waiting ? "Skip to 00:30" : "Skip an hour"), "skip", "is-ghost is-sm");
     return '<div class="flz__page"><h1 class="flz__title">Charging</h1><p class="flz__m">Bay ' + (c.bay + 1) + ", " + esc(s.name) + "</p>" +
       '<div class="flz__gauge' + (waiting ? " is-wait" : full ? " is-full" : "") + '"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" class="t"/><circle cx="100" cy="100" r="92" class="a" transform="rotate(-90 100 100)" style="stroke-dasharray:' + (r * p).toFixed(1) + " " + r.toFixed(1) + '"/></svg><p><b>' + Math.round(c.pct) + "%</b><span>" + head + "</span></p></div>" +
       '<p class="flz__sub">' + sub + "</p>" +
       '<div class="flz__stats"><p><small>Added</small><b>' + c.kwh.toFixed(1) + ' kWh</b></p><p><small>So far</small><b>' + money(c.cost) + '</b></p><p><small>Saved</small><b>' + money(c.kwh * (DAY - NIGHT) * (c.plan === "night" ? 1 : 0)) + "</b></p></div>" +
       (full ? "" : '<div class="flz__seg" role="radiogroup" aria-label="When to charge"><button type="button" role="radio" data-act="plan" data-v="night" aria-checked="' + (c.plan === "night") + '">' + ic("moon") + 'Night rate</button><button type="button" role="radio" data-act="plan" data-v="now" aria-checked="' + (c.plan === "now") + '">' + ic("sun") + "Now</button></div>") +
-      (full ? btn("Unplug and finish", "finish", "is-lime") : btn("Stop charging", "ask-stop", "is-ghost")) + skip + "</div>";
+      (full ? btn("Unplug and finish", "finish", "is-lime") : btn("Stop charging", "ask-stop", "is-ghost")) + "</div>";
   };
   V.activity = function () {
     var total = st.history.reduce(function (a, h) { return a + h.saved; }, 0);
@@ -184,8 +184,7 @@
       '<div class="flz__group">' + row("car", "Kia Niro EV", "64 kWh", "push", ' data-v="car"') + row("card", "Pay with", "Apple Pay", "push", ' data-v="pay-method"') + "</div>" +
       '<p class="flz__gl">Charging</p><div class="flz__group">' + toggle("night", "Wait for the night rate", "Plug in any time, it starts at 00:30") + toggle("full", "Tell me when it’s full") +
       '<div class="flz__row"><span class="flz__rl">Stop at</span><span class="flz__step"><button type="button" data-act="stop" data-v="-10" aria-label="Lower">−</button><b data-stop>' + st.settings.stop + '%</b><button type="button" data-act="stop" data-v="10" aria-label="Higher">+</button></span></div></div>' +
-      '<div class="flz__group">' + row("help", "How Flush works", "", "push", ' data-v="help"') + row("flag", "Report a problem with a bay", "", "push", ' data-v="report"') + "</div>" +
-      btn("Start the demo again", "reset", "is-ghost is-sm") + "</div>";
+      '<div class="flz__group">' + row("help", "How Flush works", "", "push", ' data-v="help"') + row("flag", "Report a problem with a bay", "", "push", ' data-v="report"') + "</div></div>";
   };
 
   /* pushed screens */
@@ -203,12 +202,22 @@
     var s = street(st.session ? st.session.id : st.hold.id), b = (st.session ? st.session.bay : st.hold.bay) + 1, ph = st.session ? st.session.phase : "ready";
     var art = '<svg class="flz__kerb ph-' + ph + '" viewBox="0 0 300 220" aria-hidden="true">' +
       '<g class="sign"><rect x="232" y="40" width="10" height="110" fill="#5b5f66"/><rect x="212" y="20" width="50" height="62" rx="8" fill="#1b1e22" stroke="#5b5f66"/><circle cx="237" cy="51" r="13" fill="#cfff4a"/><text x="237" y="76" text-anchor="middle" font-size="7" fill="#fbf5ee">Bay ' + b + "</text></g>" +
+      '<g class="car"><path d="M-10 150 V70 Q-10 58 4 58 H34 Q52 58 54 78 L56 150 Z" fill="#4a5058"/><path d="M-10 92 H55" stroke="#3a3f46" stroke-width="2"/><circle class="port" cx="38" cy="112" r="12"/></g>' +
+      '<path class="cable" pathLength="100" d="M104 126 C 86 150 60 150 38 112"/><g class="tip"><rect x="-6" y="-4.5" width="14" height="9" rx="3.5"/></g>' +
       '<g class="head"><rect x="104" y="96" width="52" height="56" rx="6" fill="#c9ccd1"/><rect x="104" y="96" width="52" height="8" rx="3" fill="#7d8087"/><rect x="104" y="114" width="52" height="5" fill="#cfff4a"/></g>' +
-      '<rect x="0" y="150" width="300" height="70" fill="#2b2e34"/><rect x="0" y="146" width="300" height="10" fill="#8b8e94"/><path class="cable" d="M150 128 C 175 150 190 150 205 138" stroke="#111" stroke-width="5" fill="none"/></svg>';
-    var head = { ready: ["Tap your phone on the sign", "Or start it from here. The head rises out of the kerb."], rising: ["Rising out of the kerb…", "Stand back a step."], plug: ["Plug in your car", "The cable reels out to your charge port."] }[ph];
-    var cta = ph === "ready" ? btn("Start charging", "pay", "is-lime") : ph === "plug" ? btn("I’ve plugged in", "plugged", "is-lime") : btn("Rising…", "noop", "is-lime", " disabled");
-    return nav("Bay " + b + ", " + s.name) + '<div class="flz__page is-pushed is-dark2">' + art + '<h2 class="flz__h">' + head[0] + '</h2><p class="flz__m">' + head[1] + "</p>" + cta + "</div>";
+      '<rect x="0" y="150" width="300" height="70" fill="#2b2e34"/><rect x="0" y="146" width="300" height="10" fill="#8b8e94"/></svg>';
+    return nav("Bay " + b + ", " + s.name) + '<div class="flz__page is-pushed is-dark2">' + art + '<div class="flz__say" data-say aria-live="polite">' + startSay(ph) + "</div></div>";
   };
+  // The charger is the one that knows: power only flows once it feels the plug lock. So nobody is asked to
+  // confirm it, and the backup asks the charger to look again. It never takes the driver's word for it.
+  function startSay(ph) {
+    var head = { ready: ["Tap your phone on the sign", "Or start it from here. The head rises out of the kerb."], rising: ["Rising out of the kerb…", "Stand back a step."],
+      plug: ["Plug in your car", "It starts by itself when the plug locks."], check: ["Checking the plug…", "Asking the charger to look again."], locked: ["Plug locked", "You can walk away."] }[ph];
+    var foot = ph === "ready" ? btn("Start charging", "pay", "is-lime") :
+      ph === "plug" ? '<p class="flz__wait"><i></i>Waiting for the plug</p>' + btn("Plugged in? Check again", "recheck", "is-ghost is-sm") :
+      ph === "locked" ? '<p class="flz__wait is-ok">' + ic("check") + "Ready</p>" : '<p class="flz__wait"><i></i>' + (ph === "check" ? "Checking" : "Rising") + "</p>";
+    return '<h2 class="flz__h">' + head[0] + '</h2><p class="flz__m">' + head[1] + "</p>" + foot;
+  }
   P.receipt = function () {
     var h = st.open, s = street(h.id);
     return nav("Receipt") + '<div class="flz__page is-pushed"><div class="flz__rec"><span class="flz__ok">' + ic("check") + "</span><h2>" + money(h.cost) + "</h2><p class=\"flz__m\">" + esc(s.name) + ", Bay " + (h.bay + 1) + " · " + h.date + "</p></div>" +
@@ -232,7 +241,7 @@
   var over = document.createElement("div"); over.className = "flz__over";
   screen.innerHTML = ""; screen.appendChild(base); screen.appendChild(stackEl); screen.appendChild(over);
 
-  function renderBase() { base.innerHTML = status() + '<div class="flz__view flz__v-' + st.tab + '">' + V[st.tab]() + "</div>" + tabbar(); }
+  function renderBase() { world(); base.innerHTML = status() + '<div class="flz__view flz__v-' + st.tab + '">' + V[st.tab]() + "</div>" + tabbar(); }
   function layerHtml(name) { return status() + '<div class="flz__view">' + P[name]() + "</div>"; }
   function renderTop() {
     var layers = stackEl.children;
@@ -243,7 +252,8 @@
     if (st.sheet === "pay") {
       var s = street(st.hold ? st.hold.id : st.sel);
       h += '<div class="flz__scrim" data-act="close-sheet"></div><div class="flz__modal" role="dialog" aria-label="Pay"><div class="flz__grab"></div><p class="flz__k">Pay as you charge</p><h3>Flush · ' + esc(s.name) + '</h3>' +
-        '<div class="flz__group">' + row(null, "Night rate", "7p per kWh") + row(null, "Held until it finishes", "£10.00") + row(null, "Pay with", "Apple Pay") + "</div>" +
+        '<div class="flz__group">' + row(null, "Night rate", "7p per kWh") + row(null, "Pay with", "Apple Pay") + "</div>" +
+        '<p class="flz__hold">We hold £10. You only pay for what you use.</p>' +
         (st.paid ? '<p class="flz__done">' + ic("check") + " Done</p>" : btn(ic("face") + "Confirm with Face ID", "confirm-pay", "is-dark")) + "</div>";
     }
     if (st.alert) h += '<div class="flz__scrim is-dim"></div><div class="flz__alert" role="alertdialog" aria-label="' + esc(st.alert.t) + '"><p><b>' + st.alert.t + "</b>" + st.alert.m + '</p><div><button type="button" data-act="alert-no">' + st.alert.no + '</button><button type="button" class="is-red" data-act="' + st.alert.act + '">' + st.alert.yes + "</button></div></div>";
@@ -303,7 +313,7 @@
     if (st.hold.left <= 0) { st.hold = null; clearInterval(holdTimer); renderBase(); toast("Your hold ran out"); return; }
     var t = screen.querySelector("[data-hold-t]"), a = screen.querySelector("[data-hold-arc]");
     if (t) t.textContent = mmss(st.hold.left);
-    if (a) a.style.strokeDashoffset = (176 * (1 - st.hold.left / 900)).toFixed(1);
+    if (a) a.style.strokeDashoffset = (100 * (1 - st.hold.left / 900)).toFixed(2);
   }
   function advance(mins) {
     var c = st.session;
@@ -323,9 +333,47 @@
     var h = st.hold;
     st.session = { id: h.id, bay: h.bay, phase: "rising", pct: 31, start: 31, plan: st.settings.night ? "night" : "now", kwh: 0, cost: 0 };
     street(h.id).bays[h.bay] = "mine"; st.hold = null; clearInterval(holdTimer);
-    renderTop();
-    timer = setTimeout(function () { st.session.phase = "plug"; renderTop(); }, reduce ? 400 : 1700);
+    showPhase();
+    timer = setTimeout(function () { st.session.phase = "plug"; showPhase(); timer = setTimeout(plugIn, 6000); }, reduce ? 400 : 1700);
   }
+  function settingUp(c) { return c.phase === "rising" || c.phase === "plug" || c.phase === "check" || c.phase === "locked"; }
+  // update the bay screen in place, so the head and the cable move instead of being redrawn
+  function showPhase() {
+    var ph = st.session.phase, art = stackEl.querySelector(".flz__kerb"), say = stackEl.querySelector("[data-say]");
+    if (art) art.setAttribute("class", "flz__kerb ph-" + ph);
+    if (say) say.innerHTML = startSay(ph);
+    renderBase();
+  }
+  // the plug locks: the charger feels it, the app follows
+  function plugIn() {
+    clearTimeout(timer);
+    if (!st.session || !settingUp(st.session) || st.session.phase === "locked") return;
+    st.session.phase = "locked"; showPhase();
+    timer = setTimeout(function () {
+      var c = st.session, here = st.stack[st.stack.length - 1] === "start";
+      c.phase = c.plan === "now" || isNight(st.clock) ? "charging" : "waiting";
+      if (here) { st.tab = "charge"; renderBase(); pop(); } else { renderBase(); toast("Plug locked. Your car is set."); }
+    }, 1500);
+  }
+  function skipTime() {
+    st.alert = null; renderOver();
+    advance(st.session.phase === "waiting" ? minsTo(NIGHT_FROM) : 60);
+    if (st.stack.length) popAll();
+    st.tab = "charge"; renderBase();
+  }
+
+  /* the world outside the phone: the one demo button that fits this moment */
+  var worldBtn = root.querySelector("[data-world]");
+  function world() {
+    if (!worldBtn) return;
+    var ph = st.session && st.session.phase;
+    var label = ph === "plug" ? "Push the plug in" : ph === "waiting" ? "Skip to 00:30" : ph === "charging" ? "Skip an hour" : "";
+    worldBtn.hidden = !label; if (label && worldBtn.textContent !== label) worldBtn.textContent = label;
+  }
+  if (worldBtn) worldBtn.addEventListener("click", function () {
+    var ph = st.session && st.session.phase;
+    if (ph === "plug") plugIn(); else if (ph === "waiting" || ph === "charging") skipTime();
+  });
 
   /* ---------- actions ---------- */
   screen.addEventListener("input", function (e) {
@@ -362,9 +410,8 @@
       case "confirm-pay":
         st.paid = true; renderOver();
         setTimeout(function () { st.sheet = null; renderOver(); startSession(); }, reduce ? 200 : 700); return;
-      case "plugged": popAll(); st.tab = "charge"; advance(0); st.session.phase = st.session.plan === "now" ? "charging" : (isNight(st.clock) ? "charging" : "waiting"); renderBase(); toast("Plugged in. You can walk away."); return;
+      case "recheck": clearTimeout(timer); st.session.phase = "check"; showPhase(); timer = setTimeout(plugIn, 1300); return;
       case "plan": st.session.plan = v; st.session.phase = v === "now" || isNight(st.clock) ? "charging" : "waiting"; renderBase(); return;
-      case "skip": advance(st.session.phase === "waiting" ? minsTo(NIGHT_FROM) : 60); renderBase(); return;
       case "ask-stop": st.alert = { t: "Stop charging?", m: "You’ll pay for what you’ve used so far.", yes: "Stop", no: "Keep charging", act: "alert-stop" }; renderOver(); return;
       case "alert-stop": st.alert = null; renderOver(); finish(); return;
       case "finish": finish(); return;
@@ -375,7 +422,6 @@
       case "pick-chip": b.parentNode.querySelectorAll("[aria-pressed]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); return;
       case "pick-row": b.parentNode.querySelectorAll("[aria-pressed]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); toast("Saved"); return;
       case "send-report": pop(function () { toast("Thanks. A Flush engineer will look at it"); }); return;
-      case "reset": reset(); toast("Back to 21:40"); return;
     }
   });
   function finish() {

@@ -1049,7 +1049,8 @@ figure figcaption{margin-top:10px;font-size:14px;opacity:.7}
 @media(max-width:760px){.rgh,.rgs,.rgg{grid-template-columns:minmax(0,1fr)}.rgh{padding-top:96px;min-height:0}.rgg__b{margin-top:0}}
 
 /* Flush: the working app beside its logo */
-.fap .flz{width:min(380px,86vw)}
+/* the phone and the demo controls under it stay on screen together */
+.fap .flz{width:min(86vw,clamp(300px,calc((100svh - 130px)*.47),380px))}
 .fap__steps{margin:6px 0 0;padding-left:1.2em;display:grid;gap:8px;opacity:.85}
 .fap__steps b{color:#cfff4a;font-weight:600}
 .fap__more{display:flex;flex-wrap:wrap;gap:10px 22px}
@@ -1058,7 +1059,6 @@ figure figcaption{margin-top:10px;font-size:14px;opacity:.7}
 .fap__brand img{border-radius:26px;box-shadow:0 0 0 1px #3d4148,0 20px 40px -18px #000}
 .fap__brand .fap__word{width:180px;height:auto;border-radius:0;box-shadow:none}
 .fap__brand p{font-size:14px;opacity:.65;max-width:12em}
-.flz__ctl{margin:0}.flz__ctl button{font:inherit;font-size:14px;color:#e9e7e2;background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;opacity:.8}
 @media(max-width:1100px){.fap{grid-template-columns:minmax(0,1fr) auto}.fap__t{grid-column:1/-1}.fap__brand{justify-self:end}}
 @media(max-width:760px){.fap{grid-template-columns:minmax(0,1fr)}.fap__brand{justify-self:start;grid-template-columns:auto auto;align-items:center;text-align:left;justify-items:start;gap:14px}.fap__brand img{width:64px;height:64px;border-radius:15px}.fap__brand .fap__word{width:110px}.fap__brand p{grid-column:1/-1}.fap .flz{justify-self:center}}
 
